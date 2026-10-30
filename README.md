@@ -83,6 +83,51 @@ change raises an error; choose a different `--run-name` to start a new experimen
 This runs the complete diagnostic benchmark. Run it when you intend to execute
 or resume that experiment.
 
+## Paired prompt study
+
+The bounded prompt study compares the unchanged legacy prompt with one locked
+concise-answer candidate. Both prompt variants use the same question-associated
+evidence under the shared 3,072-token input budget. The study writes separate
+resumable rows for each prompt, condition, and validation question; it never
+selects evidence independently for the two prompts.
+
+Prepare the first 200 validation questions' evidence from the local official
+archive without modifying the original 100-question evidence directory:
+
+```bash
+.venv/bin/python -m triviaqa_rag.cli prepare-prompt-study-evidence \
+  --offset 0 --limit 200
+```
+
+Run the inspected slice, then the disjoint holdout slice:
+
+```bash
+.venv/bin/python -m triviaqa_rag.cli prompt-study --offset 0 --limit 100 \
+  --run-name prompt-study-validation-0-100-qwen2.5-1.5b-instruct-4bit
+.venv/bin/python -m triviaqa_rag.cli prompt-study --offset 100 --limit 100 \
+  --run-name prompt-study-validation-100-200-qwen2.5-1.5b-instruct-4bit
+```
+
+Each run directory contains 600 raw rows: 100 questions x 3 conditions x 2
+prompts. Combine the compact paired-question tables with:
+
+```bash
+.venv/bin/python -m triviaqa_rag.cli prompt-study-report \
+  --run-dir outputs/runs/prompt-study-validation-0-100-qwen2.5-1.5b-instruct-4bit \
+  --run-dir outputs/runs/prompt-study-validation-100-200-qwen2.5-1.5b-instruct-4bit \
+  --output-csv docs/analysis/prompt-study-validation-200-paired.csv
+```
+
+The study is a bounded diagnostic on validation slices, not a full-validation
+or test evaluation. Its run manifest records the exact prompt texts, validation
+offset and IDs, model and data hashes, shared-context policy, scorer, and
+implementation fingerprint.
+
+See
+[`docs/analysis/prompt-study-validation-200.md`](docs/analysis/prompt-study-validation-200.md)
+for the English scientific report, per-slice score tables, paired transitions,
+retrieval metrics, provenance hashes, and concrete gain/regression examples.
+
 ## Notebook
 
 The notebook explains the splits and evidence, demonstrates BM25, and displays

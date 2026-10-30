@@ -12,6 +12,12 @@ SPLIT_DIR = PROCESSED_DIR / "splits"
 EVIDENCE_DIR = PROCESSED_DIR / "evidence/wikipedia"
 MODEL_DIR = PROJECT_ROOT / "models/Qwen2.5-1.5B-Instruct-4bit"
 OUTPUT_DIR = PROJECT_ROOT / "outputs/runs"
+PROMPT_STUDY_EVIDENCE_DIR = (
+    PROCESSED_DIR / "prompt-study/evidence/wikipedia"
+)
+PROMPT_STUDY_EVIDENCE_MANIFEST = (
+    PROCESSED_DIR / "prompt-study/evidence_manifest.json"
+)
 
 DATASET_URL = "http://nlp.cs.washington.edu/triviaqa/data/triviaqa-rc.tar.gz"
 DATASET_EXPECTED_BYTES = 2_665_779_500
@@ -34,6 +40,15 @@ PROMPT_VERSION = "triviaqa-local-v1"
 PROMPT_SYSTEM = (
     "Answer the trivia question concisely. Return only the answer, without an "
     "explanation. If evidence is provided, rely on it when it answers the question."
+)
+CONCISE_PROMPT_VERSION = "triviaqa-short-answer-v1"
+CONCISE_PROMPT_SYSTEM = (
+    "Answer the trivia question with only the shortest answer phrase that "
+    "identifies the answer (a name, place, date, number, or title). Do not repeat "
+    "the question. Do not write a full sentence, explanation, prefix, or label. "
+    "If evidence is provided, use it when it answers the question. Formatting "
+    "examples: Q: What is 2 + 2? A: 4; Q: What color is a clear daytime sky? "
+    "A: Blue."
 )
 PROMPT_EVIDENCE_HEADER = (
     "Use the supplied evidence. Evidence may be incomplete.\n\nEvidence:\n"

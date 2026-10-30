@@ -13,6 +13,8 @@ from .config import (
     MODEL_REVISION,
     OUTPUT_DIR,
     PROCESSED_DIR,
+    PROMPT_STUDY_EVIDENCE_DIR,
+    PROMPT_STUDY_EVIDENCE_MANIFEST,
     RAW_QA_DIR,
     SPLIT_DIR,
     BenchmarkConfig,
@@ -27,6 +29,13 @@ from .data import (
     validate_evidence_limit,
 )
 from .generator import MLXGenerator
+from .paired_study import (
+    PromptStudyConfig,
+    create_study_context,
+    prepare_study_evidence,
+    run_prompt_study,
+    write_combined_question_pairs,
+)
 from .provenance import atomic_write_json
 from .runner import DataPaths, create_run_context, run_benchmark
 
@@ -156,6 +165,93 @@ def command_benchmark(args: argparse.Namespace) -> int:
     return 0 if summary["successful"] else 1
 
 
+def _study_settings(args: argparse.Namespace) -> PromptStudyConfig:
+    return PromptStudyConfig(
+        split=args.split,
+        offset=args.offset,
+        limit=args.limit,
+        retrieval_k=args.retrieval_k,
+        rag_k=args.rag_k,
+        chunk=ChunkConfig(words=args.chunk_words, overlap=args.chunk_overlap),
+        generation=GenerationConfig(
+            max_new_tokens=args.max_new_tokens,
+            max_input_tokens=args.max_input_tokens,
+        ),
+    )
+
+
+def command_prepare_prompt_study(args: argparse.Namespace) -> int:
+    evidence_dir = Path(args.evidence_dir)
+    result = prepare_study_evidence(
+        Path(args.archive),
+        SPLIT_DIR,
+        evidence_dir,
+        args.offset,
+        args.limit,
+    )
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def command_prompt_study(args: argparse.Namespace) -> int:
+    settings = _study_settings(args)
+    settings.validate()
+    evidence_dir = Path(args.evidence_dir)
+    evidence_manifest = Path(args.evidence_manifest)
+    paths = DataPaths(
+        split_dir=SPLIT_DIR,
+        evidence_dir=evidence_dir,
+        evidence_manifest=evidence_manifest,
+        archive_path=Path(args.archive),
+    )
+    model_path = Path(args.model_path)
+    run_name = args.run_name or (
+        f"prompt-study-validation-{settings.offset}-"
+        f"{settings.offset + settings.limit}-qwen2.5-1.5b-instruct-4bit"
+    )
+    context = create_study_context(
+        settings,
+        paths,
+        model_path,
+        Path(args.output_root),
+        run_name,
+    )
+
+    def factory():
+        return MLXGenerator(
+            model_path=model_path,
+            generation=settings.generation,
+        )
+
+    summary = run_prompt_study(
+        context,
+        settings,
+        paths,
+        factory,
+        resume=not args.no_resume,
+    )
+    print(json.dumps(summary, indent=2))
+    return 0 if summary["successful"] else 1
+
+
+def command_prompt_study_report(args: argparse.Namespace) -> int:
+    rows = write_combined_question_pairs(
+        [Path(item) for item in args.run_dir],
+        Path(args.output_csv),
+    )
+    print(
+        json.dumps(
+            {
+                "run_directories": args.run_dir,
+                "output_csv": str(Path(args.output_csv).resolve()),
+                "rows": rows,
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
 def command_check(args: argparse.Namespace) -> int:
     import jupyterlab
     import nbformat
@@ -220,6 +316,55 @@ def build_parser() -> argparse.ArgumentParser:
     benchmark.add_argument("--run-name")
     benchmark.add_argument("--no-resume", action="store_true")
     benchmark.set_defaults(func=command_benchmark)
+
+    prepare_study = subparsers.add_parser(
+        "prepare-prompt-study-evidence",
+        help="extract bounded validation evidence for the prompt study",
+    )
+    prepare_study.add_argument("--offset", type=int, default=0)
+    prepare_study.add_argument("--limit", type=int, default=200)
+    prepare_study.add_argument("--archive", default=str(DATA_ARCHIVE))
+    prepare_study.add_argument(
+        "--evidence-dir",
+        default=str(PROMPT_STUDY_EVIDENCE_DIR),
+    )
+    prepare_study.set_defaults(func=command_prepare_prompt_study)
+
+    prompt_study = subparsers.add_parser(
+        "prompt-study",
+        help="run a bounded paired legacy/candidate prompt study",
+    )
+    prompt_study.add_argument("--split", default="validation")
+    prompt_study.add_argument("--offset", type=int, default=0)
+    prompt_study.add_argument("--limit", type=int, default=100)
+    prompt_study.add_argument("--retrieval-k", type=int, default=10)
+    prompt_study.add_argument("--rag-k", type=int, default=5)
+    prompt_study.add_argument("--chunk-words", type=int, default=140)
+    prompt_study.add_argument("--chunk-overlap", type=int, default=40)
+    prompt_study.add_argument("--max-new-tokens", type=int, default=24)
+    prompt_study.add_argument("--max-input-tokens", type=int, default=3072)
+    prompt_study.add_argument("--model-path", default=str(MODEL_DIR))
+    prompt_study.add_argument("--archive", default=str(DATA_ARCHIVE))
+    prompt_study.add_argument(
+        "--evidence-dir",
+        default=str(PROMPT_STUDY_EVIDENCE_DIR),
+    )
+    prompt_study.add_argument(
+        "--evidence-manifest",
+        default=str(PROMPT_STUDY_EVIDENCE_MANIFEST),
+    )
+    prompt_study.add_argument("--output-root", default=str(OUTPUT_DIR))
+    prompt_study.add_argument("--run-name")
+    prompt_study.add_argument("--no-resume", action="store_true")
+    prompt_study.set_defaults(func=command_prompt_study)
+
+    study_report = subparsers.add_parser(
+        "prompt-study-report",
+        help="combine per-question paired rows from study run directories",
+    )
+    study_report.add_argument("--run-dir", action="append", required=True)
+    study_report.add_argument("--output-csv", required=True)
+    study_report.set_defaults(func=command_prompt_study_report)
 
     check = subparsers.add_parser("check", help="check environment and completed run")
     check.add_argument(
