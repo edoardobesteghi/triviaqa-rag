@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "triviaqa-rag"
+version = "0.1.0"
+description = "Educational local TriviaQA retrieval and generation starter"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "huggingface-hub>=0.34,<2",
+  "ipykernel>=6.29,<7",
+  "jupyterlab>=4.2,<5",
+  "mlx-lm>=0.28,<1",
+  "psutil>=6,<8",
+]
+
+[project.optional-dependencies]
+dev = [
+  "nbclient>=0.10,<1",
+  "pytest>=8.3,<9",
+]
+
+[project.scripts]
+triviaqa-rag = "triviaqa_rag.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["triviaqa_rag"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+

@@ -1,0 +1,21 @@
+{
+  "Version": "1.0",
+  "Domain": "Wikipedia",
+  "VerifiedEval": true,
+  "Data": [
+    {
+      "QuestionId": "q3",
+      "QuestionText": "Which river crosses Prague?",
+      "Answer": {
+        "Value": "Vltava",
+        "Aliases": ["Vltava", "Moldau"],
+        "NormalizedAliases": ["vltava", "moldau"],
+        "HumanAnswers": ["Vltava"],
+        "MachineAnswers": []
+      },
+      "EntityPages": [],
+      "SearchResults": []
+    }
+  ]
+}
+

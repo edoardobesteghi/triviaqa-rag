@@ -1,0 +1,41 @@
+{
+  "Version": "1.0",
+  "Domain": "Wikipedia",
+  "VerifiedEval": false,
+  "Data": [
+    {
+      "QuestionId": "q1",
+      "QuestionText": "Who wrote the Analytical Engine notes?",
+      "Answer": {
+        "Value": "Ada Lovelace",
+        "Aliases": ["Ada Lovelace", "Augusta Ada King"],
+        "NormalizedAliases": ["ada lovelace", "augusta ada king"],
+        "HumanAnswers": ["Ada Lovelace"],
+        "MachineAnswers": []
+      },
+      "EntityPages": [
+        {
+          "Filename": "Ada_Lovelace.txt",
+          "Title": "Ada Lovelace",
+          "DocSource": "Wikipedia",
+          "DocPartOfVerifiedEval": true
+        }
+      ],
+      "SearchResults": []
+    },
+    {
+      "QuestionId": "q2",
+      "QuestionText": "Which city hosts Sagrada Familia?",
+      "Answer": {
+        "Value": "Barcelona",
+        "Aliases": ["Barcelona"],
+        "NormalizedAliases": ["barcelona"],
+        "HumanAnswers": ["Barcelona"],
+        "MachineAnswers": []
+      },
+      "EntityPages": [],
+      "SearchResults": []
+    }
+  ]
+}
+
