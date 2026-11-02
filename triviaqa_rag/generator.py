@@ -75,7 +75,11 @@ class MLXGenerator:
         self.model, self.tokenizer = load(str(model_path))
         self.load_seconds = time.perf_counter() - started
         self.model_tree_sha256 = tree_hash(
-            (path for path in model_path.rglob("*") if path.is_file()),
+            (
+                path
+                for path in model_path.rglob("*")
+                if path.is_file() and ".cache" not in path.parts
+            ),
             root=model_path,
         )
 
@@ -89,14 +93,21 @@ class MLXGenerator:
     def count_tokens(self, text: str) -> int:
         return len(self.tokenizer.encode(text))
 
-    def generate(self, prompt: str) -> str:
+    def generate_raw(self, prompt: str) -> str:
         kwargs = {
             "max_tokens": self.generation.max_new_tokens,
             "verbose": False,
             "sampler": self._sampler,
         }
-        text = self._generate_fn(self.model, self.tokenizer, prompt=prompt, **kwargs)
-        return clean_prediction(text)
+        return self._generate_fn(
+            self.model,
+            self.tokenizer,
+            prompt=prompt,
+            **kwargs,
+        )
+
+    def generate(self, prompt: str) -> str:
+        return clean_prediction(self.generate_raw(prompt))
 
     def provenance(self) -> dict:
         return {

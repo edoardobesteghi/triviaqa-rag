@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="70" y="36" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#17212b">Frozen test: exact match and F1</text>
+<line x1="70" y1="820.0" x2="970" y2="820.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="824.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">0%</text>
+<line x1="70" y1="672.0" x2="970" y2="672.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="676.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">17%</text>
+<line x1="70" y1="524.0" x2="970" y2="524.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="528.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">33%</text>
+<line x1="70" y1="376.0" x2="970" y2="376.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="380.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">50%</text>
+<line x1="70" y1="228.0" x2="970" y2="228.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="232.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">67%</text>
+<line x1="70" y1="80.0" x2="970" y2="80.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="84.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">83%</text>
+<text x="24" y="450.0" transform="rotate(-90 24 450.0)" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#52606d">Percent</text>
+<rect x="91.0" y="616.1" width="49.0" height="203.9" fill="#176B87" rx="2"/>
+<text x="115.5" y="611.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">23.0%</text>
+<rect x="145.0" y="510.7" width="49.0" height="309.3" fill="#D97706" rx="2"/>
+<text x="169.5" y="505.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">34.8%</text>
+<text x="145.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Qwen2.5</text>
+<text x="145.0" y="861" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Closed book</text>
+<rect x="241.0" y="311.6" width="49.0" height="508.4" fill="#176B87" rx="2"/>
+<text x="265.5" y="306.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">57.2%</text>
+<rect x="295.0" y="214.8" width="49.0" height="605.2" fill="#D97706" rx="2"/>
+<text x="319.5" y="209.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">68.1%</text>
+<text x="295.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Qwen2.5</text>
+<text x="295.0" y="861" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">RAG</text>
+<rect x="391.0" y="236.2" width="49.0" height="583.8" fill="#176B87" rx="2"/>
+<text x="415.5" y="231.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">65.7%</text>
+<rect x="445.0" y="147.3" width="49.0" height="672.7" fill="#D97706" rx="2"/>
+<text x="469.5" y="142.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">75.7%</text>
+<text x="445.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Qwen2.5</text>
+<text x="445.0" y="861" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Oracle</text>
+<rect x="541.0" y="568.6" width="49.0" height="251.4" fill="#176B87" rx="2"/>
+<text x="565.5" y="563.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">28.3%</text>
+<rect x="595.0" y="507.3" width="49.0" height="312.7" fill="#D97706" rx="2"/>
+<text x="619.5" y="502.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">35.2%</text>
+<text x="595.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">SmolLM2</text>
+<text x="595.0" y="861" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Closed book</text>
+<rect x="691.0" y="364.7" width="49.0" height="455.3" fill="#176B87" rx="2"/>
+<text x="715.5" y="359.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">51.3%</text>
+<rect x="745.0" y="291.0" width="49.0" height="529.0" fill="#D97706" rx="2"/>
+<text x="769.5" y="286.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">59.6%</text>
+<text x="745.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">SmolLM2</text>
+<text x="745.0" y="861" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">RAG</text>
+<rect x="841.0" y="574.2" width="49.0" height="245.8" fill="#176B87" rx="2"/>
+<text x="865.5" y="569.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">27.7%</text>
+<rect x="895.0" y="424.3" width="49.0" height="395.7" fill="#D97706" rx="2"/>
+<text x="919.5" y="419.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">44.5%</text>
+<text x="895.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">SmolLM2</text>
+<text x="895.0" y="861" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Oracle</text>
+<rect x="70" y="925" width="16" height="16" fill="#176B87" rx="2"/>
+<text x="94" y="938" font-family="Arial, sans-serif" font-size="13" fill="#17212b">EM</text>
+<rect x="295" y="925" width="16" height="16" fill="#D97706" rx="2"/>
+<text x="319" y="938" font-family="Arial, sans-serif" font-size="13" fill="#17212b">F1</text>
+</svg>

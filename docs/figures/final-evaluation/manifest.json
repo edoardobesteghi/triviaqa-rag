@@ -1,0 +1,16 @@
+{
+  "generator": {
+    "matplotlib": "3.11.2",
+    "module": "scripts/build_deliverable_figures.py"
+  },
+  "inputs": {
+    "retrieval_replay_sha256": "575a6744407ac85dfc266785bb917b246a1fc42d976cc8d5404f98e16c4d12c4",
+    "six_group_summary_sha256": "277c66d0dba5cd3ef7e4fea26750521dea8a78fdf4564ad57db2eb3b9aa57bc0"
+  },
+  "outputs": {
+    "final-test-scores.pdf": "6410977f75dd1a966c40ff283562240a756c1ccd565f7b9273df7c9d2f518785",
+    "final-test-scores.png": "9f6d9a058267fa7d125c3af504ac431f1f8fd6c61dde837cd1db221621d30f65",
+    "retrieval-coverage.pdf": "d34a7a44374452bde446091c7803cb41eb396093698a731798bc3ddb890e66de",
+    "retrieval-coverage.png": "409f1eb9578264ce0fcd87f7ccc671bd24ffa05507a0b8b9e5911f09a4d1f72c"
+  }
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="70" y="36" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#17212b">Retrieval and supplied-context alias coverage</text>
+<line x1="70" y1="820.0" x2="970" y2="820.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="824.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">0%</text>
+<line x1="70" y1="672.0" x2="970" y2="672.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="676.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">22%</text>
+<line x1="70" y1="524.0" x2="970" y2="524.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="528.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">44%</text>
+<line x1="70" y1="376.0" x2="970" y2="376.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="380.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">66%</text>
+<line x1="70" y1="228.0" x2="970" y2="228.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="232.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">88%</text>
+<line x1="70" y1="80.0" x2="970" y2="80.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="84.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">110%</text>
+<text x="24" y="450.0" transform="rotate(-90 24 450.0)" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#52606d">Percent</text>
+<rect x="91.0" y="363.1" width="103.0" height="456.9" fill="#176B87" rx="2"/>
+<text x="142.5" y="358.1" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">67.9%</text>
+<text x="145.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Hit@1</text>
+<rect x="241.0" y="206.5" width="103.0" height="613.5" fill="#176B87" rx="2"/>
+<text x="292.5" y="201.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">91.2%</text>
+<text x="295.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Hit@5</text>
+<rect x="391.0" y="187.5" width="103.0" height="632.5" fill="#176B87" rx="2"/>
+<text x="442.5" y="182.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">94.0%</text>
+<text x="445.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Hit@10</text>
+<rect x="541.0" y="206.5" width="103.0" height="613.5" fill="#176B87" rx="2"/>
+<text x="592.5" y="201.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">91.2%</text>
+<text x="595.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">RAG context</text>
+<rect x="691.0" y="149.4" width="103.0" height="670.6" fill="#176B87" rx="2"/>
+<text x="742.5" y="144.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">99.7%</text>
+<text x="745.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Oracle context</text>
+<rect x="841.0" y="147.3" width="103.0" height="672.7" fill="#176B87" rx="2"/>
+<text x="892.5" y="142.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">100.0%</text>
+<text x="895.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Oracle candidate</text>
+<rect x="70" y="925" width="16" height="16" fill="#176B87" rx="2"/>
+<text x="94" y="938" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Coverage</text>
+</svg>

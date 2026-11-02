@@ -1,0 +1,12 @@
+{
+  "closed_book_supplied_alias_coverage": 0.0,
+  "hit_at_1": 0.6792452830188679,
+  "hit_at_10": 0.940251572327044,
+  "hit_at_5": 0.9119496855345912,
+  "missing_evidence_files": 0,
+  "oracle_candidate_coverage": 1.0,
+  "oracle_context_coverage": 1.0,
+  "oracle_supplied_alias_coverage": 0.9968553459119497,
+  "questions": 318,
+  "rag_supplied_alias_coverage": 0.9119496855345912
+}

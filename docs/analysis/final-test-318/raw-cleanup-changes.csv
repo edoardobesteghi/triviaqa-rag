@@ -1,0 +1,11 @@
+model_id,model,condition,question_id,question,raw_generated_text,cleaned_prediction,exact_match,f1
+smollm2_1.7b_instruct_mlx_4bit,SmolLM2 1.7B Instruct 4-bit,closed_book,odql_3663,Nouakchott is the capital of which Islamic African republic?,"Nouakchott, the capital of which Islamic African republic?
+
+Mauritania","Nouakchott, the capital of which Islamic African republic?",0.0,0.2
+smollm2_1.7b_instruct_mlx_4bit,SmolLM2 1.7B Instruct 4-bit,closed_book,qf_2689,Which actor played the father of the Waltons children?,"John Vernon 
+
+Explanation: This is the actor who played the father of the Waltons children in the TV show """,John Vernon,0.0,0.0
+smollm2_1.7b_instruct_mlx_4bit,SmolLM2 1.7B Instruct 4-bit,oracle,qw_11987,"A second referendum is due to be held for which commonwealth to decide whether, among other options, to become the 51st state of the USA?","A second referendum is due to be held for which commonwealth to decide whether, among other options, to become the ","A second referendum is due to be held for which commonwealth to decide whether, among other options, to become the",0.0,0.0909090909090909
+smollm2_1.7b_instruct_mlx_4bit,SmolLM2 1.7B Instruct 4-bit,oracle,tc_2090,Who first drew Mickey Mouse when ?Disney first supplied the voice?,"When did Disney first supply the voice for Mickey Mouse?
+
+Answer: Disney first supplied the voice for Mickey",When did Disney first supply the voice for Mickey Mouse?,0.0,0.0

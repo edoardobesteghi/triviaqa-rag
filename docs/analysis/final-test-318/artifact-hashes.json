@@ -1,0 +1,15 @@
+{
+  "audit": "9569f6e063b7abd95520b226b9247218baa4cbb4a338b745016500dfc37d181e",
+  "context_plan": "a5bc16edd21287c00e898e3a8146b1246803606e2c4b7a7de9bfc4cb37a983cb",
+  "protocol": "ebe320e37ad3df3f67ff420bdda76e2d2d5c3ee7c6bef62e9486959142f507f1",
+  "results": {
+    "qwen2.5_1.5b_instruct_4bit/closed_book": "2b7d60f9ea6e1c8aea4a986e46046623ff504facd4979570ee13ebc1763c2417",
+    "qwen2.5_1.5b_instruct_4bit/oracle": "d42ef2d463900dc30977dabf97504f7c135c5c93367f4a84b1260115a0a2cbf9",
+    "qwen2.5_1.5b_instruct_4bit/rag": "20dc6cfb94faa9b20fc607aa63a6e5cf8ed92174f6b35a6c1f7a072f8fd33dd3",
+    "smollm2_1.7b_instruct_mlx_4bit/closed_book": "e6ffa97a8a949ab612f96a34fccf9c9f86ca819502601bcb0fc63f0c500e288e",
+    "smollm2_1.7b_instruct_mlx_4bit/oracle": "8438a9317bd89687b28073caa18ba32b3b4686da219d8800daf5268692b3ebfd",
+    "smollm2_1.7b_instruct_mlx_4bit/rag": "6d714fb08e5f2d041bad70cbc3d6e9caff70a22e0fc15f32c863da0ecf0188fa"
+  },
+  "run_manifest": "8a34e8e2120e1d03a63147dd16d081463b7baf0042b52671e43c80791948e2db",
+  "summary": "ee25e5d33d3433672c5c18c7d4a621a243c07d2573d5469a37ad5474e6bbf4b5"
+}

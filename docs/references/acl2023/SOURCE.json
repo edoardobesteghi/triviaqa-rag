@@ -1,0 +1,9 @@
+{
+  "source": "https://2023.aclweb.org/downloads/acl2023.zip",
+  "accessed": "2026-10-30",
+  "files": {
+    "acl2023.sty": "bd5314dea983600457b3f6f3efc6cfef25080e7d669d1e369d1d28c9195945bb",
+    "acl_natbib.bst": "391788478ae013cc539e3e44681e22e8e0f6c4c44fee5af28244dd5ac6a4059b"
+  },
+  "note": "Official style assets retained without changes. Assignment page limits take precedence over conference submission limits."
+}

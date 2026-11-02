@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper]{geometry}
+\usepackage{acl2023}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{hyperref}
+
+\title{Question-Associated Evidence for Retrieval-Augmented Trivia Question Answering: A Two-Model Local Evaluation}
+\author{Edoardo Besteghi \and Luka Sagolj}
+\hypersetup{
+  pdftitle={Question-Associated Evidence for Retrieval-Augmented Trivia Question Answering},
+  pdfauthor={Edoardo Besteghi and Luka Sagolj},
+  pdfsubject={ATNLP course project}
+}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textsc{ATNLP Course Project}\\
+\small Draft for course review -- 31 October 2026
+\end{center}
+
+\begin{abstract}
+We evaluate retrieval-augmented generation for TriviaQA under a controlled question-associated evidence setting. Two locally quantized instruction models, Qwen2.5-1.5B-Instruct and SmolLM2-1.7B-Instruct, answer all 318 verified-Wikipedia-dev questions in closed-book, BM25 RAG, and lexical-oracle conditions. Both models receive identical system and user message content and a context prefix selected to fit their native templates within 3,072 input tokens. Qwen improves from 22.96 exact match in closed book to 57.23 with RAG and 65.72 with oracle evidence. SmolLM2 improves from 28.30 to 51.26 with RAG, but falls to 27.67 in the oracle condition. The frozen comparison shows a large evidence benefit for both models and a model-dependent oracle-condition difference; input length is a possible confound. Results are limited to question-scoped evidence, lexical oracle construction, small 4-bit models, and one held-out test run.
+\end{abstract}
+
+\section{Introduction}
+Knowledge-intensive question answering requires both access to evidence and reliable use of that evidence. Retrieval-augmented generation (RAG) combines a parametric generator with retrieved non-parametric text \citep{lewis2020rag}. TriviaQA provides factoid questions, supporting documents, and aliases for official evaluation \citep{joshi2017triviaqa}. We study whether a compact local generator can exploit question-associated Wikipedia evidence, and whether that benefit persists when the supplied context is explicitly constructed as an oracle.
+
+The project uses a fixed, one-shot test protocol after bounded validation exploration. The main question is descriptive: under the same questions, evidence policy, prompt content, token budget, and decoding settings, how do two small instruction models behave in closed-book, BM25 RAG, and oracle conditions? We report official exact match (EM) and F1, independent retrieval coverage, paired transitions, context truncation, and actual generated examples. The study does not perform training or fine-tuning and does not evaluate global-corpus retrieval.
+
+\section{Related Work}
+TriviaQA evaluates large-scale distant supervision and reading comprehension over Wikipedia evidence \citep{joshi2017triviaqa}. RAG demonstrated that retrieval can augment generation with non-parametric knowledge \citep{lewis2020rag}; our experiment uses per-question sparse retrieval and does not reproduce a jointly trained dense retriever. BM25 is a probabilistic lexical ranking family \citep{robertson2009bm25}. The generators belong to the Qwen2.5 instruction family \citep{qwen2025report} and the SmolLM2 family \citep{benallal2025smollm2}. We use the official public model artifacts and licenses, but make no claim that family-level reports transfer to these quantized local instances.
+
+\section{Study Design}
+\subsection{Validation-only design choices}
+Prompt and retriever choices were studied only on the validation split before the test protocol was frozen. Table~\ref{tab:validation} records the slices and the final held-out comparison. The prompt candidate improved development RAG EM from 38 to 50, but the holdout changed EM only from 50 to 52 while F1 moved from 58.55 to 58.50. The retrieval candidate improved development Recall@5 from 78.0\% to 79.0\% and holdout Recall@5 from 78.5\% to 80.0\%, yet held-out RAG EM remained 42.5 and F1 decreased from 51.9215 to 51.7314. These mixed answer-level findings led to retaining the legacy prompt and baseline BM25. They are development evidence and are not pooled with the frozen test.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Validation-only design comparison. The prompt study used Qwen; the retriever study compared BM25 with TF-IDF.}
+\label{tab:validation}
+\begin{tabularx}{\columnwidth}{p{0.17\columnwidth}X}
+\toprule
+Study & Validation slices and held-out finding \\
+\midrule
+Prompt & Dev [0:100], holdout [100:200]. Holdout RAG: legacy EM/F1 50.00/58.55; candidate 52.00/58.50. Legacy retained. \\
+Retriever & Dev [0:200], holdout [200:400]. Holdout RAG BM25 vs TF-IDF: EM 42.5/42.5, F1 51.92/51.73, Recall@5 78.5\%/80.0\%. BM25 retained. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Data and protocol}
+\paragraph{Splits.}
+The official TriviaQA archive is split deterministically. The first 7,900 Wikipedia-train questions form validation, the remaining 53,988 questions form training, and all 318 verified-Wikipedia-dev questions form the frozen test. No training is performed. Validation questions supported prompt and retrieval exploration; test outputs were not inspected until the final protocol was frozen.
+
+\paragraph{Corpus.}
+For each question, the candidate corpus is restricted to that question's supplied EntityPages and SearchResults. Text is divided into 140-word chunks with 40-word overlap. BM25 uses $k_1=1.5$, $b=0.75$, and retrieves the top 10 chunks. RAG supplies the top 5. This is a question-associated reading-comprehension setting, not open-domain search over all Wikipedia.
+
+\paragraph{Conditions.}
+Closed book supplies no evidence. RAG supplies the BM25 prefix. Oracle candidates are chunks in document order that contain an official normalized answer alias or normalized human answer. Oracle is lexical supporting evidence, not a strict upper bound. A shared selected-evidence prefix is used for both models so that tokenizer or template differences do not independently change returned context.
+
+\paragraph{Models.}
+Qwen2.5-1.5B-Instruct is evaluated from the pinned MLX 4-bit artifact. SmolLM2-1.7B-Instruct is downloaded from publisher revision \texttt{31b70e2e...d38674} and converted locally to MLX affine 4-bit with group size 64 using \texttt{mlx-lm} 0.32.2. Both use native chat templates and the legacy system instruction: answer concisely, return only the answer, and rely on provided evidence when it answers the question. Native templates differ, but the system and user message contents are identical across model pairs.
+
+\paragraph{Budget and generation.}
+For every question and condition, the longest candidate-chunk prefix that fits both tokenizers and templates within 3,072 input tokens is fixed before inference. Greedy decoding uses at most 24 new tokens. Raw model text and an answer-independent cleaned first-line prediction are retained. Official TriviaQA EM and F1 are computed with the unmodified scorer.
+
+\paragraph{Frozen test.}
+The protocol covers 318 questions $\times$ 2 models $\times$ 3 conditions $=$ 1,908 outputs. The run audit requires all keys exactly once, recomputes every row score, and rejects missing or duplicate summary groups. The analysis replays 9,222 BM25 ranks, 4,396 supplied chunks, and stored prompt hashes/counts from the evidence and plan. During inference, each model's actual renderer and tokenizer were separately checked against the planned prompt before generation. There were no missing evidence files or generation errors. Maximum planned input was 3,071 tokens.
+
+\section{Results and Discussion}
+Table~\ref{tab:scores} reports the six frozen score groups. Qwen has the strongest result in the oracle condition at 65.72 EM and 75.74 F1. SmolLM2 has slightly higher closed-book EM than Qwen, but Qwen has higher RAG F1 and a much larger oracle advantage.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Frozen test scores over all 318 verified-Wikipedia-dev questions. Values are official TriviaQA percentages.}
+\label{tab:scores}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Condition & EM & F1 & Mean input tokens & Errors \\
+\midrule
+Qwen2.5 1.5B 4-bit & Closed book & 22.96 & 34.82 & 67.7 & 0 \\
+Qwen2.5 1.5B 4-bit & BM25 RAG & 57.23 & 68.13 & 1,103.8 & 0 \\
+Qwen2.5 1.5B 4-bit & Oracle & 65.72 & 75.74 & 1,940.0 & 0 \\
+SmolLM2 1.7B 4-bit & Closed book & 28.30 & 35.20 & 69.9 & 0 \\
+SmolLM2 1.7B 4-bit & BM25 RAG & 51.26 & 59.56 & 1,150.9 & 0 \\
+SmolLM2 1.7B 4-bit & Oracle & 27.67 & 44.55 & 2,012.4 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/final-test-scores.pdf}
+\caption{Frozen exact match and F1. Q=Qwen, S=SmolLM2, CB=closed book, and OR=lexical oracle.}
+\label{fig:scores}
+\end{figure*}
+
+\paragraph{Retrieval.}
+Independent alias coverage is 67.92\% at rank 1, 91.19\% at rank 5, and 94.03\% at rank 10. RAG's actually supplied context retains 91.19\% alias coverage, equal to its top-5 retrieval coverage because no RAG prefix was truncated by the token budget. Oracle candidate coverage is 100\%, and oracle supplied-context alias coverage is 99.69\%. For one question, the existing official ground-truth rule selected a candidate that did not match the narrower normalized-alias replay; the distinction is retained.
+
+\paragraph{Closed book to RAG.}
+Table~\ref{tab:transitions} shows paired exact-match transitions. Qwen changes from closed-book correct to RAG incorrect on 24 questions and from incorrect to correct on 133. SmolLM2 has 30 hurts and 103 helps. Parenthetical values are mean question-level F1 deltas within each EM transition cell, not transition rates.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Closed-book to RAG exact-match transitions. Parentheses report mean F1 delta within the cell.}
+\label{tab:transitions}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Model & Closed book & RAG correct & RAG incorrect \\
+\midrule
+Qwen & Correct & 49 & 24 (-75.67 pp) \\
+Qwen & Incorrect & 133 (+85.44 pp) & 112 \\
+Smol & Correct & 60 & 30 (-73.65 pp) \\
+Smol & Incorrect & 103 (+90.78 pp) & 125 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Examples.}
+For Qwen, the Habsburg-name question changes from \emph{Austria} closed book to the accepted \emph{Switzerland} with RAG. A RAG hurt case changes the accepted \emph{Bruce} to \emph{Baxter} for the mechanical shark question. SmolLM2 changes \emph{Habsburg} to \emph{Switzerland} with RAG, while its RAG hurt for the Spitfire producer changes the accepted \emph{Supermarine} to \emph{Vickers-Armstrongs}. These examples illustrate that alias presence in context does not guarantee selection of the supported answer.
+
+\paragraph{Model comparison.}
+Paired Qwen-minus-Smol differences use 5,000 bootstrap resamples of the 318 paired questions, sampled with replacement, and receive no causal interpretation. Closed book gives $-5.35$ EM points (95\% CI $[-11.32, 0.63]$) and $-0.38$ F1 points (95\% CI $[-5.76, 4.69]$). RAG gives $+5.97$ EM points (95\% CI $[-0.31, 12.26]$) and $+8.57$ F1 points (95\% CI $[3.34, 13.79]$). Oracle gives $+38.05$ EM points (95\% CI $[31.45, 44.65]$) and $+31.19$ F1 points (95\% CI $[26.08, 36.35]$). Intervals are descriptive for this fixed test set and do not guarantee population performance.
+
+\paragraph{Context and Smol oracle degradation.}
+RAG introduces no token-budget truncation. Oracle context is truncated for 128 of 318 questions, with 3,466 candidate chunks omitted in total and at most 183 omitted for a question. SmolLM2's oracle performance is lower than its RAG result despite higher lexical coverage. The mean oracle input is 2,012.4 tokens versus 1,150.9 for RAG, and SmolLM2's native rendered prompts also differ from Qwen's. We report an oracle-condition difference in which input length is a possible confound; the experiment does not isolate a cause.
+
+\section{Limitations and Conclusion}
+The evidence corpus is question-associated rather than all of Wikipedia, so the results do not establish open-domain retrieval performance. Oracle matching is lexical and does not guarantee that a generator can use the evidence. Both generators are small and locally 4-bit quantized; conclusions should not be transferred to larger or differently quantized variants. Possible pretraining contamination cannot be excluded. The test contains 318 questions and was executed once under a frozen protocol; bootstrap intervals describe uncertainty in this finite set and are not population guarantees. No fine-tuning or human annotation was used.
+
+Within these bounds, BM25 evidence produces large answer gains for both models. Qwen performs best with expanded oracle context and substantially outperforms SmolLM2 in RAG F1 and oracle EM/F1. SmolLM2 has a modest closed-book EM advantage and benefits from RAG, but its oracle score falls below RAG. The result supports question-associated evidence as a useful controlled RAG setting while emphasizing that longer lexical context alone is not a reliable upper bound.
+
+\subsection*{Reproducibility and Artifact Provenance}
+The frozen protocol fingerprint is \texttt{4471a1ce\allowbreak 5e52907a\allowbreak 83fc59fc\allowbreak d21c0759\allowbreak 06f6b996\allowbreak 651c0cf7\allowbreak 628f5942\allowbreak 20bb0e89}; the run fingerprint is \texttt{e7871a5a\allowbreak f18383a0\allowbreak 5c1dd885\allowbreak ea2def86\allowbreak 233db131\allowbreak 62524f0f\allowbreak 6a008fa9\allowbreak abd6e8ab}. Raw rows, planned prompts, retrieval ranks, the official-score replay, and the independent analysis are stored separately. The analysis script recomputes all 1,908 row scores and group scores, replays BM25 ranks and supplied-context coverage from evidence, and verifies stored prompt hashes and counts; runtime inference separately checked actual rendered prompts against those plans.
+
+The complete run required 1,452.38 seconds and peaked at 2.16 GiB of MLX allocation. The experiment requires an Apple Silicon host with MLX and the prepared local model directories. It does not require a paid API or network access after preparation. Reproduction commands and hashes are retained with the course artifacts. This report describes one local macOS execution; it makes no claim about runtime on other hardware.
+
+\begingroup
+\footnotesize
+\setlength{\bibsep}{0.15em}
+\bibliographystyle{acl_natbib}
+\bibliography{references}
+\endgroup
+
+\end{document}

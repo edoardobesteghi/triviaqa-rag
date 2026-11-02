@@ -8,6 +8,10 @@ from pathlib import Path
 from .config import (
     DATA_ARCHIVE,
     EVIDENCE_DIR,
+    FINAL_EVALUATION_DRAFT_PROTOCOL,
+    FINAL_EVALUATION_FROZEN_PROTOCOL,
+    FINAL_TEST_EVIDENCE_DIR,
+    FINAL_TEST_EVIDENCE_MANIFEST,
     MODEL_DIR,
     MODEL_REPO,
     MODEL_REVISION,
@@ -16,6 +20,8 @@ from .config import (
     PROMPT_STUDY_EVIDENCE_DIR,
     PROMPT_STUDY_EVIDENCE_MANIFEST,
     RAW_QA_DIR,
+    SMOL_MODEL_DIR,
+    SMOL_SOURCE_DIR,
     SPLIT_DIR,
     BenchmarkConfig,
     ChunkConfig,
@@ -28,7 +34,18 @@ from .data import (
     prepare_splits,
     validate_evidence_limit,
 )
+from .final_evaluation import (
+    audit_final_evaluation,
+    default_output_name,
+    expected_questions,
+    freeze_protocol,
+    load_frozen_protocol,
+    prepare_test_evidence,
+    run_final_evaluation,
+    write_draft_protocol,
+)
 from .generator import MLXGenerator
+from .model_preparation import prepare_smollm2
 from .paired_study import (
     PromptStudyConfig,
     create_study_context,
@@ -37,6 +54,16 @@ from .paired_study import (
     write_combined_question_pairs,
 )
 from .provenance import atomic_write_json
+from .retrieval_study import (
+    RETRIEVAL_STUDY_EVIDENCE_DIR,
+    RETRIEVAL_STUDY_EVIDENCE_MANIFEST,
+    RETRIEVAL_STUDY_RUN_NAME,
+    RetrievalStudyConfig,
+    create_retrieval_study_context,
+    prepare_retrieval_study_evidence,
+    run_development,
+    run_holdout,
+)
 from .runner import DataPaths, create_run_context, run_benchmark
 
 
@@ -252,6 +279,76 @@ def command_prompt_study_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def _retrieval_study_paths(args: argparse.Namespace) -> DataPaths:
+    return DataPaths(
+        split_dir=SPLIT_DIR,
+        evidence_dir=Path(args.evidence_dir),
+        evidence_manifest=Path(args.evidence_manifest),
+        archive_path=Path(args.archive),
+    )
+
+
+def _retrieval_study_context(
+    args: argparse.Namespace,
+    settings: RetrievalStudyConfig,
+    paths: DataPaths,
+):
+    return create_retrieval_study_context(
+        settings,
+        paths,
+        Path(args.model_path),
+        Path(args.output_root),
+        args.run_name,
+    )
+
+
+def command_prepare_retrieval_study(args: argparse.Namespace) -> int:
+    result = prepare_retrieval_study_evidence(
+        Path(args.archive),
+        SPLIT_DIR,
+        Path(args.evidence_dir),
+        RetrievalStudyConfig(),
+    )
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def command_retrieval_study_development(args: argparse.Namespace) -> int:
+    settings = RetrievalStudyConfig()
+    paths = _retrieval_study_paths(args)
+    context = _retrieval_study_context(args, settings, paths)
+    summary = run_development(
+        context,
+        settings,
+        paths,
+        resume=not args.no_resume,
+    )
+    print(json.dumps(summary, indent=2))
+    return 0
+
+
+def command_retrieval_study_holdout(args: argparse.Namespace) -> int:
+    settings = RetrievalStudyConfig()
+    paths = _retrieval_study_paths(args)
+    context = _retrieval_study_context(args, settings, paths)
+
+    def factory():
+        return MLXGenerator(
+            model_path=Path(args.model_path),
+            generation=settings.generation,
+        )
+
+    summary = run_holdout(
+        context,
+        settings,
+        paths,
+        factory,
+        resume=not args.no_resume,
+    )
+    print(json.dumps(summary, indent=2))
+    return 0 if summary["successful"] else 1
+
+
 def command_check(args: argparse.Namespace) -> int:
     import jupyterlab
     import nbformat
@@ -269,6 +366,129 @@ def command_check(args: argparse.Namespace) -> int:
     }
     print(json.dumps(checks, indent=2))
     return 0 if summary.get("successful") else 1
+
+
+def _final_protocol(args: argparse.Namespace):
+    if args.phase == "test":
+        return load_frozen_protocol(
+            Path(args.frozen),
+            _final_paths("test"),
+        )
+    path = Path(args.draft)
+    if path.is_file():
+        document = json.loads(path.read_text(encoding="utf-8"))
+        if document.get("freeze_status") != "draft":
+            raise ValueError("smoke phase requires a draft protocol")
+        from .final_evaluation import FinalEvaluationProtocol
+
+        return FinalEvaluationProtocol.from_dict(document["protocol"])
+    from .final_evaluation import canonical_final_evaluation_protocol
+
+    return canonical_final_evaluation_protocol()
+
+
+def _final_paths(phase: str) -> DataPaths:
+    if phase == "smoke":
+        return DataPaths(
+            split_dir=SPLIT_DIR,
+            evidence_dir=EVIDENCE_DIR,
+            evidence_manifest=PROCESSED_DIR / "evidence_manifest.json",
+            archive_path=DATA_ARCHIVE,
+        )
+    return DataPaths(
+        split_dir=SPLIT_DIR,
+        evidence_dir=FINAL_TEST_EVIDENCE_DIR,
+        evidence_manifest=FINAL_TEST_EVIDENCE_MANIFEST,
+        archive_path=DATA_ARCHIVE,
+    )
+
+
+def command_final_prepare_model(args: argparse.Namespace) -> int:
+    result = prepare_smollm2(
+        Path(args.source_path),
+        Path(args.output_path),
+    )
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def command_final_prepare_test_evidence(args: argparse.Namespace) -> int:
+    result = prepare_test_evidence(
+        Path(args.archive),
+        SPLIT_DIR,
+        Path(args.evidence_dir),
+    )
+    print(
+        json.dumps(
+            {
+                "question_count": result["question_count"],
+                "referenced_files": result["referenced_files"],
+                "extracted_files": result["extracted_files"],
+                "missing_files": len(result["missing_files"]),
+                "evidence_dir": str(Path(args.evidence_dir).resolve()),
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def command_final_write_draft(args: argparse.Namespace) -> int:
+    document = write_draft_protocol(Path(args.output))
+    print(json.dumps(document, indent=2))
+    return 0
+
+
+def command_final_freeze(args: argparse.Namespace) -> int:
+    frozen = freeze_protocol(
+        Path(args.draft),
+        Path(args.output),
+        _final_paths("test"),
+    )
+    print(json.dumps(frozen, indent=2))
+    return 0
+
+
+def command_final_run(args: argparse.Namespace) -> int:
+    protocol = _final_protocol(args)
+    paths = _final_paths(args.phase)
+    questions = expected_questions(protocol, args.phase, paths)
+
+    def factory(spec):
+        return MLXGenerator(
+            model_path=spec.local_path,
+            generation=protocol.generation,
+            repo_id=spec.repo_id,
+            revision=spec.revision,
+        )
+
+    summary = run_final_evaluation(
+        protocol,
+        args.phase,
+        questions,
+        paths,
+        Path(args.output_root),
+        args.run_name or default_output_name(args.phase),
+        tokenizers=None,
+        generator_factory=factory,
+    )
+    print(json.dumps(summary, indent=2))
+    return 0 if summary["successful"] else 1
+
+
+def command_final_audit(args: argparse.Namespace) -> int:
+    protocol = _final_protocol(args)
+    paths = _final_paths(args.phase)
+    questions = expected_questions(protocol, args.phase, paths)
+    report = audit_final_evaluation(
+        protocol,
+        args.phase,
+        questions,
+        paths,
+        Path(args.run_dir),
+    )
+    print(json.dumps(report, indent=2))
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -365,6 +585,145 @@ def build_parser() -> argparse.ArgumentParser:
     study_report.add_argument("--run-dir", action="append", required=True)
     study_report.add_argument("--output-csv", required=True)
     study_report.set_defaults(func=command_prompt_study_report)
+
+    retrieval_prepare = subparsers.add_parser(
+        "prepare-retrieval-study-evidence",
+        help="extract validation[0:400] evidence into a separate study directory",
+    )
+    retrieval_prepare.add_argument("--archive", default=str(DATA_ARCHIVE))
+    retrieval_prepare.add_argument(
+        "--evidence-dir",
+        default=str(RETRIEVAL_STUDY_EVIDENCE_DIR),
+    )
+    retrieval_prepare.set_defaults(func=command_prepare_retrieval_study)
+
+    retrieval_development = subparsers.add_parser(
+        "retrieval-study-development",
+        help="rank validation[0:200] with all predeclared policies and freeze one",
+    )
+    retrieval_development.add_argument("--model-path", default=str(MODEL_DIR))
+    retrieval_development.add_argument("--archive", default=str(DATA_ARCHIVE))
+    retrieval_development.add_argument(
+        "--evidence-dir",
+        default=str(RETRIEVAL_STUDY_EVIDENCE_DIR),
+    )
+    retrieval_development.add_argument(
+        "--evidence-manifest",
+        default=str(RETRIEVAL_STUDY_EVIDENCE_MANIFEST),
+    )
+    retrieval_development.add_argument("--output-root", default=str(OUTPUT_DIR))
+    retrieval_development.add_argument(
+        "--run-name",
+        default=RETRIEVAL_STUDY_RUN_NAME,
+    )
+    retrieval_development.add_argument("--no-resume", action="store_true")
+    retrieval_development.set_defaults(
+        func=command_retrieval_study_development
+    )
+
+    retrieval_holdout = subparsers.add_parser(
+        "retrieval-study-holdout",
+        help="run baseline and frozen selected retrieval plus RAG on [200:400]",
+    )
+    retrieval_holdout.add_argument("--model-path", default=str(MODEL_DIR))
+    retrieval_holdout.add_argument("--archive", default=str(DATA_ARCHIVE))
+    retrieval_holdout.add_argument(
+        "--evidence-dir",
+        default=str(RETRIEVAL_STUDY_EVIDENCE_DIR),
+    )
+    retrieval_holdout.add_argument(
+        "--evidence-manifest",
+        default=str(RETRIEVAL_STUDY_EVIDENCE_MANIFEST),
+    )
+    retrieval_holdout.add_argument("--output-root", default=str(OUTPUT_DIR))
+    retrieval_holdout.add_argument(
+        "--run-name",
+        default=RETRIEVAL_STUDY_RUN_NAME,
+    )
+    retrieval_holdout.add_argument("--no-resume", action="store_true")
+    retrieval_holdout.set_defaults(func=command_retrieval_study_holdout)
+
+    final_model = subparsers.add_parser(
+        "final-evaluation-prepare-smol",
+        help="download the pinned SmolLM2 source and convert it locally to MLX 4-bit",
+    )
+    final_model.add_argument(
+        "--source-path",
+        default=str(SMOL_SOURCE_DIR),
+    )
+    final_model.add_argument(
+        "--output-path",
+        default=str(SMOL_MODEL_DIR),
+    )
+    final_model.set_defaults(func=command_final_prepare_model)
+
+    final_evidence = subparsers.add_parser(
+        "final-evaluation-prepare-test-evidence",
+        help="extract all 318 final test questions' evidence without inference",
+    )
+    final_evidence.add_argument("--archive", default=str(DATA_ARCHIVE))
+    final_evidence.add_argument(
+        "--evidence-dir",
+        default=str(FINAL_TEST_EVIDENCE_DIR),
+    )
+    final_evidence.set_defaults(func=command_final_prepare_test_evidence)
+
+    final_draft = subparsers.add_parser(
+        "final-evaluation-write-draft",
+        help="write the canonical draft protocol after both models are prepared",
+    )
+    final_draft.add_argument(
+        "--output",
+        default=FINAL_EVALUATION_DRAFT_PROTOCOL,
+    )
+    final_draft.set_defaults(func=command_final_write_draft)
+
+    final_freeze = subparsers.add_parser(
+        "final-evaluation-freeze",
+        help="validate assets and freeze the reviewed draft protocol",
+    )
+    final_freeze.add_argument(
+        "--draft",
+        default=FINAL_EVALUATION_DRAFT_PROTOCOL,
+    )
+    final_freeze.add_argument(
+        "--output",
+        default=FINAL_EVALUATION_FROZEN_PROTOCOL,
+    )
+    final_freeze.set_defaults(func=command_final_freeze)
+
+    final_run = subparsers.add_parser(
+        "final-evaluation-run",
+        help="run the resumable readiness smoke or frozen final test",
+    )
+    final_run.add_argument("--phase", choices=("smoke", "test"), default="smoke")
+    final_run.add_argument(
+        "--draft",
+        default=FINAL_EVALUATION_DRAFT_PROTOCOL,
+    )
+    final_run.add_argument(
+        "--frozen",
+        default=FINAL_EVALUATION_FROZEN_PROTOCOL,
+    )
+    final_run.add_argument("--output-root", default=str(OUTPUT_DIR))
+    final_run.add_argument("--run-name")
+    final_run.set_defaults(func=command_final_run)
+
+    final_audit = subparsers.add_parser(
+        "final-evaluation-audit",
+        help="audit a complete smoke or frozen final run",
+    )
+    final_audit.add_argument("--phase", choices=("smoke", "test"), default="test")
+    final_audit.add_argument(
+        "--draft",
+        default=FINAL_EVALUATION_DRAFT_PROTOCOL,
+    )
+    final_audit.add_argument(
+        "--frozen",
+        default=FINAL_EVALUATION_FROZEN_PROTOCOL,
+    )
+    final_audit.add_argument("--run-dir", required=True)
+    final_audit.set_defaults(func=command_final_audit)
 
     check = subparsers.add_parser("check", help="check environment and completed run")
     check.add_argument(

@@ -1,0 +1,4 @@
+condition,questions,candidate_chunks_total,included_chunks_total,dropped_chunks_total,maximum_dropped_chunks,truncated_questions,qwen2.5_1.5b_instruct_4bit_mean_tokens,smollm2_1.7b_instruct_mlx_4bit_mean_tokens,qwen2.5_1.5b_instruct_4bit_maximum_tokens,smollm2_1.7b_instruct_mlx_4bit_maximum_tokens
+closed_book,318,0,0,0,0,0,67.74842767295597,69.937106918239,115,119
+rag,318,1570,1570,0,0,0,1103.7830188679245,1150.861635220126,1523,1549
+oracle,318,6292,2826,3466,183,128,1939.9716981132076,2012.377358490566,3058,3071

@@ -1,10 +1,42 @@
-# Local TriviaQA + RAG starter
+# TriviaQA RAG — Experiment 1: local inference baseline
 
 This project provides a reproducible first experiment on TriviaQA:
 BM25 retrieval over each question's evidence documents, followed by a comparison
 of `closed_book`, `rag`, and `oracle` using the same local MLX generator.
 The notebook `notebooks/01_triviaqa_rag_it.ipynb` is the educational entry point;
 the `triviaqa_rag` package contains the executable implementation.
+
+## Project stage
+
+**Experiment 1 is a completed local inference baseline, not the final optimized system.**
+All experiments ran on Apple Silicon using MLX and 4-bit models. No model training
+or fine-tuning, Colab, Kaggle, or hosted GPU execution was performed.
+
+Start with the [Experiment 1 record](docs/experiments/01-local-baseline.md),
+[full test analysis](docs/analysis/final-test-318.md), and
+[reproduction guide](docs/reproduction-guide.md).
+
+| Model | Closed-book EM / F1 | RAG EM / F1 | Lexical oracle EM / F1 |
+|---|---:|---:|---:|
+| Qwen2.5 1.5B 4-bit | 22.96 / 34.82 | 57.23 / 68.13 | 65.72 / 75.74 |
+| SmolLM2 1.7B 4-bit | 28.30 / 35.20 | 51.26 / 59.56 | 27.67 / 44.55 |
+
+All 318 prescribed test questions were evaluated: 1,908 outputs, zero execution
+errors. Retrieval alias Recall@5 was 91.19%; alias occurrence does not guarantee
+useful supporting evidence or correct generation. These are baseline results,
+not state-of-the-art claims. SmolLM2's oracle degradation remains an observation
+whose cause was not isolated.
+
+[Report](output/pdf/triviaqa-two-model-final-report.pdf) and
+[poster](output/pdf/triviaqa-two-model-final-poster-A1.pdf) are **Experiment 1
+snapshot drafts**, not final project deliverables. Their historical filenames
+use `final` to identify this experiment's frozen test, not project completion.
+
+**Next step (planned, not started):** assess Colab or Kaggle GPU feasibility,
+stronger inference baselines, and whether a justified training/fine-tuning
+experiment is appropriate. Choose settings on training/validation data. The
+318 test questions have already been evaluated; any later comparison must
+report this reuse honestly and must not tune on their outcomes.
 
 ## What it measures
 
@@ -162,18 +194,14 @@ document provenance, supplied context, evidence coverage, official per-question
 metrics, fingerprint, and timings. The summary distinguishes missing evidence,
 missing oracle coverage, and generation errors.
 
-## Limitations and remaining work
+## Limitations and next phase
 
-This version completes the initial local setup and diagnostic experiment.
-The full course project still requires:
+Experiment 1 is local, inference-only and uses question-associated evidence,
+small quantized models and a lexical oracle. It includes bounded validation
+prompt/retrieval studies and a frozen test, not a full 7,900-question validation
+sweep. Results and drafts are preserved as the starting point for improvement.
 
-- evaluating the full validation set, then the test set without tuning on test;
-- comparing additional generators and retrievers under consistent conditions;
-- reporting the full evaluation, analysing errors, and preparing the report
-  and poster;
-- maintaining a genuine Git development history as experiments and code evolve.
-  The initial commit records the working starter; subsequent commits should
-  document actual changes made during the project.
-
-A Colab generation backend is a possible future alternative. The current MLX
-backend is designed for Apple Silicon; Colab support needs a separate backend.
+The next phase will consider Colab/Kaggle and possible training after selecting
+an appropriate GPU backend, model and validation protocol. The current MLX
+backend is for Apple Silicon and is not a Colab/CUDA backend. No cloud job,
+training run or paid resource has been started.

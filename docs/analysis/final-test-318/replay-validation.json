@@ -1,0 +1,63 @@
+{
+  "audit": {
+    "cleaned_predictions": 1908,
+    "context_plan_sha256": "ef8ccc93ff69deb06a4108c35cb553589183b0ec9e8767f2f3bc7ae54c4690aa",
+    "errors": 0,
+    "logical_outputs": 1908,
+    "models": [
+      {
+        "artifact_tree_sha256": "73873b3fcef9aea2b01ed766524a722c6420e28bb8f8b05e7eb50ea72034a03c",
+        "bits": 4,
+        "group_size": 64,
+        "license": "Apache-2.0",
+        "local_path": "models/Qwen2.5-1.5B-Instruct-4bit",
+        "model_id": "qwen2.5_1.5b_instruct_4bit",
+        "quantization_mode": "affine",
+        "quantize": true,
+        "repo_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+        "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+        "source_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "source_revision": "",
+        "source_tree_sha256": ""
+      },
+      {
+        "artifact_tree_sha256": "0115219c9d0e7232db0cdba7d09a95e0b7495b4cf43e5783fc065fbf0733c266",
+        "bits": 4,
+        "group_size": 64,
+        "license": "Apache-2.0",
+        "local_path": "models/SmolLM2-1.7B-Instruct-MLX-4bit",
+        "model_id": "smollm2_1.7b_instruct_mlx_4bit",
+        "quantization_mode": "affine",
+        "quantize": true,
+        "repo_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "source_repo_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "source_revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "source_tree_sha256": "6ad6ae683826b99a413c12fadb3692b704fa9c081a8c2e82f15aa8207c0dc059"
+      }
+    ],
+    "passed": true,
+    "phase": "test",
+    "question_count": 318,
+    "raw_outputs": 1908,
+    "run_fingerprint": "e7871a5af18383a05c1dd885ea2def86233db13162524f0f6a008fa9abd6e8ab",
+    "schema_version": 1
+  },
+  "checks": {
+    "budget_violations": 0,
+    "cleaned_predictions": 1908,
+    "context_chunk_checks": 4396,
+    "generation_errors": 0,
+    "maximum_input_tokens": 3071,
+    "missing_evidence_files": 0,
+    "prompt_checks": 1908,
+    "raw_changed_by_cleaner": 4,
+    "raw_nonempty_outputs": 1908,
+    "raw_outputs": 1908,
+    "retrieval_rank_checks": 9222,
+    "shared_context_checks": 1908
+  },
+  "question_ids_sha256": "dc1a0d91647f4004cf7796cbd2cfc3c69c2e5a2eb9f07a86ed3d32a230dd71da",
+  "replay_rows_sha256": "ec4da0c8d3e3c18bbe816c34f30f3677523bd79531044b744a9eecb089df436d",
+  "result_rows": 1908
+}

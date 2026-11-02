@@ -1,0 +1,118 @@
+{
+  "assets": {
+    "conversion_manifest_sha256": "3e97edbe3c078d6c17df6ef3cb88f15d50c208475c5b1757d7503d7a4eae7f23",
+    "dataset": {
+      "archive_sha256": "ef94fac6db0541e5bb5b27020d067a8b13b1c1ffc52717e836832e02aaed87b9",
+      "evidence_manifest_sha256": "0ca40058e24cf707e54436c3f9d408b76869e4206af40604007a7e837cd8d893",
+      "evidence_tree_sha256": "a3766bc9e7080b830e63c8ac73bc70057a8b36c559b2c016fcc5e540a3ffb9e1",
+      "source_url": "http://nlp.cs.washington.edu/triviaqa/data/triviaqa-rc.tar.gz",
+      "test_split_sha256": "d1dd9213a1f2713fba85a1e6ea949df6213e9ad7b56718decee27e4060ce9182"
+    },
+    "environment": {
+      "lock_sha256": "3df20d07183679179c70dd01bfbf533553bda6c6a4bb41ea3979e41bd1124a43",
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "pyproject_sha256": "68f31f886578d8ae9f6db99feda9d7b4489ccbb332ddad30a426499977f002da",
+      "python": "3.12.7 (v3.12.7:0b05ead877f, Sep 30 2024, 23:18:00) [Clang 13.0.0 (clang-1300.0.29.30)]"
+    },
+    "implementation_sha256": "81f3bc0978ae172f3dc2022831863e923a34ba596937760327d2ee5e5ef152c9",
+    "models": [
+      {
+        "artifact_tree_sha256": "73873b3fcef9aea2b01ed766524a722c6420e28bb8f8b05e7eb50ea72034a03c",
+        "bits": 4,
+        "group_size": 64,
+        "license": "Apache-2.0",
+        "local_path": "models/Qwen2.5-1.5B-Instruct-4bit",
+        "model_id": "qwen2.5_1.5b_instruct_4bit",
+        "quantization_mode": "affine",
+        "quantize": true,
+        "repo_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+        "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+        "source_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "source_revision": "",
+        "source_tree_sha256": ""
+      },
+      {
+        "artifact_tree_sha256": "0115219c9d0e7232db0cdba7d09a95e0b7495b4cf43e5783fc065fbf0733c266",
+        "bits": 4,
+        "group_size": 64,
+        "license": "Apache-2.0",
+        "local_path": "models/SmolLM2-1.7B-Instruct-MLX-4bit",
+        "model_id": "smollm2_1.7b_instruct_mlx_4bit",
+        "quantization_mode": "affine",
+        "quantize": true,
+        "repo_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "source_repo_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "source_revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "source_tree_sha256": "6ad6ae683826b99a413c12fadb3692b704fa9c081a8c2e82f15aa8207c0dc059"
+      }
+    ],
+    "scorer": {
+      "path": "evaluation/triviaqa_evaluation.py",
+      "repo": "https://github.com/mandarjoshi90/triviaqa",
+      "revision": "51b53595131828a00a1fed09cca9c87f512090e2",
+      "sha256": "51785a3bc2e02a8f1ebf9db3aa18834c6a5daa5089ee5d435c99e0babf4be682"
+    }
+  },
+  "fingerprint": "4471a1ce5e52907a83fc59fcd21c075906f6b996651c0cf7628f594220bb0e89",
+  "freeze_status": "frozen",
+  "frozen_at": "2026-10-31T11:53:57.906837+00:00",
+  "protocol": {
+    "chunk": {
+      "overlap": 40,
+      "words": 140
+    },
+    "conditions": [
+      "closed_book",
+      "rag",
+      "oracle"
+    ],
+    "generation": {
+      "max_input_tokens": 3072,
+      "max_new_tokens": 24
+    },
+    "models": [
+      {
+        "artifact_tree_sha256": "73873b3fcef9aea2b01ed766524a722c6420e28bb8f8b05e7eb50ea72034a03c",
+        "bits": 4,
+        "group_size": 64,
+        "license": "Apache-2.0",
+        "local_path": "models/Qwen2.5-1.5B-Instruct-4bit",
+        "model_id": "qwen2.5_1.5b_instruct_4bit",
+        "quantization_mode": "affine",
+        "quantize": true,
+        "repo_id": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+        "revision": "8b403126fc14f14cfc99bb4cfa72ecbc129ea677",
+        "source_repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "source_revision": "",
+        "source_tree_sha256": ""
+      },
+      {
+        "artifact_tree_sha256": "0115219c9d0e7232db0cdba7d09a95e0b7495b4cf43e5783fc065fbf0733c266",
+        "bits": 4,
+        "group_size": 64,
+        "license": "Apache-2.0",
+        "local_path": "models/SmolLM2-1.7B-Instruct-MLX-4bit",
+        "model_id": "smollm2_1.7b_instruct_mlx_4bit",
+        "quantization_mode": "affine",
+        "quantize": true,
+        "repo_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "source_repo_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "source_revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "source_tree_sha256": "6ad6ae683826b99a413c12fadb3692b704fa9c081a8c2e82f15aa8207c0dc059"
+      }
+    ],
+    "name": "triviaqa-two-model-final-v1",
+    "prompt_version": "triviaqa-local-v1",
+    "rag_k": 5,
+    "retrieval_k": 10,
+    "smoke_limit": 20,
+    "smoke_offset": 0,
+    "smoke_split": "validation",
+    "test_limit": 318,
+    "test_offset": 0,
+    "test_split": "test"
+  },
+  "schema_version": 1
+}

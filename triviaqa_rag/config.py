@@ -11,6 +11,12 @@ PROCESSED_DIR = PROJECT_ROOT / "data/processed"
 SPLIT_DIR = PROCESSED_DIR / "splits"
 EVIDENCE_DIR = PROCESSED_DIR / "evidence/wikipedia"
 MODEL_DIR = PROJECT_ROOT / "models/Qwen2.5-1.5B-Instruct-4bit"
+SMOL_MODEL_DIR = (
+    PROJECT_ROOT / "models/SmolLM2-1.7B-Instruct-MLX-4bit"
+)
+SMOL_SOURCE_DIR = (
+    PROJECT_ROOT / "models/source/HuggingFaceTB/SmolLM2-1.7B-Instruct"
+)
 OUTPUT_DIR = PROJECT_ROOT / "outputs/runs"
 PROMPT_STUDY_EVIDENCE_DIR = (
     PROCESSED_DIR / "prompt-study/evidence/wikipedia"
@@ -30,6 +36,23 @@ MODEL_REPO = "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
 MODEL_REVISION = "8b403126fc14f14cfc99bb4cfa72ecbc129ea677"
 MODEL_CONTEXT_TOKENS = 32_768
 MAX_NEW_TOKENS = 256
+
+SMOL_MODEL_REPO = "HuggingFaceTB/SmolLM2-1.7B-Instruct"
+SMOL_MODEL_REVISION = "31b70e2e869a7173562077fd711b654946d38674"
+SMOL_SOURCE_WEIGHT_BYTES = 3_422_777_952
+MODEL_FREE_SPACE_RESERVE_BYTES = 10 * 1024**3
+FINAL_TEST_EVIDENCE_DIR = (
+    PROCESSED_DIR / "final-test/evidence/wikipedia"
+)
+FINAL_TEST_EVIDENCE_MANIFEST = (
+    PROCESSED_DIR / "final-test/evidence_manifest.json"
+)
+FINAL_EVALUATION_DRAFT_PROTOCOL = (
+    "docs/agent-work/final-evaluation/protocol.draft.json"
+)
+FINAL_EVALUATION_FROZEN_PROTOCOL = (
+    "docs/agent-work/final-evaluation/protocol.frozen.json"
+)
 
 SCORER_REPO = "https://github.com/mandarjoshi90/triviaqa"
 SCORER_REVISION = "51b53595131828a00a1fed09cca9c87f512090e2"

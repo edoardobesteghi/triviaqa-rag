@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="70" y="36" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#17212b">Closed-book to RAG exact-match transitions</text>
+<line x1="70" y1="820.0" x2="970" y2="820.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="824.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">0</text>
+<line x1="70" y1="672.0" x2="970" y2="672.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="676.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">29</text>
+<line x1="70" y1="524.0" x2="970" y2="524.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="528.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">59</text>
+<line x1="70" y1="376.0" x2="970" y2="376.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="380.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">88</text>
+<line x1="70" y1="228.0" x2="970" y2="228.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="232.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">117</text>
+<line x1="70" y1="80.0" x2="970" y2="80.0" stroke="#d9dee3" stroke-width="1"/>
+<text x="60" y="84.0" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#52606d">146</text>
+<text x="24" y="450.0" transform="rotate(-90 24 450.0)" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#52606d">Questions</text>
+<rect x="133.0" y="572.2" width="76.0" height="247.8" fill="#176B87" rx="2"/>
+<text x="171.0" y="567.2" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">49</text>
+<rect x="214.0" y="147.3" width="76.0" height="672.7" fill="#D97706" rx="2"/>
+<text x="252.0" y="142.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">133</text>
+<rect x="295.0" y="698.6" width="76.0" height="121.4" fill="#2B8A3E" rx="2"/>
+<text x="333.0" y="693.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">24</text>
+<rect x="376.0" y="253.5" width="76.0" height="566.5" fill="#B42318" rx="2"/>
+<text x="414.0" y="248.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">112</text>
+<text x="295.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">Qwen2.5</text>
+<text x="295.0" y="861" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">1.5B</text>
+<rect x="583.0" y="516.5" width="76.0" height="303.5" fill="#176B87" rx="2"/>
+<text x="621.0" y="511.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">60</text>
+<rect x="664.0" y="299.0" width="76.0" height="521.0" fill="#D97706" rx="2"/>
+<text x="702.0" y="294.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">103</text>
+<rect x="745.0" y="668.3" width="76.0" height="151.7" fill="#2B8A3E" rx="2"/>
+<text x="783.0" y="663.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">30</text>
+<rect x="826.0" y="187.7" width="76.0" height="632.3" fill="#B42318" rx="2"/>
+<text x="864.0" y="182.7" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#17212b">125</text>
+<text x="745.0" y="844" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">SmolLM2</text>
+<text x="745.0" y="861" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#17212b">1.7B</text>
+<rect x="70" y="925" width="16" height="16" fill="#176B87" rx="2"/>
+<text x="94" y="938" font-family="Arial, sans-serif" font-size="13" fill="#17212b">both correct</text>
+<rect x="295" y="925" width="16" height="16" fill="#D97706" rx="2"/>
+<text x="319" y="938" font-family="Arial, sans-serif" font-size="13" fill="#17212b">rag helped</text>
+<rect x="520" y="925" width="16" height="16" fill="#2B8A3E" rx="2"/>
+<text x="544" y="938" font-family="Arial, sans-serif" font-size="13" fill="#17212b">rag hurt</text>
+<rect x="745" y="925" width="16" height="16" fill="#B42318" rx="2"/>
+<text x="769" y="938" font-family="Arial, sans-serif" font-size="13" fill="#17212b">both incorrect</text>
+</svg>

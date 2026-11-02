@@ -1,0 +1,9 @@
+model_id,model,transition,count,percent,mean_f1_delta_percent
+qwen2.5_1.5b_instruct_4bit,Qwen2.5 1.5B Instruct 4-bit,both_correct,49,15.40880503144654,0.0
+qwen2.5_1.5b_instruct_4bit,Qwen2.5 1.5B Instruct 4-bit,rag_helped,133,41.82389937106918,85.44297421168392
+qwen2.5_1.5b_instruct_4bit,Qwen2.5 1.5B Instruct 4-bit,rag_hurt,24,7.547169811320755,-75.6694394929689
+qwen2.5_1.5b_instruct_4bit,Qwen2.5 1.5B Instruct 4-bit,both_incorrect,112,35.22012578616352,9.33564477969368
+smollm2_1.7b_instruct_mlx_4bit,SmolLM2 1.7B Instruct 4-bit,both_correct,60,18.867924528301888,0.0
+smollm2_1.7b_instruct_mlx_4bit,SmolLM2 1.7B Instruct 4-bit,rag_helped,103,32.38993710691824,90.78445287183152
+smollm2_1.7b_instruct_mlx_4bit,SmolLM2 1.7B Instruct 4-bit,rag_hurt,30,9.433962264150944,-73.64526214526215
+smollm2_1.7b_instruct_mlx_4bit,SmolLM2 1.7B Instruct 4-bit,both_incorrect,125,39.308176100628934,4.829521225248779

@@ -1,0 +1,270 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=594mm,paperheight=841mm,margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{ink}{HTML}{17212B}
+\definecolor{paper}{HTML}{F7F8F5}
+\definecolor{teal}{HTML}{176B87}
+\definecolor{deepgreen}{HTML}{175D4B}
+\definecolor{orange}{HTML}{D97706}
+\definecolor{coral}{HTML}{B42318}
+\definecolor{mint}{HTML}{DCEDE6}
+\definecolor{bluewash}{HTML}{E6F1F4}
+\definecolor{orangeWash}{HTML}{FBEDD9}
+
+\newcommand{\sectionhead}[2]{%
+  \vspace{7mm}%
+  {\color{#1}\rule{\linewidth}{2.2mm}}\par\vspace{1.5mm}%
+  {\fontsize{36}{40}\selectfont\bfseries\color{#1}#2}\par\vspace{3mm}%
+}
+\newcommand{\smallnote}[1]{{\fontsize{18}{22}\selectfont\color{ink!75}#1}}
+\newcommand{\kpi}[3]{%
+  \begin{minipage}[t]{0.44\linewidth}
+    \centering
+    \begin{tikzpicture}
+      \node[fill=#1!10,draw=#1,line width=1.2pt,rounded corners=2mm,
+            minimum width=38mm,minimum height=31mm,align=center,inner sep=2.5mm]
+      {{\fontsize{44}{48}\selectfont\bfseries\color{#1}#2}\\[1mm]
+       {\fontsize{19}{23}\selectfont\color{ink}#3}};
+    \end{tikzpicture}
+  \end{minipage}%
+}
+
+\hypersetup{
+  pdftitle={Question-Associated Evidence for Retrieval-Augmented Trivia Question Answering},
+  pdfauthor={Edoardo Besteghi and Luka Sagolj},
+  pdfsubject={ATNLP course project draft A1 poster}
+}
+
+\begin{document}
+\color{ink}
+\pagecolor{paper}
+\setlength{\fboxsep}{0pt}
+\noindent\colorbox{deepgreen}{%
+\begin{minipage}[t][108mm][t]{\textwidth}
+\color{white}\vspace{10mm}
+\hspace{8mm}{\fontsize{22}{26}\selectfont\bfseries ATNLP COURSE PROJECT \quad DRAFT A1 POSTER}\par
+\vspace{9mm}
+\hspace{8mm}\begin{minipage}{0.94\textwidth}
+\fontsize{40}{46}\selectfont\bfseries\raggedright
+Question-Associated Evidence for Retrieval-Augmented Trivia Question Answering
+\end{minipage}\par
+\vspace{13mm}
+\hspace{8mm}{\fontsize{27}{31}\selectfont Edoardo Besteghi \quad and \quad Luka Sagolj}
+\end{minipage}}
+
+\noindent{\color{teal}\rule{\textwidth}{5mm}}\par
+\vspace{7mm}
+
+\begin{minipage}[t]{0.315\textwidth}
+  \sectionhead{teal}{1. Question and design}
+  {\fontsize{24}{29}\selectfont
+  Can small local instruction models use supplied Wikipedia evidence?
+  We compare \textbf{closed book}, \textbf{BM25 RAG}, and \textbf{lexical oracle}
+  on all 318 verified-Wikipedia-dev questions.}
+
+  \vspace{7mm}
+  \begin{tikzpicture}[node distance=5mm,>=latex,font=\fontsize{20}{24}\selectfont]
+    \node[draw=teal,fill=bluewash,line width=1pt,rounded corners=2mm,
+          text width=145mm,align=center,inner sep=3mm] (q) {Question and supplied evidence};
+    \node[draw=teal,fill=white,line width=1pt,rounded corners=2mm,
+          below=of q,text width=145mm,align=center,inner sep=3mm] (bm)
+      {BM25: 140-word chunks / 40 overlap\\top 10 retrieved};
+    \node[draw=orange,fill=orangeWash,line width=1pt,rounded corners=2mm,
+          below=of bm,xshift=-36mm,text width=65mm,align=center,inner sep=3mm] (rag)
+      {RAG\\top 5};
+    \node[draw=coral,fill=white,line width=1pt,rounded corners=2mm,
+          below=of bm,xshift=36mm,text width=65mm,align=center,inner sep=3mm] (oracle)
+      {Oracle\\alias candidates};
+    \node[draw=deepgreen,fill=white,line width=1pt,rounded corners=2mm,
+          below=34mm of bm,text width=145mm,align=center,inner sep=3mm] (models)
+      {Qwen2.5 1.5B 4-bit \quad | \quad SmolLM2 1.7B 4-bit};
+    \draw[->,teal,line width=1.2pt] (q) -- (bm);
+    \draw[->,orange,line width=1.2pt] (bm.south west) -- (rag.north);
+    \draw[->,coral,line width=1.2pt] (bm.south east) -- (oracle.north);
+    \draw[->,deepgreen,line width=1.2pt] (rag.south) -- (models.north west);
+    \draw[->,deepgreen,line width=1.2pt] (oracle.south) -- (models.north east);
+  \end{tikzpicture}
+
+  \sectionhead{teal}{2. Reproducible test}
+  {\fontsize{23}{28}\selectfont
+  \begin{itemize}[leftmargin=7mm,itemsep=3mm]
+    \item 318 frozen test questions; no tuning on test.
+    \item Shared message prefix for both models; maximum 3,072 input tokens.
+    \item Greedy decoding; at most 24 new tokens.
+    \item Official EM/F1; raw and cleaned outputs retained.
+  \end{itemize}}
+  \vspace{2mm}
+  \begin{tikzpicture}
+    \node[draw=teal,fill=bluewash,line width=1pt,rounded corners=2mm,
+          text width=152mm,align=left,inner sep=4mm,font=\fontsize{18}{22}\selectfont]
+    {1,908 / 1,908 logical outputs\\
+     0 generation errors\\
+     0 missing evidence files\\
+     9,222 BM25 ranks replayed\\
+     3,071 maximum planned tokens};
+  \end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \sectionhead{orange}{3. Retrieval coverage}
+  \includegraphics[width=\linewidth]{figures/retrieval-coverage.pdf}
+  \vspace{7mm}
+  {\fontsize{22}{27}\selectfont
+  RAG supplied-context coverage equals Recall@5 because no RAG prefix was lost
+  to the token budget. Oracle candidate coverage is complete; one candidate
+  differed under the narrower normalized-alias replay.}
+
+  \sectionhead{orange}{4. Frozen results}
+  {\fontsize{18}{22}\selectfont
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}p{57mm}p{32mm}rr@{}}
+    \toprule
+    \textbf{Model} & \textbf{Condition} & \textbf{EM} & \textbf{F1}\\
+    \midrule
+    Qwen & Closed & 22.96 & 34.82\\
+    Qwen & RAG & 57.23 & 68.13\\
+    Qwen & Oracle & \textbf{65.72} & \textbf{75.74}\\
+    SmolLM2 & Closed & 28.30 & 35.20\\
+    SmolLM2 & RAG & 51.26 & 59.56\\
+    SmolLM2 & Oracle & 27.67 & 44.55\\
+    \bottomrule
+  \end{tabular}}
+
+  \vspace{7mm}
+  \includegraphics[width=\linewidth]{figures/final-test-scores.pdf}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.315\textwidth}
+  \sectionhead{deepgreen}{5. RAG changes answers}
+  {\fontsize{22}{27}\selectfont
+  Closed-book to RAG exact-match transitions:}
+  \vspace{3mm}
+  {\fontsize{17}{21}\selectfont
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    \textbf{Model / start} & \textbf{RAG correct} & \textbf{RAG wrong}\\
+    \midrule
+    Qwen / correct & 49 & 24\\
+    Qwen / wrong & 133 & 112\\
+    SmolLM2 / correct & 60 & 30\\
+    SmolLM2 / wrong & 103 & 125\\
+    \bottomrule
+  \end{tabular}}\par
+  \vspace{5mm}
+  {\fontsize{23}{28}\selectfont
+  Both models benefit strongly, but evidence can also redirect a correct
+  closed-book answer to an unsupported one.}
+
+  \vspace{7mm}
+  \begin{tikzpicture}
+    \node[draw=orange,fill=orangeWash,line width=1pt,rounded corners=2mm,
+          text width=156mm,align=left,inner sep=4mm,font=\fontsize{18}{23}\selectfont]
+    {\textbf{Example help:} Qwen changes the Habsburg-name answer from
+     \emph{Austria} to \emph{Switzerland} with RAG.\\
+     \vspace{3mm}
+     \textbf{Example hurt:} SmolLM2 changes the Spitfire producer from
+     \emph{Supermarine} to \emph{Vickers-Armstrongs}.};
+  \end{tikzpicture}
+
+  \sectionhead{deepgreen}{6. Model pattern}
+  {\fontsize{20}{25}\selectfont
+  \textbf{Qwen} leads RAG F1 and oracle EM/F1. \textbf{SmolLM2} is slightly
+  higher in closed-book EM and improves with RAG, but its oracle score falls
+  below RAG. This is an oracle-condition difference; input length is a possible
+  confound, not an isolated cause.\par}
+  \vspace{5mm}
+  \kpi{teal}{65.72}{Qwen oracle EM}\hfill
+  \kpi{orange}{51.26}{SmolLM2 RAG EM}
+
+  \sectionhead{coral}{Limits and takeaway}
+  {\fontsize{22}{27}\selectfont
+  \begin{itemize}[leftmargin=7mm,itemsep=2.5mm]
+    \item Evidence is question-associated, not a global Wikipedia corpus.
+    \item Oracle matching is lexical, not a strict upper bound.
+    \item Models are small and 4-bit quantized.
+    \item Pretraining contamination cannot be excluded.
+    \item One frozen 318-question run; intervals are descriptive.
+  \end{itemize}}
+  \vspace{5mm}
+  \begin{tikzpicture}
+    \node[fill=deepgreen,text=white,line width=1pt,rounded corners=2mm,
+          text width=156mm,align=center,inner sep=5mm,font=\fontsize{23}{28}\selectfont\bfseries]
+      {Evidence helps, but longer context is not automatically better.};
+  \end{tikzpicture}
+\end{minipage}
+
+\vspace{6mm}
+\noindent\colorbox{bluewash}{%
+\begin{minipage}{\textwidth}
+\vspace{5mm}
+\hspace{7mm}{\fontsize{29}{33}\selectfont\bfseries\color{teal}What the frozen evidence supports}\par
+\vspace{3mm}
+\noindent\hspace{7mm}%
+\begin{minipage}[t]{0.22\textwidth}
+  {\fontsize{31}{35}\selectfont\bfseries\color{teal}+34.28 pp}\par
+  {\fontsize{18}{22}\selectfont Qwen RAG EM gain over closed book}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\textwidth}
+  {\fontsize{31}{35}\selectfont\bfseries\color{orange}+22.96 pp}\par
+  {\fontsize{18}{22}\selectfont SmolLM2 RAG EM gain over closed book}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\textwidth}
+  {\fontsize{31}{35}\selectfont\bfseries\color{teal}+8.49 / -23.58 pp}\par
+  {\fontsize{18}{22}\selectfont Qwen / SmolLM2 EM change from RAG to oracle}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\textwidth}
+  {\fontsize{31}{35}\selectfont\bfseries\color{coral}91.19\% / 94.03\%}\par
+  {\fontsize{18}{22}\selectfont Alias hit at ranks 5 / 10}
+\end{minipage}
+\vspace{5mm}
+\end{minipage}}
+
+\vspace{6mm}
+\noindent\colorbox{deepgreen}{%
+\begin{minipage}{\textwidth}
+\vspace{6mm}
+\hspace{8mm}{\fontsize{25}{30}\selectfont\bfseries\color{white}Takeaway: sparse evidence is effective; model choice and context length still matter.}\par
+\vspace{6mm}
+\end{minipage}}
+
+\vspace{5mm}
+\noindent\colorbox{orangeWash}{%
+\begin{minipage}{\textwidth}
+\vspace{5mm}
+\hspace{7mm}{\fontsize{27}{31}\selectfont\bfseries\color{orange}Protocol integrity}\par
+\vspace{3mm}
+\noindent\hspace{7mm}%
+\begin{minipage}[t]{0.27\textwidth}
+  {\fontsize{20}{24}\selectfont\textbf{318 x 2 x 3 = 1,908}\par Frozen logical outputs}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+  {\fontsize{20}{24}\selectfont\textbf{9,222 + 4,396}\par BM25 ranks and supplied chunks replayed}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+  {\fontsize{20}{24}\selectfont\textbf{0 RAG truncations; 128 oracle questions truncated}\par Shared 3,072-token planning budget}
+\end{minipage}
+\vspace{5mm}
+\end{minipage}}
+
+\vfill
+{\fontsize{17}{21}\selectfont\color{ink!72}
+Sources: Joshi et al. (2017) TriviaQA; Lewis et al. (2020) RAG;
+Robertson and Zaragoza (2009) BM25; Qwen Team (2025);
+Ben Allal et al. (2025) SmolLM2. \hfill Draft for course review, 31 October 2026.}
+
+\end{document}
