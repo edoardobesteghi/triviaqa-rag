@@ -1,0 +1,247 @@
+{
+  "qa": {
+    "alias_groups": [
+      {
+        "absent_success_rate": null,
+        "alias_in_supplied_context": true,
+        "conditional_exact_match": 0.6103448275862069,
+        "conditional_mean_f1": 0.7213062291672213,
+        "exact_match_correct": 177,
+        "exact_match_wrong": 113,
+        "model_id": "qwen2.5_1.5b_instruct_4bit",
+        "present_error_rate": 0.3896551724137931,
+        "questions": 290
+      },
+      {
+        "absent_success_rate": 0.17857142857142858,
+        "alias_in_supplied_context": false,
+        "conditional_exact_match": 0.17857142857142858,
+        "conditional_mean_f1": 0.2669457526600384,
+        "exact_match_correct": 5,
+        "exact_match_wrong": 23,
+        "model_id": "qwen2.5_1.5b_instruct_4bit",
+        "present_error_rate": null,
+        "questions": 28
+      },
+      {
+        "absent_success_rate": null,
+        "alias_in_supplied_context": true,
+        "conditional_exact_match": 0.5379310344827586,
+        "conditional_mean_f1": 0.6240172200727875,
+        "exact_match_correct": 156,
+        "exact_match_wrong": 134,
+        "model_id": "smollm2_1.7b_instruct_mlx_4bit",
+        "present_error_rate": 0.46206896551724136,
+        "questions": 290
+      },
+      {
+        "absent_success_rate": 0.25,
+        "alias_in_supplied_context": false,
+        "conditional_exact_match": 0.25,
+        "conditional_mean_f1": 0.3007745522451405,
+        "exact_match_correct": 7,
+        "exact_match_wrong": 21,
+        "model_id": "smollm2_1.7b_instruct_mlx_4bit",
+        "present_error_rate": null,
+        "questions": 28
+      }
+    ],
+    "checks": {
+      "alias_absent_by_model": {
+        "qwen2.5_1.5b_instruct_4bit": 28,
+        "smollm2_1.7b_instruct_mlx_4bit": 28
+      },
+      "alias_present_by_model": {
+        "qwen2.5_1.5b_instruct_4bit": 290,
+        "smollm2_1.7b_instruct_mlx_4bit": 290
+      },
+      "conditions": [
+        "closed_book",
+        "rag",
+        "oracle"
+      ],
+      "context_plan_rows": 954,
+      "logical_outputs": 1908,
+      "models": [
+        "qwen2.5_1.5b_instruct_4bit",
+        "smollm2_1.7b_instruct_mlx_4bit"
+      ],
+      "questions": 318,
+      "result_plan_alignment_checks": 1908,
+      "run_fingerprint_checks": 1908
+    },
+    "no_change": [
+      {
+        "both_correct": 49,
+        "both_wrong": 112,
+        "different_f1_values": 73,
+        "different_prediction_strings": 118,
+        "model_id": "qwen2.5_1.5b_instruct_4bit",
+        "same_em_questions": 161
+      },
+      {
+        "both_correct": 60,
+        "both_wrong": 125,
+        "different_f1_values": 46,
+        "different_prediction_strings": 125,
+        "model_id": "smollm2_1.7b_instruct_mlx_4bit",
+        "same_em_questions": 185
+      }
+    ],
+    "six_groups": [
+      {
+        "condition": "closed_book",
+        "exact_match_percent": 22.955974842767297,
+        "f1_percent": 34.817256338519286,
+        "model_id": "qwen2.5_1.5b_instruct_4bit",
+        "questions": 318
+      },
+      {
+        "condition": "rag",
+        "exact_match_percent": 57.23270440251572,
+        "f1_percent": 68.12996463301113,
+        "model_id": "qwen2.5_1.5b_instruct_4bit",
+        "questions": 318
+      },
+      {
+        "condition": "oracle",
+        "exact_match_percent": 65.72327044025157,
+        "f1_percent": 75.73599193436803,
+        "model_id": "qwen2.5_1.5b_instruct_4bit",
+        "questions": 318
+      },
+      {
+        "condition": "closed_book",
+        "exact_match_percent": 28.30188679245283,
+        "f1_percent": 35.19980249622752,
+        "model_id": "smollm2_1.7b_instruct_mlx_4bit",
+        "questions": 318
+      },
+      {
+        "condition": "rag",
+        "exact_match_percent": 51.257861635220124,
+        "f1_percent": 59.5555601521926,
+        "model_id": "smollm2_1.7b_instruct_mlx_4bit",
+        "questions": 318
+      },
+      {
+        "condition": "oracle",
+        "exact_match_percent": 27.67295597484277,
+        "f1_percent": 44.548535984078654,
+        "model_id": "smollm2_1.7b_instruct_mlx_4bit",
+        "questions": 318
+      }
+    ]
+  },
+  "retrieval": {
+    "checks": {
+      "adoption": "not adopted; the baseline remains the project default and the selected alternative remains an experimental condition",
+      "development_questions": 200,
+      "holdout_questions": 200,
+      "rank_checks": 9514,
+      "ranking_sets": 1000,
+      "raw_holdout_indices_preserved": 200
+    },
+    "metrics": [
+      {
+        "method": "baseline_bm25",
+        "method_label": "BM25",
+        "questions": 200,
+        "rag_exact_match_percent": null,
+        "rag_f1_percent": null,
+        "recall_at_10_count": 177,
+        "recall_at_10_percent": 88.5,
+        "recall_at_1_count": 98,
+        "recall_at_1_percent": 49.0,
+        "recall_at_5_count": 156,
+        "recall_at_5_percent": 78.0,
+        "slice": "development_[0:200]",
+        "supplied_context_alias_recall_percent": null
+      },
+      {
+        "method": "title_bm25",
+        "method_label": "Title BM25",
+        "questions": 200,
+        "rag_exact_match_percent": null,
+        "rag_f1_percent": null,
+        "recall_at_10_count": 176,
+        "recall_at_10_percent": 88.0,
+        "recall_at_1_count": 97,
+        "recall_at_1_percent": 48.5,
+        "recall_at_5_count": 154,
+        "recall_at_5_percent": 77.0,
+        "slice": "development_[0:200]",
+        "supplied_context_alias_recall_percent": null
+      },
+      {
+        "method": "tfidf_cosine",
+        "method_label": "TF-IDF cosine",
+        "questions": 200,
+        "rag_exact_match_percent": null,
+        "rag_f1_percent": null,
+        "recall_at_10_count": 180,
+        "recall_at_10_percent": 90.0,
+        "recall_at_1_count": 107,
+        "recall_at_1_percent": 53.5,
+        "recall_at_5_count": 158,
+        "recall_at_5_percent": 79.0,
+        "slice": "development_[0:200]",
+        "supplied_context_alias_recall_percent": null
+      },
+      {
+        "method": "baseline_bm25",
+        "method_label": "BM25",
+        "questions": 200,
+        "rag_exact_match_percent": 42.5,
+        "rag_f1_percent": 51.92153995814986,
+        "recall_at_10_count": 171,
+        "recall_at_10_percent": 85.5,
+        "recall_at_1_count": 93,
+        "recall_at_1_percent": 46.5,
+        "recall_at_5_count": 157,
+        "recall_at_5_percent": 78.5,
+        "slice": "holdout_[200:400]",
+        "supplied_context_alias_recall_percent": 78.5
+      },
+      {
+        "method": "tfidf_cosine",
+        "method_label": "TF-IDF cosine",
+        "questions": 200,
+        "rag_exact_match_percent": 42.5,
+        "rag_f1_percent": 51.73143186363001,
+        "recall_at_10_count": 173,
+        "recall_at_10_percent": 86.5,
+        "recall_at_1_count": 98,
+        "recall_at_1_percent": 49.0,
+        "recall_at_5_count": 160,
+        "recall_at_5_percent": 80.0,
+        "slice": "holdout_[200:400]",
+        "supplied_context_alias_recall_percent": 80.0
+      }
+    ]
+  },
+  "schema_version": 1,
+  "scope": "existing-output post-hoc analysis; no model inference",
+  "source_hashes": {
+    "data/processed/splits/test.jsonl": "d1dd9213a1f2713fba85a1e6ea949df6213e9ad7b56718decee27e4060ce9182",
+    "data/processed/splits/validation.jsonl": "9d9e63242229c05ede0e9442f5abd63f14da43740eac4064ec2ebba8f35e4486",
+    "docs/analysis/final-test-318/six-group-summary.csv": "277c66d0dba5cd3ef7e4fea26750521dea8a78fdf4564ad57db2eb3b9aa57bc0",
+    "outputs/runs/final-evaluation-test-318-two-models/context_plan.jsonl": "a5bc16edd21287c00e898e3a8146b1246803606e2c4b7a7de9bfc4cb37a983cb",
+    "outputs/runs/final-evaluation-test-318-two-models/results/qwen2.5_1.5b_instruct_4bit/closed_book.jsonl": "2b7d60f9ea6e1c8aea4a986e46046623ff504facd4979570ee13ebc1763c2417",
+    "outputs/runs/final-evaluation-test-318-two-models/results/qwen2.5_1.5b_instruct_4bit/oracle.jsonl": "d42ef2d463900dc30977dabf97504f7c135c5c93367f4a84b1260115a0a2cbf9",
+    "outputs/runs/final-evaluation-test-318-two-models/results/qwen2.5_1.5b_instruct_4bit/rag.jsonl": "20dc6cfb94faa9b20fc607aa63a6e5cf8ed92174f6b35a6c1f7a072f8fd33dd3",
+    "outputs/runs/final-evaluation-test-318-two-models/results/smollm2_1.7b_instruct_mlx_4bit/closed_book.jsonl": "e6ffa97a8a949ab612f96a34fccf9c9f86ca819502601bcb0fc63f0c500e288e",
+    "outputs/runs/final-evaluation-test-318-two-models/results/smollm2_1.7b_instruct_mlx_4bit/oracle.jsonl": "8438a9317bd89687b28073caa18ba32b3b4686da219d8800daf5268692b3ebfd",
+    "outputs/runs/final-evaluation-test-318-two-models/results/smollm2_1.7b_instruct_mlx_4bit/rag.jsonl": "6d714fb08e5f2d041bad70cbc3d6e9caff70a22e0fc15f32c863da0ecf0188fa",
+    "outputs/runs/final-evaluation-test-318-two-models/run_manifest.json": "8a34e8e2120e1d03a63147dd16d081463b7baf0042b52671e43c80791948e2db",
+    "outputs/runs/final-evaluation-test-318-two-models/summary.csv": "a1b7ccfe33505c3beb7a898eaa2cae831a0686294a942930b5738e53588f5355",
+    "outputs/runs/retrieval-study-validation-400-qwen2.5-1.5b-instruct-4bit/development/retrieval.jsonl": "43ece4f9a961ffd6a72843312c2d0478d3bed9653fe3e1a2e69d8487b113008e",
+    "outputs/runs/retrieval-study-validation-400-qwen2.5-1.5b-instruct-4bit/results/baseline_bm25.jsonl": "09d1a492f9d0ee63ae90e238c77a4eb6022df47067f101d5310616a91d73e364",
+    "outputs/runs/retrieval-study-validation-400-qwen2.5-1.5b-instruct-4bit/results/tfidf_cosine.jsonl": "d67d0134fc14564e8654ce069c7f3059614f5ba6cbca4cb6d71073eee03bf24c",
+    "outputs/runs/retrieval-study-validation-400-qwen2.5-1.5b-instruct-4bit/run_manifest.json": "f2e0731c88f4f2409cf5e1d80a9f1aefa2b186b5a6fac148390375e20dc6d4aa",
+    "outputs/runs/retrieval-study-validation-400-qwen2.5-1.5b-instruct-4bit/selection_frozen.json": "851196e872d5536bb2d4f2bf45fb4113c9688a822c72bcfb2a8a8270df895342",
+    "outputs/runs/retrieval-study-validation-400-qwen2.5-1.5b-instruct-4bit/summary.json": "71990ec6ad8fdc8050399ade0f03c0cc60b88b6c80d41bef1ff21d57fe1a294a",
+    "triviaqa_rag/vendor/triviaqa/evaluation/triviaqa_evaluation.py": "51785a3bc2e02a8f1ebf9db3aa18834c6a5daa5089ee5d435c99e0babf4be682"
+  },
+  "status": "passed"
+}

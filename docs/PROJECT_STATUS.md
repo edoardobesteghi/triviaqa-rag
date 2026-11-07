@@ -1,23 +1,75 @@
-# Project status — Experiment 1 preserved; Experiment 2 in diagnostic preparation
+# Project status: baseline complete, Colab comparison still exploratory
 
-Updated 2 November 2026. The user has approximately one month for further work; the project is not being finalized now.
+Updated 7 November 2026. Authors: Edoardo Besteghi and Luka Sagolj. Course:
+ATNLP. The user confirms that the professor approved the two-person team.
+Affiliation remains unspecified.
 
-## Completed
+## Experiment 1: local baseline and completed analyses
 
-[Experiment 1](experiments/01-local-baseline.md) preserves local inference, validation studies, the frozen 318-question evaluation, analysis, and English report/poster snapshots. Those drafts are not the optimized final submission. Code and baseline artifacts were archived on GitHub under the earlier explicit authorization.
+[Experiment 1](experiments/01-local-baseline.md) compares Qwen2.5-1.5B and
+SmolLM2-1.7B under closed-book, BM25 RAG and lexical-oracle conditions. The
+318-question evaluation has 1,908 outputs and zero execution errors. The
+baseline includes bounded validation studies of prompts and retrieval.
 
-The next research direction is a controlled comparison of robustness to distractions and sensitivity to meaningful evidence changes. Existing work already covers noisy-context training, hard distractors and counterfactual noise; novelty remains a hypothesis.
+The 7 November [analysis completion](analysis/report-analysis-completion.md)
+adds Recall@1/5/10 for all recorded retrieval comparisons and QA counts,
+conditional EM/F1 and error rates by alias occurrence in actually supplied RAG
+context. Development and holdout remain separate. All six historical score
+groups and raw results are unchanged. The current full regression suite passed
+99 tests; the analysis replay and PDF checks also passed.
 
-On 2 November, existing development outputs were screened and a deterministic 24-case evidence-review queue was created, with source hashes and local evidence. No new inference or training was run. Review annotations are pending.
+The [six-page report](../output/pdf/triviaqa-two-model-final-report.pdf) is an
+Experiment 1 draft, not the final project report. The
+[poster](../output/pdf/triviaqa-two-model-final-poster-A1.pdf) remains the earlier
+baseline snapshot. The known ACL-layout issue still needs correction.
 
-## Current plan
+## Experiment 2: Colab Qwen3 QLoRA pilot
 
-Follow the [four-week Experiment 2 plan](experiments/02-evidence-pilot/PLAN.md): diagnosis and design, bounded GPU pilot, controlled comparisons, then confirmation and writing. Target a reviewable package by 29 November, with revision buffer. This is a work plan, not a scheduled automation.
+An imported 2 November T4 smoke run established Qwen2.5-1.5B FP16 inference on
+five already-exposed development questions (ten outputs). It is an execution
+check, not an accuracy or training experiment.
 
-Next: inspect the queued evidence, audit exposure of proposed validation subsets, and finish the closest-prior-work comparison before building training data. Cloud platform, GPU capacity and training setup remain unverified. No cloud resources have started.
+The separate [Qwen3 QLoRA notebook](../notebooks/03_colab_qwen3_qlora.ipynb)
+uses Qwen/Qwen3-4B-Instruct-2507, NF4 and LoRA, with 1,000 original training
+questions and matched base/adapted evaluation on validation[0:100]. Its
+[guide](experiments/02-evidence-pilot/COLAB_FINETUNING.md) documents package,
+checkpoint and FP16-overflow corrections. The published notebook is output-free
+and explicitly marks a fresh full execution as TODO.
 
-## Constraints
+The user reported an interrupted development pilot restored to a 20-step
+checkpoint. Its summary gives base EM/F1 57.0/66.4655 and adapted
+59.0/67.5714 on 100 exposed development questions, with 47 changed predictions.
+The full training export, predictions and checkpoint have not been independently
+audited. These are preliminary user-reported results, not held-out confirmation
+or proof that the corrected notebook has completed end to end.
 
-Preserve Experiment 1 and user edits. The historical test has already been inspected; disclose reuse and do not tune on it. Proposed new validation ranges require an exposure audit before being described as untouched. No new commit, push, email or submission is implied by continued local work.
+## Remaining work, in order
 
-Authors: Edoardo Besteghi and Luka Sagolj. Course: ATNLP. The user confirms the professor approved a two-person team. Affiliation is still unspecified. Poster format and final deliverables require review.
+1. Recover and audit the complete Colab pilot export, or execute a bounded
+   documented rerun of the corrected notebook. Establish the exact retained
+   checkpoint, settings and matched before/after predictions.
+2. Decide the final experimental comparison using development data. Audit the
+   exposure of proposed confirmation IDs before calling any subset untouched.
+3. Align reproduction instructions and experiment versions, retaining historical
+   runs rather than weakening fingerprint checks or overwriting their files.
+4. Condense the baseline and integrate verified Colab findings into the final
+   4-6-page ACL report. Correct the existing layout. Update the poster, including
+   the oracle diagram, and prepare the two-person presentation.
+
+The earlier [Experiment 2 plan](experiments/02-evidence-pilot/PLAN.md) and
+24-case evidence-review queue are design/diagnostic records; they do not establish
+a completed paired-training method. Decision-model/Kev work is deferred until
+the core project is ready. No automation is created by this status document.
+
+## Evaluation and delivery boundaries
+
+Preserve the prescribed train/validation/test split. The first 400 validation
+questions have been used in development, and the 318-question test has already
+been inspected. Do not tune on that test or describe it as a fresh confirmation
+set for subsequent methods. Alias occurrence is a lexical proxy, not verified
+evidence sufficiency. Backend/model/data differences prevent direct comparison
+of the Colab pilot with the local baseline as a training effect.
+
+The assignment lists the poster session on 10 December 2026 and code/report
+submission on 18 December 2026. Final submission and publication require their
+own explicit user instruction.

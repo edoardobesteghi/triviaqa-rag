@@ -13,6 +13,8 @@
 \usepackage{url}
 \usepackage{hyperref}
 
+\input{generated/report-analysis-values.tex}
+
 \title{Question-Associated Evidence for Retrieval-Augmented Trivia Question Answering: A Two-Model Local Evaluation}
 \author{Edoardo Besteghi \and Luka Sagolj}
 \hypersetup{
@@ -36,29 +38,16 @@ We evaluate retrieval-augmented generation for TriviaQA under a controlled quest
 \section{Introduction}
 Knowledge-intensive question answering requires both access to evidence and reliable use of that evidence. Retrieval-augmented generation (RAG) combines a parametric generator with retrieved non-parametric text \citep{lewis2020rag}. TriviaQA provides factoid questions, supporting documents, and aliases for official evaluation \citep{joshi2017triviaqa}. We study whether a compact local generator can exploit question-associated Wikipedia evidence, and whether that benefit persists when the supplied context is explicitly constructed as an oracle.
 
-The project uses a fixed, one-shot test protocol after bounded validation exploration. The main question is descriptive: under the same questions, evidence policy, prompt content, token budget, and decoding settings, how do two small instruction models behave in closed-book, BM25 RAG, and oracle conditions? We report official exact match (EM) and F1, independent retrieval coverage, paired transitions, context truncation, and actual generated examples. The study does not perform training or fine-tuning and does not evaluate global-corpus retrieval.
+The project uses a fixed, one-shot test protocol after bounded validation exploration. The main question is descriptive: under the same questions, evidence policy, prompt content, token budget, and decoding settings, how do two small instruction models behave in closed-book, BM25 RAG, and oracle conditions? We report official exact match (EM) and F1, independent retrieval coverage, answer quality conditional on lexical alias occurrence in supplied context, paired transitions, context truncation, and generated examples. The study does not perform training or fine-tuning and does not evaluate global-corpus retrieval.
 
 \section{Related Work}
 TriviaQA evaluates large-scale distant supervision and reading comprehension over Wikipedia evidence \citep{joshi2017triviaqa}. RAG demonstrated that retrieval can augment generation with non-parametric knowledge \citep{lewis2020rag}; our experiment uses per-question sparse retrieval and does not reproduce a jointly trained dense retriever. BM25 is a probabilistic lexical ranking family \citep{robertson2009bm25}. The generators belong to the Qwen2.5 instruction family \citep{qwen2025report} and the SmolLM2 family \citep{benallal2025smollm2}. We use the official public model artifacts and licenses, but make no claim that family-level reports transfer to these quantized local instances.
 
 \section{Study Design}
 \subsection{Validation-only design choices}
-Prompt and retriever choices were studied only on the validation split before the test protocol was frozen. Table~\ref{tab:validation} records the slices and the final held-out comparison. The prompt candidate improved development RAG EM from 38 to 50, but the holdout changed EM only from 50 to 52 while F1 moved from 58.55 to 58.50. The retrieval candidate improved development Recall@5 from 78.0\% to 79.0\% and holdout Recall@5 from 78.5\% to 80.0\%, yet held-out RAG EM remained 42.5 and F1 decreased from 51.9215 to 51.7314. These mixed answer-level findings led to retaining the legacy prompt and baseline BM25. They are development evidence and are not pooled with the frozen test.
+Prompt and retriever choices were studied only on the validation split before the test protocol was frozen. For the prompt study, on development [0:100], RAG EM improved from 38 to 50, but the holdout [100:200] changed EM only from 50 to 52 while F1 moved from 58.55 to 58.50; the legacy prompt was retained. Table~\ref{tab:retrieval-complete} completes the controlled retriever comparison. On development, TF-IDF cosine improved Recall@5 from 78.0\% for BM25 to 79.0\%. On the disjoint holdout, it improved Recall@5 from 78.5\% to 80.0\%, yet RAG EM remained tied at 42.5 and F1 decreased from 51.9215 to 51.7314. Title BM25 has no holdout measurement. These mixed answer-level findings led to retaining baseline BM25, and development and holdout questions are not pooled with the frozen test.
 
-\begin{table}[t]
-\centering
-\footnotesize
-\caption{Validation-only design comparison. The prompt study used Qwen; the retriever study compared BM25 with TF-IDF.}
-\label{tab:validation}
-\begin{tabularx}{\columnwidth}{p{0.17\columnwidth}X}
-\toprule
-Study & Validation slices and held-out finding \\
-\midrule
-Prompt & Dev [0:100], holdout [100:200]. Holdout RAG: legacy EM/F1 50.00/58.55; candidate 52.00/58.50. Legacy retained. \\
-Retriever & Dev [0:200], holdout [200:400]. Holdout RAG BM25 vs TF-IDF: EM 42.5/42.5, F1 51.92/51.73, Recall@5 78.5\%/80.0\%. BM25 retained. \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\input{generated/validation-analysis.tex}
 
 \subsection{Data and protocol}
 \paragraph{Splits.}
@@ -109,10 +98,15 @@ SmolLM2 1.7B 4-bit & Oracle & 27.67 & 44.55 & 2,012.4 & 0 \\
 \end{figure*}
 
 \paragraph{Retrieval.}
-Independent alias coverage is 67.92\% at rank 1, 91.19\% at rank 5, and 94.03\% at rank 10. RAG's actually supplied context retains 91.19\% alias coverage, equal to its top-5 retrieval coverage because no RAG prefix was truncated by the token budget. Oracle candidate coverage is 100\%, and oracle supplied-context alias coverage is 99.69\%. For one question, the existing official ground-truth rule selected a candidate that did not match the narrower normalized-alias replay; the distinction is retained.
+Table~\ref{tab:retrieval-complete} reports all five slice-method combinations across the two stored validation slices: three development methods, then the baseline and frozen TF-IDF candidate on disjoint holdout questions. Independent alias coverage on the test set is 67.92\% at rank 1, 91.19\% at rank 5, and 94.03\% at rank 10. RAG's actually supplied context retains 91.19\% coverage because no RAG prefix was truncated by the token budget. Oracle candidate coverage is 100\%, and oracle supplied-context alias coverage is 99.69\%. For one question, the official ground-truth rule selected a candidate that did not match the narrower normalized-alias replay; that distinction is retained.
+
+\input{generated/qa-alias-conditional.tex}
+
+\paragraph{Correctness and alias coverage.}
+Table~\ref{tab:alias-conditional} conditions each model's existing RAG outputs on whether an official normalized alias occurs in a chunk actually supplied to that model. The groups partition all 318 questions: both models have 290 alias-present and 28 alias-absent questions. Qwen has conditional EM \QwenAliasPresentEM\% and mean official F1 \QwenAliasPresentFone\% when an alias is present, with a \QwenAliasPresentError\% error rate; its no-alias success rate is \QwenAliasAbsentEM\% and mean official F1 is \QwenAliasAbsentFone\%. SmolLM2 has \SmolAliasPresentEM\% EM and \SmolAliasPresentFone\% F1 with an alias, a \SmolAliasPresentError\% error rate, and a \SmolAliasAbsentEM\% no-alias success rate with mean official F1 \SmolAliasAbsentFone\%. These are post-hoc lexical conditionals. Alias presence does not verify semantic sufficiency; no-alias success does not prove reliance on parametric knowledge, and failure with an alias does not prove that distractors caused the error.
 
 \paragraph{Closed book to RAG.}
-Table~\ref{tab:transitions} shows paired exact-match transitions. Qwen changes from closed-book correct to RAG incorrect on 24 questions and from incorrect to correct on 133. SmolLM2 has 30 hurts and 103 helps. Parenthetical values are mean question-level F1 deltas within each EM transition cell, not transition rates.
+Table~\ref{tab:transitions} shows paired exact-match transitions. Qwen changes from closed-book correct to RAG incorrect on 24 questions and from incorrect to correct on 133. SmolLM2 has 30 hurts and 103 helps. Parenthetical values are mean question-level F1 deltas within each EM transition cell, not transition rates. Equal EM categories also conceal changed outputs: among \QwenSameEM\ Qwen pairs and \SmolSameEM\ SmolLM2 pairs with the same closed-book/RAG EM category, \QwenSameEMDifferentPredictions\ and \SmolSameEMDifferentPredictions\ respectively have different cleaned predictions, and some also have different F1.
 
 \begin{table}[t]
 \centering
@@ -147,7 +141,7 @@ The evidence corpus is question-associated rather than all of Wikipedia, so the 
 Within these bounds, BM25 evidence produces large answer gains for both models. Qwen performs best with expanded oracle context and substantially outperforms SmolLM2 in RAG F1 and oracle EM/F1. SmolLM2 has a modest closed-book EM advantage and benefits from RAG, but its oracle score falls below RAG. The result supports question-associated evidence as a useful controlled RAG setting while emphasizing that longer lexical context alone is not a reliable upper bound.
 
 \subsection*{Reproducibility and Artifact Provenance}
-The frozen protocol fingerprint is \texttt{4471a1ce\allowbreak 5e52907a\allowbreak 83fc59fc\allowbreak d21c0759\allowbreak 06f6b996\allowbreak 651c0cf7\allowbreak 628f5942\allowbreak 20bb0e89}; the run fingerprint is \texttt{e7871a5a\allowbreak f18383a0\allowbreak 5c1dd885\allowbreak ea2def86\allowbreak 233db131\allowbreak 62524f0f\allowbreak 6a008fa9\allowbreak abd6e8ab}. Raw rows, planned prompts, retrieval ranks, the official-score replay, and the independent analysis are stored separately. The analysis script recomputes all 1,908 row scores and group scores, replays BM25 ranks and supplied-context coverage from evidence, and verifies stored prompt hashes and counts; runtime inference separately checked actual rendered prompts against those plans.
+The frozen protocol fingerprint is \texttt{4471a1ce\allowbreak 5e52907a\allowbreak 83fc59fc\allowbreak d21c0759\allowbreak 06f6b996\allowbreak 651c0cf7\allowbreak 628f5942\allowbreak 20bb0e89}; the run fingerprint is \texttt{e7871a5a\allowbreak f18383a0\allowbreak 5c1dd885\allowbreak ea2def86\allowbreak 233db131\allowbreak 62524f0f\allowbreak 6a008fa9\allowbreak abd6e8ab}. The existing frozen-run audit and replay recompute all 1,908 row scores and six group scores, replay 9,222 BM25 ranks and 4,396 supplied chunks, and verify stored prompt hashes and counts. The new post-hoc completion analysis independently reconciles scores, reconstructs all \RetrievalRankEntries\ stored validation ranking entries across \RetrievalRankingSets\ question-method rankings, recomputes supplied-context alias flags, and checks result IDs, hashes, prompt-token metadata, and fingerprints against each model-specific plan. It does not load tokenizers or recompute rendered prompt token counts. The historical holdout index correction maps relative indices 0--199 to absolute validation positions 200--399 by question ID without changing raw rows. Runtime inference separately checked actual rendered prompts against the plans.
 
 The complete run required 1,452.38 seconds and peaked at 2.16 GiB of MLX allocation. The experiment requires an Apple Silicon host with MLX and the prepared local model directories. It does not require a paid API or network access after preparation. Reproduction commands and hashes are retained with the course artifacts. This report describes one local macOS execution; it makes no claim about runtime on other hardware.
 

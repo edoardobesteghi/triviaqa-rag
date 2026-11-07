@@ -1,0 +1,5 @@
+model_id,alias_in_supplied_context,questions,exact_match_correct,exact_match_wrong,conditional_exact_match,conditional_mean_f1,present_error_rate,absent_success_rate
+qwen2.5_1.5b_instruct_4bit,True,290,177,113,0.6103448275862069,0.7213062291672213,0.3896551724137931,
+qwen2.5_1.5b_instruct_4bit,False,28,5,23,0.17857142857142858,0.2669457526600384,,0.17857142857142858
+smollm2_1.7b_instruct_mlx_4bit,True,290,156,134,0.5379310344827586,0.6240172200727875,0.46206896551724136,
+smollm2_1.7b_instruct_mlx_4bit,False,28,7,21,0.25,0.3007745522451405,,0.25

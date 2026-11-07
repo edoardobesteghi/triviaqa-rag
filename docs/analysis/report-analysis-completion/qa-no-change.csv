@@ -1,0 +1,3 @@
+model_id,same_em_questions,both_correct,both_wrong,different_prediction_strings,different_f1_values
+qwen2.5_1.5b_instruct_4bit,161,49,112,118,73
+smollm2_1.7b_instruct_mlx_4bit,185,60,125,125,46

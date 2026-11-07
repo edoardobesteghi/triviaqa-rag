@@ -1,0 +1,1909 @@
+model_id,question_id,condition,prediction,exact_match,f1,alias_in_supplied_context
+qwen2.5_1.5b_instruct_4bit,tc_1250,closed_book,Serena Williams,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,tc_1348,closed_book,The Babywether.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,tc_2090,closed_book,"E. T. A. Hoffmann in 1882, Disney supplied the voice in 192",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,tc_2580,closed_book,Austria.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,tc_2957,closed_book,Follicle-stimulating hormone (FSH) helps control ovulation.,0.0,0.5333333333333333,
+qwen2.5_1.5b_instruct_4bit,tc_3130,closed_book,"The Milky Way is our galaxy, a spiral-shaped system containing billions of stars, planets, and other celestial objects.",0.0,0.3636363636363636,
+qwen2.5_1.5b_instruct_4bit,qz_186,closed_book,Alaska's most popular natural attraction is the Arctic National Wildlife Refuge.,0.0,0.14285714285714288,
+qwen2.5_1.5b_instruct_4bit,qz_603,closed_book,"Chicago, Illinois",1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_611,closed_book,"Goofy, Gyro, and Oort.",0.0,0.25,
+qwen2.5_1.5b_instruct_4bit,qz_881,closed_book,4,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qz_1032,closed_book,22 episodes,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qz_1918,closed_book,"J.P. ""The Big Bopper"" Kretchmer",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qz_2135,closed_book,"""Wheel of Fortune""",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qz_2430,closed_book,Geryon,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qz_2564,closed_book,The comic book villain Oswald Chesterfield Cobblepot is better known by the name Riddler.,0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,qz_2768,closed_book,Depeche Mode,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qz_2866,closed_book,The right side of the heart pumps blood to the lungs.,0.0,0.3333333333333333,
+qwen2.5_1.5b_instruct_4bit,qz_3358,closed_book,Saint Patrick,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,qz_3393,closed_book,Bruce.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_3397,closed_book,"David Tennant starred in the title role, playing Sebastian Stark.",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qz_3745,closed_book,Steve Davis,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qz_4056,closed_book,"The enzyme usually added to milk to coagulate it is usually added to make ""curds and whey"".",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qz_4706,closed_book,Supermarine Aircraft,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,qz_5203,closed_book,Hercule Poirot,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qz_5999,closed_book,Duke Ellington,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qz_6687,closed_book,"""Here Comes the Night""",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qb_370,closed_book,F.W. de Klerk,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qb_748,closed_book,Scotland,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_2184,closed_book,Beetroot.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_2397,closed_book,Bear,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_2514,closed_book,Pyotr Ilyich Tchaikovsky,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_2880,closed_book,E.M. Forster wrote the novel 'The Prime of Miss Jean Brodie'.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qb_2893,closed_book,Pakistan,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_3200,closed_book,Eucalyptus leaves.,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,qb_3648,closed_book,Lyndon B. Johnson,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_4325,closed_book,"A group of ferrets is called a ""moulting.""",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qb_4446,closed_book,Tequila,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qb_6073,closed_book,Canada,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_6086,closed_book,Italy,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_7781,closed_book,Hydrogen,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_7921,closed_book,"Parker's Piece is in Birmingham, England.",0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,qb_8010,closed_book,"Headingley railway station is located in Leeds, UK.",0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,qb_8036,closed_book,Pig,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_8261,closed_book,The Dalek.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qb_8589,closed_book,Nemo,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qb_9149,closed_book,Leigh Bowery played the title role in the 1951 film 'Captain Horatio Hornblower RN,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qb_9573,closed_book,18,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qb_10019,closed_book,"Ely, Cambridgeshire",0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,qb_10183,closed_book,Acmeism relates to poetry from the early 20th Century in the United States.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,dpql_172,closed_book,Cotton.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,dpql_277,closed_book,"The title character named Dolores Haze was from the 1984 science fiction film ""Blade Runner.""",0.0,0.2666666666666667,
+qwen2.5_1.5b_instruct_4bit,dpql_376,closed_book,"Pantagruel was the son of Gargantua, a giant.",0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,dpql_1548,closed_book,Bunter's form teacher's surname is Hargood.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,dpql_1865,closed_book,Anglo-Saxon kingdom,0.0,0.3333333333333333,
+qwen2.5_1.5b_instruct_4bit,dpql_2585,closed_book,"The British Secret Intelligence Service, known as MI5, had a name that translates to 'Death to Spies' in",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,dpql_2666,closed_book,ski jumping,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,dpql_3492,closed_book,Bob Newman,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,dpql_3499,closed_book,Manchester United,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,dpql_3842,closed_book,2 points,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,dpql_3949,closed_book,"""Half a Sixpence"" was based on the 1905 novel ""The Story of a Lost Child",0.0,0.25000000000000006,
+qwen2.5_1.5b_instruct_4bit,dpql_4269,closed_book,The Cranberries,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,dpql_4590,closed_book,Socrates,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_5071,closed_book,"""Here Comes the Sun""",0.0,0.3333333333333333,
+qwen2.5_1.5b_instruct_4bit,dpql_5685,closed_book,Martini,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,dpql_5914,closed_book,"The Vespa, with its distinctive 'wasp' design, has a history dating back to the 194",0.0,0.15384615384615385,
+qwen2.5_1.5b_instruct_4bit,dpql_5968,closed_book,Jennifer Aniston played Rachel Green in Friends.,0.0,0.4444444444444445,
+qwen2.5_1.5b_instruct_4bit,dpql_6084,closed_book,Stanislas Wawrinka,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_6346,closed_book,General de Bourlamaque,0.0,0.25,
+qwen2.5_1.5b_instruct_4bit,wh_796,closed_book,Heidi Kontinen,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,wh_829,closed_book,Fontanelles,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,wh_1763,closed_book,Chess.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,wh_1933,closed_book,Walter Mondale,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,wh_2730,closed_book,"Perth, Australia",0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,wh_3298,closed_book,Lithosphere,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,wh_3819,closed_book,England,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,wh_3858,closed_book,George Orwell,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,wh_4082,closed_book,Novak Djokovic,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,wh_4195,closed_book,A margay is a type of cat.,0.0,0.33333333333333337,
+qwen2.5_1.5b_instruct_4bit,bb_285,closed_book,"""Fahrenheit 451""",0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,bb_291,closed_book,An event of heavy rainfall.,0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,bb_338,closed_book,Red,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bb_1172,closed_book,Mercury,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bb_2142,closed_book,wind,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bb_3981,closed_book,220,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bb_4028,closed_book,"Anaphylaxis is a severe, potentially life-threatening allergic reaction.",0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,bb_4341,closed_book,"1984, 1995, 2004",0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,bb_4422,closed_book,Spanish is Mexico's most commonly used language.,0.0,0.2222222222222222,
+qwen2.5_1.5b_instruct_4bit,bb_4598,closed_book,Horse racing tracks.,0.0,0.8,
+qwen2.5_1.5b_instruct_4bit,bb_4898,closed_book,duct tape,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bb_4917,closed_book,Action,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bb_5173,closed_book,Sicily,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bb_5532,closed_book,part of it,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bb_6957,closed_book,40 days,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,bb_7353,closed_book,Juba,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bb_7966,closed_book,The Six Wives of Henry VIII was released by Kate Bush.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bb_7993,closed_book,Brazil.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bb_8442,closed_book,United Kingdom,0.0,0.8,
+qwen2.5_1.5b_instruct_4bit,bb_9141,closed_book,Venezuela,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bb_9212,closed_book,George IV,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bb_9353,closed_book,Black Sea,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bb_9471,closed_book,ankle,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_169,closed_book,Proprietary Company,0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,qw_434,closed_book,"The Canary Islands are named after the Canary Islands, a group of islands in the Atlantic.",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_446,closed_book,John Entwistle,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_449,closed_book,"The FIBA World Championships were held in 2002 in Istanbul, Turkey.",0.0,0.16666666666666669,
+qwen2.5_1.5b_instruct_4bit,qw_516,closed_book,Cretaceous,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_1329,closed_book,Hogmanay,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_1983,closed_book,St. Peter's Basilica,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_2268,closed_book,"The foxtrot, a dance introduced to Great Britain around 1914, originated in the United States.",0.0,0.2857142857142857,
+qwen2.5_1.5b_instruct_4bit,qw_2672,closed_book,"Sweeney Todd was the demon barber of the infamous ""Underworld"" street in London.",0.0,0.15384615384615385,
+qwen2.5_1.5b_instruct_4bit,qw_3180,closed_book,Starch,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_3246,closed_book,Bougainville Strait,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,qw_3445,closed_book,"""The Daily Courant"" was special because it was the first newspaper in the United States to be published continuously.",0.0,0.38095238095238093,
+qwen2.5_1.5b_instruct_4bit,qw_3732,closed_book,The United States launched Skylab in 1973.,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,qw_3761,closed_book,"Tom Hooper won an Oscar for his feature-film directing debut, which starred Kevin Spacey, Annette Bening",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_4205,closed_book,Minos,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_4244,closed_book,Prime number,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_4320,closed_book,Wales,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_5335,closed_book,Kang Shih-po.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_5510,closed_book,5,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_5633,closed_book,duck,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_6502,closed_book,China,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_6676,closed_book,Cassandre Hargreaves,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_7457,closed_book,"""Love is All Around"" by Wet Wet Wet featured on the soundtrack for the 1994 film ""The",0.0,0.10526315789473682,
+qwen2.5_1.5b_instruct_4bit,qw_7650,closed_book,Law.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_7873,closed_book,Zambia,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_8171,closed_book,New Zealand,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_8638,closed_book,Rowing Club,0.0,0.8,
+qwen2.5_1.5b_instruct_4bit,qw_10253,closed_book,"The French motto ""Je Maintiendrai"" translates to ""I will maintain"" in English.",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_10268,closed_book,Abel Magwitch was a former convict who stole a child named Pip from his parents and raised him as his own son,0.0,0.09523809523809523,
+qwen2.5_1.5b_instruct_4bit,qw_11247,closed_book,The lead singer of The Mamas & The Papas is known as Suggs.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_11570,closed_book,A guillemot is a seabird.,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,qw_11987,closed_book,Australia,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_12135,closed_book,Rabbit.,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,qw_12439,closed_book,Spain,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_12472,closed_book,Aleister Crowley,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_12518,closed_book,The Lusail Six.,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,qw_13108,closed_book,The Labyrinth.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_13295,closed_book,Canada.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_14136,closed_book,"The book ""Andrea Gail"" by John Irving was published in 1997. The 20",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_14447,closed_book,Episode III: Revenge of the Sith,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_14470,closed_book,Marc Marquez,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_14685,closed_book,Bangla,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_14720,closed_book,"This is a trivia question. The answer is ""This Is Me, This Is Me"".",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_15171,closed_book,Outstanding achievement in writing for a series.,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,qw_15440,closed_book,The horse in question is Sir Ronald.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_15678,closed_book,Roman Catholic,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_16389,closed_book,Baku,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_742,closed_book,T Roosevelt,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,jp_901,closed_book,Solomon,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,jp_1039,closed_book,"Coca-Cola's founder, William Wrigley Jr., famously raised wages to $5/day so that his workers could",0.0,0.19999999999999998,
+qwen2.5_1.5b_instruct_4bit,jp_1058,closed_book,"Gladiators led a slave revolt against Rome, famously portrayed in the movie ""Gladiator.""",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,jp_2305,closed_book,Pope Benedict XVI resigned in 2013.,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,jp_2516,closed_book,Chocolate.,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,jp_3026,closed_book,An entomologist studies insects.,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,jp_3059,closed_book,Judas Iscariot,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_3302,closed_book,Fungi.,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,jp_3321,closed_book,Ebony.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_3569,closed_book,The corset.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_3659,closed_book,Ireland,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_3960,closed_book,The Bikini Atoll.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_346,closed_book,"The Victoria Falls are located on the border between Zambia and Zimbabwe, specifically on the River Zambezi.",0.0,0.25,
+qwen2.5_1.5b_instruct_4bit,sfq_735,closed_book,John Grisham,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,sfq_1263,closed_book,"Richard O'Brien, John Whiting, and Tony Smith.",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_1740,closed_book,1973,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_1957,closed_book,Jean-Pierre Jeunet,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_2723,closed_book,Brown Shipbuilding and Dry Dock Company,0.0,0.2222222222222222,
+qwen2.5_1.5b_instruct_4bit,sfq_2754,closed_book,The original use of the building which now houses the Tate Modern Art Gallery in London was as a flour mill.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_2778,closed_book,Malaysia,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_3076,closed_book,British protectorate,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,sfq_3110,closed_book,New Delhi,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_3509,closed_book,9,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_3811,closed_book,The singer who had a number 1 hit album in 2008 entitled 'Hard Candy' is Kanye West,0.0,0.1111111111111111,
+qwen2.5_1.5b_instruct_4bit,sfq_3816,closed_book,George Harrison,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,sfq_3898,closed_book,Mr Micawber's first name was Mr.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_4027,closed_book,Burton,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_4164,closed_book,Liz Smith,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_4319,closed_book,"Agamemnon wounded Achilles in the heel, leading to his death.",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_4789,closed_book,New Mexico,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_5599,closed_book,Connecticut,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_6038,closed_book,UK Independence Party,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_6195,closed_book,The Battle of Corunna (1809) took place in the Napoleonic Wars.,0.0,0.1818181818181818,
+qwen2.5_1.5b_instruct_4bit,sfq_6452,closed_book,The letter used for only seven months was 'Y'.,0.0,0.2,
+qwen2.5_1.5b_instruct_4bit,sfq_7091,closed_book,Ferranti Thistle relocated to Meadowbank and changed their name to Thistle.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_7117,closed_book,Buddy,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_7781,closed_book,1066,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_7873,closed_book,Bison,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,sfq_8018,closed_book,"""Love Is All Around""",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_8549,closed_book,Joe Louis,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_8949,closed_book,Barnett,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_8956,closed_book,Parkinson's disease,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_8996,closed_book,"Norman Painting made his own part in the log running radio series ""The Archers"".",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_9902,closed_book,"Richard Llewellyn-Jones wrote the 1993 Booker Prize winning novel ""Paddy Clarke Ha Ha",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_10031,closed_book,Turnip,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_10512,closed_book,The River Thames.,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,sfq_11011,closed_book,The modern musical instrument developed from the shawm is the oboe.,0.0,0.2222222222222222,
+qwen2.5_1.5b_instruct_4bit,sfq_11603,closed_book,Sir William Osler.,0.0,0.3333333333333333,
+qwen2.5_1.5b_instruct_4bit,sfq_11726,closed_book,"""earth, air, fire, water, and ether""",0.0,0.2857142857142857,
+qwen2.5_1.5b_instruct_4bit,sfq_12634,closed_book,John Constable's painting 'The Hay Wain' features a cottage.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_12682,closed_book,Anne Sullivan taught Helen Keller to communicate.,0.0,0.4444444444444445,
+qwen2.5_1.5b_instruct_4bit,sfq_13224,closed_book,"""Titus Andronicus""",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_13685,closed_book,Robert Boyle,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_14351,closed_book,Bahrain,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_14550,closed_book,The Mott the Hoople hit 'All The Young Dudes' was written by Ian Dury.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_14587,closed_book,"George Eliot, pseudonym of Mary Ann Evans, was the author of 'Daniel Deronda' published in 1",0.0,0.33333333333333337,
+qwen2.5_1.5b_instruct_4bit,sfq_14862,closed_book,High Willhays is the highest point of Kings Canyon National Park.,0.0,0.30769230769230765,
+qwen2.5_1.5b_instruct_4bit,sfq_15005,closed_book,Edward I,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_15262,closed_book,Emerald.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_15587,closed_book,English Channel,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_15643,closed_book,hypertension,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_15794,closed_book,Ontario,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_15907,closed_book,Amaretto liqueur is flavored with almonds.,0.0,0.2857142857142857,
+qwen2.5_1.5b_instruct_4bit,sfq_16509,closed_book,Wyoming,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_16982,closed_book,Don Juan,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_17327,closed_book,"Costumes, fruits, vegetables, and other items.",0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,sfq_17486,closed_book,"The book ""Confessions of an English Opium Eater"" was written by William S. Burt.",0.0,0.2857142857142857,
+qwen2.5_1.5b_instruct_4bit,sfq_17520,closed_book,River Mersey,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_17840,closed_book,Saudi Arabia,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_17874,closed_book,Daphne du Maurier,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_19847,closed_book,Common Tern,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_19992,closed_book,Parmesan cheese,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_19994,closed_book,Leonardo di Caprio,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_21536,closed_book,Australia,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_21572,closed_book,Australia,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_21666,closed_book,Newcastle upon Tyne,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_22593,closed_book,Copenhagen,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_22920,closed_book,The choreographer of the dance troupe Hot Gossip was Tony Moliere.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_22941,closed_book,yellow,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_23116,closed_book,Tacos,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_23289,closed_book,Packington,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_23306,closed_book,Antonio Vivaldi,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_23524,closed_book,"The Cheddar Gorge is located in the Somerset Levels and Quantock Hills Area of Outstanding Natural Beauty in Somerset, England",0.0,0.09999999999999999,
+qwen2.5_1.5b_instruct_4bit,sfq_23543,closed_book,Evander Holyfield,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_24030,closed_book,Winston Churchill,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_24654,closed_book,"The 2014 Commonwealth Games Rugby Sevens tournament was held at the Brisbane Entertainment Centre in Brisbane, Australia.",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_25261,closed_book,Norwich Union changed its name to Norwich Life Insurance Company in 2009.,0.0,0.23529411764705882,
+qwen2.5_1.5b_instruct_4bit,sfq_26204,closed_book,120 pounds,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_26249,closed_book,Venice,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,tb_490,closed_book,"The documentary about the making of ""The Shining"" was titled ""Hearts of Darkness: A Dangerous Journey.""",0.0,0.10526315789473685,
+qwen2.5_1.5b_instruct_4bit,tb_882,closed_book,"Stockholm, Sweden",1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,tb_960,closed_book,New York City,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,tb_1315,closed_book,The Battle of Agincourt.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,tb_1826,closed_book,"""Rule, Britannia!""",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,tb_1852,closed_book,"""Like a Virgin""",0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,tb_1860,closed_book,"The better known name of Yusuf Islam, who converted to Islam in 1977 at the height of his",0.0,0.2222222222222222,
+qwen2.5_1.5b_instruct_4bit,tb_1951,closed_book,"""Jumping genes""",1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_113,closed_book,"""City Lights""",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_671,closed_book,Titanic,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_921,closed_book,The Daily Telegraph,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_1002,closed_book,Islamabad,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_1976,closed_book,Yorkshire,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_2243,closed_book,The Araucaria araucana is commonly known as the Chile pine in English.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_2399,closed_book,Lanzarote,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_2538,closed_book,Tennis,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_2550,closed_book,Civil Service Division.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_2571,closed_book,Uruguay.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_2833,closed_book,"""Prometheus""",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_3177,closed_book,Jack Nicholson directed the 1975 film 'French Connection 2'.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_3451,closed_book,The other German battlecruiser involved in the escape was the 'Scharnhorst'.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_3626,closed_book,The London Eye was first sponsored by the telecommunications company BT.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_3663,closed_book,Uganda,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_3793,closed_book,Devil's Bridge Period,0.0,0.3333333333333333,
+qwen2.5_1.5b_instruct_4bit,odql_4001,closed_book,EastEnders character Dot Cotton married David Potts in 2001.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_4052,closed_book,The first ever winners of the FA Cup were Aston Villa and Wolverhampton Wanderers.,0.0,0.15384615384615385,
+qwen2.5_1.5b_instruct_4bit,odql_4218,closed_book,Lord John Russell,0.0,0.3333333333333333,
+qwen2.5_1.5b_instruct_4bit,odql_4493,closed_book,"You would hear the song ""Have Yourself a Merry Little Christmas"" in the musical ""A Christmas Carol"" by Charles Dickens",0.0,0.09523809523809523,
+qwen2.5_1.5b_instruct_4bit,odql_5016,closed_book,An accelerator.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_5225,closed_book,La Bohème,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_5608,closed_book,"Robert Stroud, nicknamed the ""Birdman of Alcatraz,"" was the subject of the famous Alcatraz TV",0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,odql_5758,closed_book,Commander,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_5927,closed_book,Crossbill belongs to the family Fringillidae.,0.0,0.33333333333333337,
+qwen2.5_1.5b_instruct_4bit,odql_5979,closed_book,Sony PlayStation,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,odql_7470,closed_book,Independence Day,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_7616,closed_book,"Lorenzo de' Medici, also known as Lorenzo de' Medici the Elder, was a Florentine",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_7876,closed_book,Battle of Marengo,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_7986,closed_book,Sprengeri,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_9121,closed_book,Muammar Gaddafi,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_9743,closed_book,E.B. White wrote the children's books 'Pigeon Post' and 'Coot Club'.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_9934,closed_book,Sir Joseph Banks,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_10315,closed_book,Led Zeppelin. Jimmy Page and John Paul Jones played in the blues rock band Led Zeppelin before forming their own rock,0.0,0.09090909090909091,
+qwen2.5_1.5b_instruct_4bit,odql_10620,closed_book,Citric acid,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,odql_11384,closed_book,Dodecanese,0.0,0.25,
+qwen2.5_1.5b_instruct_4bit,odql_11533,closed_book,Weber,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_11833,closed_book,Great Victoria Desert,0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,odql_12312,closed_book,Turkey,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_12334,closed_book,Franz Schubert,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_12631,closed_book,"Charcot-Marie-Tooth disease primarily affects the peripheral nervous system, specifically the muscles and nerves of the legs and feet",0.0,0.3,
+qwen2.5_1.5b_instruct_4bit,odql_12997,closed_book,"Against Carthage, Rome fought the 'Punic Wars'.",0.0,0.2857142857142857,
+qwen2.5_1.5b_instruct_4bit,odql_13000,closed_book,Johann Sebastian Bach,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_13898,closed_book,South Carolina,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_14104,closed_book,Jackson Pollock,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_14187,closed_book,Seán Lemass,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_15009,closed_book,The Beatles,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bt_189,closed_book,It Ain't Me Babe was supposed to be sung by Joan Baez.,0.0,0.2666666666666667,
+qwen2.5_1.5b_instruct_4bit,bt_316,closed_book,The Alfred P. Murrah Federal Building.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bt_1839,closed_book,Bill Farley,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bt_2065,closed_book,Pudding Lane,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bt_2207,closed_book,Bowling,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bt_3010,closed_book,"The first national park in the USA was Yellowstone National Park, established in 1872.",0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,bt_3236,closed_book,"""Here Comes the Night""",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bt_4053,closed_book,a pie and mash,0.0,0.28571428571428575,
+qwen2.5_1.5b_instruct_4bit,bt_4413,closed_book,The original bass guitarist with The Who was John Entwistle.,0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,bt_4547,closed_book,Spain,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qf_487,closed_book,Whitney Houston and Lionel Richie duetted with each other for the hit song 'Endless Love'.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qf_1082,closed_book,1977,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qf_1632,closed_book,1951,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qf_2092,closed_book,Ballymena Racecourse,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qf_2320,closed_book,"When I Fall in Love by Nat King Cole featured in the 1986 film ""The Great Waldo Pepper",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qf_2689,closed_book,David J. Thomas played the father of the Waltons' children.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qf_3563,closed_book,Toronto,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qg_886,closed_book,Isosceles triangle,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qg_1091,closed_book,Professor Plum is missing.,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,qg_1459,closed_book,The Isthmus of Panama.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qg_1704,closed_book,"To tl;dr, a contraction of ""too long; not to read.""",0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,qg_2013,closed_book,Practicing martial arts techniques.,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,qg_3242,closed_book,jaw,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qg_3854,closed_book,Old Ironsides is known by the official name USS Constitution.,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,qg_4628,closed_book,"The parson mentioned in the lyrics of the Christmas carol ""Winter Wonderland"" is Rev. Thomas Chapman.",0.0,0.13333333333333336,
+qwen2.5_1.5b_instruct_4bit,tc_1250,rag,World No. 1 Melanie Molitor is the mom of Serena Williams.,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,tc_1348,rag,"In the late 60s, Owen Finlay Maclaren pioneered the collapsible baby buggy.",0.0,0.3529411764705882,True
+qwen2.5_1.5b_instruct_4bit,tc_2090,rag,Walt Disney first supplied the voice to Mickey Mouse in 1928.,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,tc_2580,rag,Switzerland,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,tc_2957,rag,Luteinizing hormone (LH),0.0,0.8,True
+qwen2.5_1.5b_instruct_4bit,tc_3130,rag,The Milky Way is a spiral-shaped galaxy containing our Solar System. It is one of many galaxies in the universe.,0.0,0.3478260869565218,True
+qwen2.5_1.5b_instruct_4bit,qz_186,rag,"The Cessna Caravan, the most popular aircraft in use in the state.",0.0,0.14285714285714285,False
+qwen2.5_1.5b_instruct_4bit,qz_603,rag,Chicago,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qz_611,rag,"Huey, Dewey, and Louie",1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qz_881,rag,2,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,qz_1032,rag,16,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,qz_1918,rag,Ritchie Valens,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qz_2135,rag,Fort Boyard,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qz_2430,rag,Castor and Pollux,0.0,0.5,True
+qwen2.5_1.5b_instruct_4bit,qz_2564,rag,Penguin,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qz_2768,rag,Tony Hadley was the lead singer with Spandau Ballet in the 1980s new romantic band.,0.0,0.2666666666666667,True
+qwen2.5_1.5b_instruct_4bit,qz_2866,rag,The right side of the heart pumps blood to the lungs.,0.0,0.3333333333333333,True
+qwen2.5_1.5b_instruct_4bit,qz_3358,rag,Saint Jude,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qz_3393,rag,Baxter,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,qz_3397,rag,James Woods,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qz_3745,rag,Cliff Thorburn,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qz_4056,rag,Rennet,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qz_4706,rag,Vickers-Armstrong,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,qz_5203,rag,The Yellow Kid,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,qz_5999,rag,Charlie Parker,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qz_6687,rag,"""Baby, It's Cold Outside""",1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_370,rag,Steve Biko,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_748,rag,Scotland,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_2184,rag,Beetroots,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_2397,rag,Baloo is a bear in the novel 'The Jungle Book' by Rudyard Kipling.,0.0,0.18181818181818182,True
+qwen2.5_1.5b_instruct_4bit,qb_2514,rag,Ludwig Minkus,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,qb_2880,rag,Muriel Spark wrote the novel 'The Prime of Miss Jean Brodie'.,0.0,0.3636363636363636,True
+qwen2.5_1.5b_instruct_4bit,qb_2893,rag,Pakistan,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_3200,rag,Eucalyptus leaves,0.0,0.6666666666666666,True
+qwen2.5_1.5b_instruct_4bit,qb_3648,rag,Richard Nixon,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,qb_4325,rag,"A group of ferrets is called a ""business"".",0.0,0.2857142857142857,True
+qwen2.5_1.5b_instruct_4bit,qb_4446,rag,Absinthe,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_6073,rag,Canada,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_6086,rag,Italy,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_7781,rag,hydrogen and helium.,0.0,0.5,True
+qwen2.5_1.5b_instruct_4bit,qb_7921,rag,Cambridge,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_8010,rag,"Leeds, West Yorkshire, England",0.0,0.8571428571428571,True
+qwen2.5_1.5b_instruct_4bit,qb_8036,rag,Pigs,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_8261,rag,Davros,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_8589,rag,Hawkeye,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_9149,rag,Gregory Peck played the title role in the 1951 film 'Captain Horatio Hornblower RN,0.0,0.2857142857142857,True
+qwen2.5_1.5b_instruct_4bit,qb_9573,rag,19 years old,0.0,0.4,True
+qwen2.5_1.5b_instruct_4bit,qb_10019,rag,Ely,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qb_10183,rag,Russia,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_172,rag,Potatoes,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_277,rag,Dolores Haze,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_376,rag,Gargantua,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_1548,rag,Quelch,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_1865,rag,Mercia,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_2585,rag,SMERSH,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_2666,rag,Formula One,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_3492,rag,Giant Haystacks,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_3499,rag,Manchester United,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,dpql_3842,rag,10 points,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,dpql_3949,rag,Kipps: The Story of a Simple Soul,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_4269,rag,Shakespears Sister,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_4590,rag,Plato and Xenophon were both pupils of Socrates.,0.0,0.2222222222222222,True
+qwen2.5_1.5b_instruct_4bit,dpql_5071,rag,"""Seasons in the Sun""",1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_5685,rag,vermouth,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_5914,rag,"The Vespa, as described in the evidence, had a name that Piaggio's president thought resembled ""wasp.""",0.0,0.25,True
+qwen2.5_1.5b_instruct_4bit,dpql_5968,rag,Jennifer Aniston,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_6084,rag,Stanislas Wawrinka,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,dpql_6346,rag,General Montcalm,0.0,0.6666666666666666,False
+qwen2.5_1.5b_instruct_4bit,wh_796,rag,Season Hubley,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,wh_829,rag,Fontanelles,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,wh_1763,rag,Uckers is an early version of the popular board game Ludo.,0.0,0.19999999999999998,True
+qwen2.5_1.5b_instruct_4bit,wh_1933,rag,Ray Kroc,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,wh_2730,rag,"Double Bay, Sydney",0.0,0.5,True
+qwen2.5_1.5b_instruct_4bit,wh_3298,rag,Denser materials exist within Earth's core.,0.0,0.2,True
+qwen2.5_1.5b_instruct_4bit,wh_3819,rag,Spain,1.0,1.0,False
+qwen2.5_1.5b_instruct_4bit,wh_3858,rag,George Orwell,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,wh_4082,rag,Novak Djokovic,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,wh_4195,rag,A margay is a tree frog.,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,bb_285,rag,Fahrenheit 451,0.0,0.6666666666666666,True
+qwen2.5_1.5b_instruct_4bit,bb_291,rag,"In climatology, a pluvial relates to a geologic episode, change, process, deposit, or feature resulting",0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,bb_338,rag,brilliant red or scarlet pigment,0.0,0.33333333333333337,True
+qwen2.5_1.5b_instruct_4bit,bb_1172,rag,Copper,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bb_2142,rag,wind power (sailing),0.0,0.5,True
+qwen2.5_1.5b_instruct_4bit,bb_3981,rag,120 steps per minute.,0.0,0.4,True
+qwen2.5_1.5b_instruct_4bit,bb_4028,rag,"Anaphylaxis is a severe, potentially life-threatening allergic reaction.",0.0,0.4,True
+qwen2.5_1.5b_instruct_4bit,bb_4341,rag,"1985, 1986, 2004",0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,bb_4422,rag,Association football (soccer),0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,bb_4598,rag,"horse racing, horse racing, horse racing",0.0,0.5,True
+qwen2.5_1.5b_instruct_4bit,bb_4898,rag,music,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bb_4917,rag,fitness,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bb_5173,rag,Sicily,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bb_5532,rag,"An enclave nation is a territory or area that is completely surrounded by another country, forming a distinct political entity.",0.0,0.1111111111111111,False
+qwen2.5_1.5b_instruct_4bit,bb_6957,rag,40,1.0,1.0,False
+qwen2.5_1.5b_instruct_4bit,bb_7353,rag,Khartoum,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bb_7966,rag,Rick Wakeman released an album entitled The Six Wives of Henry VIII.,0.0,0.33333333333333337,True
+qwen2.5_1.5b_instruct_4bit,bb_7993,rag,France,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bb_8442,rag,Wales,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bb_9141,rag,Peru and Chile,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,bb_9212,rag,George III,0.0,0.5,True
+qwen2.5_1.5b_instruct_4bit,bb_9353,rag,Black Sea,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bb_9471,rag,"The huarache would be worn on the foot, specifically on the sole.",0.0,0.19999999999999998,True
+qwen2.5_1.5b_instruct_4bit,qw_169,rag,Hudson's Bay Company,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_434,rag,"the Nukkari Berber tribe living in the Moroccan Atlas, named in Roman sources as Canarii, though",0.0,0.11764705882352941,True
+qwen2.5_1.5b_instruct_4bit,qw_446,rag,John Entwistle,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_449,rag,"In 2002, the FIBA (Basketball) World Championships were held in Indianapolis, USA.",0.0,0.3076923076923077,True
+qwen2.5_1.5b_instruct_4bit,qw_516,rag,Cretaceous,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_1329,rag,Hogmanay,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_1983,rag,Vatican City,0.0,0.5,False
+qwen2.5_1.5b_instruct_4bit,qw_2268,rag,Great Britain,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,qw_2672,rag,Fleet Street,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_3180,rag,Starch,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_3246,rag,The strait between New Guinea and the Australian mainland is called the Torres Strait.,0.0,0.3076923076923077,True
+qwen2.5_1.5b_instruct_4bit,qw_3445,rag,"The Daily Courant was the first daily newspaper in London, published from 1665 to 167",0.0,0.5555555555555556,True
+qwen2.5_1.5b_instruct_4bit,qw_3732,rag,United States,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_3761,rag,Trevor Nunn,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,qw_4205,rag,"According to legend, Minos was the son of Zeus and Europa and became King of Crete.",0.0,0.23529411764705882,True
+qwen2.5_1.5b_instruct_4bit,qw_4244,rag,Prime number,1.0,1.0,False
+qwen2.5_1.5b_instruct_4bit,qw_4320,rag,Corfu,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_5335,rag,Charlie Chan,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_5510,rag,12,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,qw_5633,rag,duck,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_6502,rag,mainland China,0.0,0.6666666666666666,True
+qwen2.5_1.5b_instruct_4bit,qw_6676,rag,Honor Blackman,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_7457,rag,"""Four Weddings and a Funeral""",1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_7650,rag,court jester,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_7873,rag,"Zimbabwe, Botswana, and South Africa",0.0,0.5714285714285715,True
+qwen2.5_1.5b_instruct_4bit,qw_8171,rag,New Zealand,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_8638,rag,Leander Club,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_10253,rag,"The motto ""Je Maintiendrai"" is associated with the Nassau family. It originated from the Princed",0.0,0.14285714285714285,True
+qwen2.5_1.5b_instruct_4bit,qw_10268,rag,Abel Magwitch was a convict who was released from prison by the young orphan Pip.,0.0,0.14285714285714288,True
+qwen2.5_1.5b_instruct_4bit,qw_11247,rag,The lead singer of the band Madness is known as Suggs.,0.0,0.19999999999999998,True
+qwen2.5_1.5b_instruct_4bit,qw_11570,rag,A guillemot is a seabird belonging to the auk family.,0.0,0.25,True
+qwen2.5_1.5b_instruct_4bit,qw_11987,rag,Puerto Rico,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_12135,rag,Rabbit,0.0,0.6666666666666666,True
+qwen2.5_1.5b_instruct_4bit,qw_12439,rag,Spain,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_12472,rag,Aleister Crowley,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_12518,rag,"""Buffalo Six""",1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_13108,rag,a labyrinth,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_13295,rag,Canada,1.0,1.0,False
+qwen2.5_1.5b_instruct_4bit,qw_14136,rag,The Perfect Storm.,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_14447,rag,Return of the Jedi,0.0,0.3333333333333333,True
+qwen2.5_1.5b_instruct_4bit,qw_14470,rag,Jorge Lorenzo,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_14685,rag,Bangla (Bengali),0.0,0.6666666666666666,True
+qwen2.5_1.5b_instruct_4bit,qw_14720,rag,Bound for Glory,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_15171,rag,Outstanding Special Visual Effects for a Series.,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qw_15440,rag,Makybe Diva,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,qw_15678,rag,Roman Catholicism,0.0,0.6666666666666666,True
+qwen2.5_1.5b_instruct_4bit,qw_16389,rag,Baku,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,jp_742,rag,Hall,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,jp_901,rag,Marx,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,jp_1039,rag,Henry Ford raised wages to $5/day so that his workers could afford the product they were producing.,0.0,0.21052631578947367,True
+qwen2.5_1.5b_instruct_4bit,jp_1058,rag,Spartacus,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,jp_2305,rag,Pope Benedict XVI,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,jp_2516,rag,"Vanilla and chocolate are the most popular ice cream flavors in North America, as indicated by consumer surveys.",0.0,0.3,True
+qwen2.5_1.5b_instruct_4bit,jp_3026,rag,An entomologist studies insects.,0.0,0.5,True
+qwen2.5_1.5b_instruct_4bit,jp_3059,rag,Judas Iscariot,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,jp_3302,rag,mushroom,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,jp_3321,rag,Ebony,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,jp_3569,rag,crinoline petticoats,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,jp_3659,rag,Ireland,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,jp_3960,rag,Bikini Atoll,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_346,rag,Zambezi River,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_735,rag,Stephen King,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_1263,rag,Ned Sherrin,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_1740,rag,1972,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_1957,rag,Bernardo Bertolucci,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_2723,rag,"The Titanic was built at the Harland and Wolff shipyard in Belfast, Northern Ireland.",0.0,0.5,False
+qwen2.5_1.5b_instruct_4bit,sfq_2754,rag,The original use of the building which now houses the Tate Modern Art Gallery in London was as a power station.,0.0,0.2,True
+qwen2.5_1.5b_instruct_4bit,sfq_2778,rag,Pakistan,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_3076,rag,Botswana was known as Bechuanaland until 1966 when it became independent within the Commonwealth.,0.0,0.14285714285714288,True
+qwen2.5_1.5b_instruct_4bit,sfq_3110,rag,Mumbai,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_3509,rag,9,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_3811,rag,Justin Timberlake had a number 1 hit album in 2008 entitled 'Hard Candy'.,0.0,0.13333333333333333,True
+qwen2.5_1.5b_instruct_4bit,sfq_3816,rag,George Best,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_3898,rag,Mr Micawber's first name is Wilkins.,0.0,0.25,True
+qwen2.5_1.5b_instruct_4bit,sfq_4027,rag,Burton,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,sfq_4164,rag,Pauline Quirke,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_4319,rag,"Paris, who shot an arrow into Achilles' heel.",0.0,0.25,True
+qwen2.5_1.5b_instruct_4bit,sfq_4789,rag,New Mexico,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_5599,rag,Connecticut,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_6038,rag,UK Independence Party (UKIP),1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_6195,rag,"The Battle of Corunna took place in the Peninsular War, which was a part of the wider Napole",0.0,0.25,True
+qwen2.5_1.5b_instruct_4bit,sfq_6452,rag,E,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_7091,rag,Livingston F.C.,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_7117,rag,Greyfriars Bobby,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_7781,rag,1066,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_7873,rag,wisent is an alternative name for the European bison.,0.0,0.4444444444444445,True
+qwen2.5_1.5b_instruct_4bit,sfq_8018,rag,"""Babes in Arms""",1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_8549,rag,Jake LaMotta,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_8949,rag,Carberry,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_8956,rag,Parkinson's disease,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_8996,rag,The Archers,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_9902,rag,Roddy Doyle,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_10031,rag,Swede,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_10512,rag,The Trent,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_11011,rag,The modern musical instrument developed from the shawm is the synthesizer.,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_11603,rag,Sir Ronald Ross,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_11726,rag,ether,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_12634,rag,Willy Lott's Cottage,0.0,0.6666666666666666,True
+qwen2.5_1.5b_instruct_4bit,sfq_12682,rag,Anne Sullivan,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_13224,rag,Romeo and Juliet,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_13685,rag,Joseph Louis Gay-Lussac,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_14351,rag,Bahrain,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_14550,rag,David Bowie wrote the Mott the Hoople hit 'All the Young Dudes'.,0.0,0.3636363636363636,True
+qwen2.5_1.5b_instruct_4bit,sfq_14587,rag,George Eliot,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_14862,rag,Dartmoor National Park,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_15005,rag,Henry VI,1.0,1.0,False
+qwen2.5_1.5b_instruct_4bit,sfq_15262,rag,yellow bricks,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_15587,rag,Calais,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_15643,rag,Hypertension and congestive heart failure.,0.0,0.6666666666666666,True
+qwen2.5_1.5b_instruct_4bit,sfq_15794,rag,Alberta,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_15907,rag,"The flavouring of Amaretto is almonds and sometimes apricot kernels, with sweeteners enhancing the taste.",0.0,0.23529411764705882,True
+qwen2.5_1.5b_instruct_4bit,sfq_16509,rag,Nebraska,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,sfq_16982,rag,Childe Harold's Pilgrimage,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_17327,rag,A costermonger sells fruit and vegetables.,0.0,0.5,True
+qwen2.5_1.5b_instruct_4bit,sfq_17486,rag,"Thomas De Quincey wrote ""Confessions of an English Opium Eater.""",0.0,0.5,True
+qwen2.5_1.5b_instruct_4bit,sfq_17520,rag,River Alt,0.0,0.6666666666666666,True
+qwen2.5_1.5b_instruct_4bit,sfq_17840,rag,Jordan,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_17874,rag,Daphne du Maurier,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_19847,rag,Northern lapwing,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_19992,rag,Chiffonade,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_19994,rag,Jaws,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_21536,rag,New Zealand,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_21572,rag,Bangladesh,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_21666,rag,Northern Ireland,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_22593,rag,Shanghai,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_22920,rag,Arlene Phillips was the choreographer of the dance troupe Hot Gossip.,0.0,0.3636363636363636,True
+qwen2.5_1.5b_instruct_4bit,sfq_22941,rag,yellow,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_23116,rag,Tamale,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_23289,rag,Makepeace,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_23306,rag,Ottorino Respighi,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_23524,rag,Mendip Hills,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_23543,rag,Larry Holmes,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_24030,rag,Anthony Eden,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,sfq_24654,rag,Ibrox Stadium,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_25261,rag,Aviva,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,sfq_26204,rag,World Middleweight Champion,0.0,0.5,True
+qwen2.5_1.5b_instruct_4bit,sfq_26249,rag,"Canaletto is famous for his landscapes of Venice, and he painted grand scenes of the canals of Venice and",0.0,0.09523809523809525,True
+qwen2.5_1.5b_instruct_4bit,tb_490,rag,Apocalypse Now,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,tb_882,rag,Stockholm,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,tb_960,rag,Rio de Janeiro,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,tb_1315,rag,Battle of Agincourt,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,tb_1826,rag,Zadok the Priest,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,tb_1852,rag,"""Like a Prayer""",1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,tb_1860,rag,Cat Stevens,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,tb_1951,rag,Transposons,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_113,rag,A Countess from Hong Kong,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_671,rag,Titanic,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_921,rag,The Pennsylvania Evening Post is the British daily newspaper published in the Berliner format.,0.0,0.15384615384615385,False
+qwen2.5_1.5b_instruct_4bit,odql_1002,rag,Rawalpindi,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_1976,rag,Northumberland,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_2243,rag,Monkey puzzle.,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_2399,rag,Lanzarote,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_2538,rag,Soccer,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,odql_2550,rag,Department of Administrative Affairs,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_2571,rag,France,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,odql_2833,rag,Wrath of the Titans,0.0,0.6666666666666666,True
+qwen2.5_1.5b_instruct_4bit,odql_3177,rag,John Frankenheimer directed the 1975 film 'French Connection II'.,0.0,0.4,True
+qwen2.5_1.5b_instruct_4bit,odql_3451,rag,Bismarck,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,odql_3626,rag,British Airways,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_3663,rag,Mauritania,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_3793,rag,Silurian,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_4001,rag,Charlie Cotton,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,odql_4052,rag,Wanderers,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_4218,rag,"Henry John Temple, 3rd Viscount Palmerston",0.0,0.6666666666666666,True
+qwen2.5_1.5b_instruct_4bit,odql_4493,rag,Meet Me in St. Louis,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_5016,rag,Catalyst,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_5225,rag,Tosca,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,odql_5608,rag,Robert Stroud,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_5758,rag,Group Captain,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,odql_5927,rag,Fringillidae,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_5979,rag,Sony,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_7470,rag,Independence Day (1996),0.0,0.8,True
+qwen2.5_1.5b_instruct_4bit,odql_7616,rag,Raphael,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_7876,rag,Battle of Marengo,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_7986,rag,African violet,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_9121,rag,King Idris I,0.0,0.8,True
+qwen2.5_1.5b_instruct_4bit,odql_9743,rag,Arthur Ransome wrote the children's books 'Pigeon Post' and 'Coot Club'.,0.0,0.3076923076923077,True
+qwen2.5_1.5b_instruct_4bit,odql_9934,rag,Daniel Solander,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,odql_10315,rag,The Yardbirds,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_10620,rag,Malic acid,0.0,0.5,True
+qwen2.5_1.5b_instruct_4bit,odql_11384,rag,Aegean Islands,0.0,0.5,True
+qwen2.5_1.5b_instruct_4bit,odql_11533,rag,maxwell,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_11833,rag,"The vast area of flat, arid country in Australia that takes its name from the Latin for 'no trees' is",0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,odql_12312,rag,Turkey,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_12334,rag,Franz Schubert,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_12631,rag,Charcot-Marie-Tooth disease is an inherited muscle wasting disease affecting the lower parts of the legs.,0.0,0.13333333333333333,True
+qwen2.5_1.5b_instruct_4bit,odql_12997,rag,Rome fought against Carthage in the Punic Wars.,0.0,0.25,True
+qwen2.5_1.5b_instruct_4bit,odql_13000,rag,Paul Dukas wrote the symphonic poem 'The Sorcerer's Apprentice'.,0.0,0.4,True
+qwen2.5_1.5b_instruct_4bit,odql_13898,rag,South Carolina,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,odql_14104,rag,Mark Rothko painted the 'Seagram Murals'.,0.0,0.5714285714285715,True
+qwen2.5_1.5b_instruct_4bit,odql_14187,rag,Bertie Ahern,0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,odql_15009,rag,Steve Miller Band,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bt_189,rag,Suze Rotolo,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bt_316,rag,Alfred P. Murrah Federal Building,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bt_1839,rag,Robert Shaw,0.0,0.4,False
+qwen2.5_1.5b_instruct_4bit,bt_2065,rag,Pudding Lane,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bt_2207,rag,curling,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bt_3010,rag,Yellowstone National Park,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bt_3236,rag,"""Donkey Serenade""",1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bt_4053,rag,A dog and bone is a telephone.,0.0,0.4444444444444445,True
+qwen2.5_1.5b_instruct_4bit,bt_4413,rag,John Entwistle,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,bt_4547,rag,Spain,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qf_487,rag,Diana Ross,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qf_1082,rag,1985,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qf_1632,rag,1954,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,qf_2092,rag,Newbury,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qf_2320,rag,"""Cat Ballou"" (1965)",0.0,0.0,False
+qwen2.5_1.5b_instruct_4bit,qf_2689,rag,Will Geer played the father of the Waltons' children.,0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,qf_3563,rag,Vancouver,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qg_886,rag,An isosceles triangle has two sides of equal length.,0.0,0.4,True
+qwen2.5_1.5b_instruct_4bit,qg_1091,rag,"Professor Plum, Mr. Green, Mrs. White, Mrs. Peacock, Miss Scarlett",0.0,0.33333333333333337,True
+qwen2.5_1.5b_instruct_4bit,qg_1459,rag,Cape Horn,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qg_1704,rag,"tl;dr means ""too long; didn't read"" in internet/texting parlance.",0.0,0.5882352941176471,True
+qwen2.5_1.5b_instruct_4bit,qg_2013,rag,Karate,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qg_3242,rag,"The human body contains the hammer, anvil, and stirrup, specifically the stapes, which is a stirrup",0.0,0.0,True
+qwen2.5_1.5b_instruct_4bit,qg_3854,rag,USS Constitution,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,qg_4628,rag,Parson Brown,1.0,1.0,True
+qwen2.5_1.5b_instruct_4bit,tc_1250,oracle,Roger Federer,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,tc_1348,oracle,"In the late 60s, Owen Finlay Maclaren pioneered the collapsible baby buggy.",0.0,0.3529411764705882,
+qwen2.5_1.5b_instruct_4bit,tc_2090,oracle,Walt Disney and Ub Iwerks.,0.0,0.5714285714285715,
+qwen2.5_1.5b_instruct_4bit,tc_2580,oracle,Switzerland,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,tc_2957,oracle,Luteinizing hormone (LH),0.0,0.8,
+qwen2.5_1.5b_instruct_4bit,tc_3130,oracle,"The Milky Way is a barred spiral galaxy containing approximately 100 to 400 billion stars, with a",0.0,0.35294117647058826,
+qwen2.5_1.5b_instruct_4bit,qz_186,oracle,Denali National Park and Preserve,0.0,0.33333333333333337,
+qwen2.5_1.5b_instruct_4bit,qz_603,oracle,Chicago,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_611,oracle,"Huey, Dewey, and Louie.",1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_881,oracle,4,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qz_1032,oracle,692 episodes,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,qz_1918,oracle,The other musician who died in the plane crash was Ritchie Valens.,0.0,0.33333333333333337,
+qwen2.5_1.5b_instruct_4bit,qz_2135,oracle,Fort Boyard,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_2430,oracle,"Polydeuces, also known as Castor and Pollux, was the twin of Polydeuces.",0.0,0.16666666666666669,
+qwen2.5_1.5b_instruct_4bit,qz_2564,oracle,The Penguin,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_2768,oracle,Spandau Ballet,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_2866,oracle,The right side of the heart pumps blood to the lungs.,0.0,0.3333333333333333,
+qwen2.5_1.5b_instruct_4bit,qz_3358,oracle,Saint Jude,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_3393,oracle,Bruce,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_3397,oracle,James Woods,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_3745,oracle,Cliff Thorburn,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_4056,oracle,Rennet,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_4706,oracle,Supermarine and Vickers-Armstrong,0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,qz_5203,oracle,Dennis the Menace,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_5999,oracle,Charlie Parker,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qz_6687,oracle,"""Baby, It's Cold Outside""",1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_370,oracle,Steve Biko,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_748,oracle,Scotland,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_2184,oracle,Beetroots,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_2397,oracle,Baloo is a bear in the novel 'The Jungle Book' by Rudyard Kipling.,0.0,0.18181818181818182,
+qwen2.5_1.5b_instruct_4bit,qb_2514,oracle,Pyotr Ilyich Tchaikovsky,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_2880,oracle,Muriel Spark wrote the novel 'The Prime of Miss Jean Brodie'.,0.0,0.3636363636363636,
+qwen2.5_1.5b_instruct_4bit,qb_2893,oracle,Pakistan,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_3200,oracle,Eucalyptus leaves,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,qb_3648,oracle,Lyndon B. Johnson,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_4325,oracle,"A group of ferrets is commonly referred to as a ""business"" or historically as a ""busyness"".",0.0,0.14285714285714288,
+qwen2.5_1.5b_instruct_4bit,qb_4446,oracle,Absinthe,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_6073,oracle,Canada,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_6086,oracle,Italy,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_7781,oracle,hydrogen,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_7921,oracle,Cambridge,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_8010,oracle,"Leeds, West Yorkshire, England",0.0,0.8571428571428571,
+qwen2.5_1.5b_instruct_4bit,qb_8036,oracle,Pig,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_8261,oracle,Daleks,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,qb_8589,oracle,Hawk-eye,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_9149,oracle,Gregory Peck,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_9573,oracle,15 years old,0.0,0.8,
+qwen2.5_1.5b_instruct_4bit,qb_10019,oracle,Ely,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qb_10183,oracle,Russia,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_172,oracle,Potato,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_277,oracle,Dolores Haze,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_376,oracle,Gargantua,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_1548,oracle,Quelch,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_1865,oracle,Mercia,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_2585,oracle,SMERSH,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_2666,oracle,Formula One,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_3492,oracle,Giant Haystacks,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_3499,oracle,Leicester City,0.0,0.5714285714285715,
+qwen2.5_1.5b_instruct_4bit,dpql_3842,oracle,5,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_3949,oracle,Kipps: The Story of a Simple Soul,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_4269,oracle,Shakespears Sister,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_4590,oracle,Socrates,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_5071,oracle,"""Seasons in the Sun""",1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_5685,oracle,vermouth,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,dpql_5914,oracle,"The Vespa, a popular Italian scooter, had its name derived from the Italian word ""vespa,"" which means """,0.0,0.25,
+qwen2.5_1.5b_instruct_4bit,dpql_5968,oracle,Jennifer Aniston,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_6084,oracle,Stanislas Wawrinka,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,dpql_6346,oracle,Montcalm,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,wh_796,oracle,Goldie Hawn,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,wh_829,oracle,Fontanelles,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,wh_1763,oracle,Ludo,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,wh_1933,oracle,Ray Kroc,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,wh_2730,oracle,"Double Bay, Sydney",0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,wh_3298,oracle,The mantle.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,wh_3819,oracle,Spain,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,wh_3858,oracle,George Orwell,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,wh_4082,oracle,Roger Federer,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,wh_4195,oracle,A margay is a small cat native to Central and South America.,0.0,0.18181818181818182,
+qwen2.5_1.5b_instruct_4bit,bb_285,oracle,Fahrenheit 451,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,bb_291,oracle,"In climatology, a pluvial relates to a geologic episode, change, process, deposit, or feature resulting",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bb_338,oracle,brilliant red or scarlet,0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,bb_1172,oracle,Rose gold is made by adding copper to gold.,0.0,0.19999999999999998,
+qwen2.5_1.5b_instruct_4bit,bb_2142,oracle,wind power (sailing),0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,bb_3981,oracle,120 steps per minute.,0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,bb_4028,oracle,Severe allergic reaction with rapid onset affecting many body systems.,0.0,0.33333333333333337,
+qwen2.5_1.5b_instruct_4bit,bb_4341,oracle,"1984, 1996, 2004, 2014",0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,bb_4422,oracle,Spanish,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bb_4598,oracle,"horse racing, greyhound racing, and horse racing",0.0,0.4444444444444445,
+qwen2.5_1.5b_instruct_4bit,bb_4898,oracle,music mnemonics,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,bb_4917,oracle,fitness,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bb_5173,oracle,Sicily,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bb_5532,oracle,An enclave nation is surrounded by another nation.,0.0,0.25,
+qwen2.5_1.5b_instruct_4bit,bb_6957,oracle,40 days,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,bb_7353,oracle,Juba,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bb_7966,oracle,Rick Wakeman released an album entitled The Six Wives of Henry VIII.,0.0,0.33333333333333337,
+qwen2.5_1.5b_instruct_4bit,bb_7993,oracle,Turkey,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bb_8442,oracle,Wales,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bb_9141,oracle,Atlantic Ocean,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,bb_9212,oracle,George IV,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bb_9353,oracle,Black Sea,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bb_9471,oracle,The huarache would be worn on the foot.,0.0,0.2857142857142857,
+qwen2.5_1.5b_instruct_4bit,qw_169,oracle,Hudson's Bay Company,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_434,oracle,"The Canary Islands are named after the Latin term ""Canariae Insulae,"" meaning ""Isles of the Dogs",0.0,0.14285714285714288,
+qwen2.5_1.5b_instruct_4bit,qw_446,oracle,John Entwistle,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_449,oracle,Athens and Piraeus,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_516,oracle,Cretaceous,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_1329,oracle,Hogmanay,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_1983,oracle,St. Peter's Basilica,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_2268,oracle,Great Britain,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_2672,oracle,Fleet Street,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_3180,oracle,Starch,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_3246,oracle,Torres Strait,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_3445,oracle,The Daily Courant was the first daily newspaper in London.,0.0,0.7692307692307693,
+qwen2.5_1.5b_instruct_4bit,qw_3732,oracle,United States,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_3761,oracle,Trevor Nunn,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_4205,oracle,Minos,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_4244,oracle,Natural number,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,qw_4320,oracle,Corfu,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_5335,oracle,Charlie Chan,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_5510,oracle,5,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_5633,oracle,duck,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_6502,oracle,the coast of China.,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,qw_6676,oracle,Honor Blackman,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_7457,oracle,"""Love Is All Around"" by Wet Wet Wet featured on the soundtrack for the 1994 film ""Four",0.0,0.2,
+qwen2.5_1.5b_instruct_4bit,qw_7650,oracle,court jester,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_7873,oracle,Botswana,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_8171,oracle,New Zealand,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_8638,oracle,Leander Club,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_10253,oracle,The Orange family.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_10268,oracle,Abel Magwitch was a convict who became Pip's benefactor. He used aliases to return to England from Australia.,0.0,0.10526315789473684,
+qwen2.5_1.5b_instruct_4bit,qw_11247,oracle,"Suggs, known as Graham McPherson, was the lead singer of the English ska band Madness.",0.0,0.14285714285714288,
+qwen2.5_1.5b_instruct_4bit,qw_11570,oracle,"A guillemot is a seabird in the auk family, belonging to the genera Uria and Cepp",0.0,0.15384615384615385,
+qwen2.5_1.5b_instruct_4bit,qw_11987,oracle,Puerto Rico,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_12135,oracle,Rabbit Angstrom,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_12439,oracle,Spain,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_12472,oracle,Aleister Crowley,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_12518,oracle,Lackawanna Cell,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_13108,oracle,"According to Greek legend, Daedalus built a labyrinth at Cnossos, Crete.",0.0,0.18181818181818182,
+qwen2.5_1.5b_instruct_4bit,qw_13295,oracle,Canada,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_14136,oracle,"The ship Andrea Gail features in the 1997 book ""The Perfect Storm"" and the 20",0.0,0.3076923076923077,
+qwen2.5_1.5b_instruct_4bit,qw_14447,oracle,Revenge of the Sith,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_14470,oracle,Jorge Lorenzo,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_14685,oracle,Bengali,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_14720,oracle,This Land Is Your Land,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_15171,oracle,Outstanding Special Visual Effects for a Series.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qw_15440,oracle,Kingston Town,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qw_15678,oracle,Roman Catholicism,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,qw_16389,oracle,Baku,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_742,oracle,Roosevelt,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_901,oracle,Marx,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_1039,oracle,Henry Ford raised wages to $5/day so that his workers could afford the product they were producing.,0.0,0.21052631578947367,
+qwen2.5_1.5b_instruct_4bit,jp_1058,oracle,Spartacus,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_2305,oracle,Pope Benedict XVI resigned on 28 February 2013.,0.0,0.5454545454545454,
+qwen2.5_1.5b_instruct_4bit,jp_2516,oracle,"Vanilla and chocolate are the most popular flavors of ice cream in North America, based on consumer surveys.",0.0,0.3,
+qwen2.5_1.5b_instruct_4bit,jp_3026,oracle,An entomologist studies insects.,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,jp_3059,oracle,Judas Iscariot,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_3302,oracle,mushroom,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_3321,oracle,ebony,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_3569,oracle,Crinoline petticoats,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,jp_3659,oracle,Ireland,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,jp_3960,oracle,Bikini Atoll,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_346,oracle,Zambezi River,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_735,oracle,Stephen King,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_1263,oracle,Ned Sherrin,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_1740,oracle,1972,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_1957,oracle,Bernardo Bertolucci directed the film 'Last Tango in Paris'.,0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,sfq_2723,oracle,Harland and Wolff,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_2754,oracle,The original use of the building which now houses the Tate Modern Art Gallery in London was as a power station.,0.0,0.2,
+qwen2.5_1.5b_instruct_4bit,sfq_2778,oracle,Pakistan,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_3076,oracle,Bechuanaland,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_3110,oracle,Mumbai,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_3509,oracle,10,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_3811,oracle,Madonna,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_3816,oracle,George Best,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_3898,oracle,Wilkins,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_4027,oracle,Jenkins,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_4164,oracle,Pauline Quirke,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_4319,oracle,"Paris, who shot Achilles in the heel with an arrow.",0.0,0.2222222222222222,
+qwen2.5_1.5b_instruct_4bit,sfq_4789,oracle,New Mexico,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_5599,oracle,Connecticut,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_6038,oracle,UK Independence Party (UKIP),1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_6195,oracle,Peninsular War,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_6452,oracle,"The letter used for only seven months was ""Q"".",0.0,0.2,
+qwen2.5_1.5b_instruct_4bit,sfq_7091,oracle,Livingston F.C.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_7117,oracle,Greyfriars Bobby,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_7781,oracle,1066,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_7873,oracle,European bison,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_8018,oracle,"""Babes in Arms""",1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_8549,oracle,Jake LaMotta,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_8949,oracle,Carberry,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_8956,oracle,Parkinson's disease,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_8996,oracle,The Archers,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_9902,oracle,Roddy Doyle,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_10031,oracle,Swede,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_10512,oracle,The Trent,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_11011,oracle,"The modern horn, colloquially known as the French horn, was developed from the shawm.",0.0,0.15384615384615385,
+qwen2.5_1.5b_instruct_4bit,sfq_11603,oracle,Sir Ronald Ross,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_11726,oracle,ether,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_12634,oracle,Willy Lott's Cottage,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,sfq_12682,oracle,Anne Sullivan,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_13224,oracle,Romeo and Juliet,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_13685,oracle,Robert Boyle,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_14351,oracle,Bahrain,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_14550,oracle,David Bowie wrote the Mott the Hoople hit 'All the Young Dudes'.,0.0,0.3636363636363636,
+qwen2.5_1.5b_instruct_4bit,sfq_14587,oracle,George Eliot,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_14862,oracle,Dartmoor National Park,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_15005,oracle,Henry VI,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_15262,oracle,yellow bricks,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_15587,oracle,near the entrance to the Whirlpool Rapids on the Niagara River below Niagara Falls.,0.0,0.5000000000000001,
+qwen2.5_1.5b_instruct_4bit,sfq_15643,oracle,High blood pressure (hypertension) and congestive heart failure.,0.0,0.5555555555555556,
+qwen2.5_1.5b_instruct_4bit,sfq_15794,oracle,Canada's most populous province is Ontario.,0.0,0.4444444444444445,
+qwen2.5_1.5b_instruct_4bit,sfq_15907,oracle,"The flavouring of Amaretto is described as ""bitter"" and ""sweet"", with almonds being a key ingredient",0.0,0.3333333333333333,
+qwen2.5_1.5b_instruct_4bit,sfq_16509,oracle,Wyoming,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_16982,oracle,Childe Harold's Pilgrimage,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_17327,oracle,fruit and vegetables or Billingsgate for fish.,0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,sfq_17486,oracle,Thomas De Quincey wrote 'Confessions of an English Opium Eater'.,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,sfq_17520,oracle,River Alt,0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,sfq_17840,oracle,Jordan,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_17874,oracle,Daphne du Maurier,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_19847,oracle,Northern lapwing,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_19992,oracle,Egg custard (royale),0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_19994,oracle,Jaws,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_21536,oracle,New Zealand,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_21572,oracle,Bangladesh,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_21666,oracle,The Gibb brothers were born on the Isle of Man.,0.0,0.5454545454545454,
+qwen2.5_1.5b_instruct_4bit,sfq_22593,oracle,Shanghai,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_22920,oracle,Arlene Phillips,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_22941,oracle,yellow,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_23116,oracle,Tamales,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_23289,oracle,Makepeace,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_23306,oracle,Ottorino Respighi,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_23524,oracle,Mendip Hills,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_23543,oracle,Buster Douglas,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_24030,oracle,Tony Blair,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,sfq_24654,oracle,Ibrox Stadium,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_25261,oracle,Aviva,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,sfq_26204,oracle,World Middleweight Champion,0.0,0.5,
+qwen2.5_1.5b_instruct_4bit,sfq_26249,oracle,Venice,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,tb_490,oracle,Apocalypse Now,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,tb_882,oracle,Stockholm,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,tb_960,oracle,Rio de Janeiro,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,tb_1315,oracle,Battle of Agincourt,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,tb_1826,oracle,Zadok the Priest,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,tb_1852,oracle,"""Like a Prayer""",1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,tb_1860,oracle,Cat Stevens,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,tb_1951,oracle,Ac/Ds system,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_113,oracle,A Countess from Hong Kong,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_671,oracle,Titanic,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_921,oracle,The Guardian,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_1002,oracle,Rawalpindi,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_1976,oracle,Northumberland,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_2243,oracle,Monkey puzzle.,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_2399,oracle,Lanzarote,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_2538,oracle,Soccer,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_2550,oracle,Department of Administrative Affairs,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_2571,oracle,France,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_2833,oracle,Clash of the Titans,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_3177,oracle,John Frankenheimer directed the 1975 film 'French Connection 2'.,0.0,0.4,
+qwen2.5_1.5b_instruct_4bit,odql_3451,oracle,HMS Renown,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_3626,oracle,British Airways,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_3663,oracle,Mauritania,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_3793,oracle,Silurian,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_4001,oracle,Jim Branning,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_4052,oracle,Wanderers,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_4218,oracle,"Henry John Temple, 3rd Viscount Palmerston",0.0,0.6666666666666666,
+qwen2.5_1.5b_instruct_4bit,odql_4493,oracle,Meet Me in St. Louis,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_5016,oracle,Catalyst,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_5225,oracle,La bohème,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_5608,oracle,Robert Stroud,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_5758,oracle,Captain,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_5927,oracle,Fringillidae,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_5979,oracle,Sony Interactive Entertainment,0.0,0.8,
+qwen2.5_1.5b_instruct_4bit,odql_7470,oracle,Independence Day,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_7616,oracle,Raphael,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_7876,oracle,Battle of Marengo,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_7986,oracle,African violet,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_9121,oracle,Idris al-Mahdi as-Senussi,0.0,0.4444444444444445,
+qwen2.5_1.5b_instruct_4bit,odql_9743,oracle,Arthur Ransome wrote the children's books 'Pigeon Post' and 'Coot Club'.,0.0,0.3076923076923077,
+qwen2.5_1.5b_instruct_4bit,odql_9934,oracle,Joseph Banks,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_10315,oracle,Yardbirds,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_10620,oracle,Tartaric acid,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_11384,oracle,Cyclades,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_11533,oracle,The CGS unit of magnetic flux is the oersted.,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_11833,oracle,Western Australian Mulga shrublands,0.0,0.25,
+qwen2.5_1.5b_instruct_4bit,odql_12312,oracle,Turkey,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_12334,oracle,Franz Schubert,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_12631,oracle,Charcot-Marie-Tooth disease affects the lower parts of the legs.,0.0,0.19999999999999998,
+qwen2.5_1.5b_instruct_4bit,odql_12997,oracle,Carthage,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_13000,oracle,Paul Dukas,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_13898,oracle,South Carolina,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_14104,oracle,Mark Rothko,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,odql_14187,oracle,Charles Haughey,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,odql_15009,oracle,Steve Miller Band,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bt_189,oracle,Suze Rotolo,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bt_316,oracle,Alfred P. Murrah Federal Building,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bt_1839,oracle,"Henry ""Shaw"" Gondorff",1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bt_2065,oracle,Pudding Lane,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bt_2207,oracle,curling,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bt_3010,oracle,Yellowstone National Park,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bt_3236,oracle,"""Donkey Serenade""",1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bt_4053,oracle,a dog and bone is a telephone.,0.0,0.4444444444444445,
+qwen2.5_1.5b_instruct_4bit,bt_4413,oracle,John Entwistle,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,bt_4547,oracle,Spain,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qf_487,oracle,Diana Ross and Lionel Richie,0.0,0.5714285714285715,
+qwen2.5_1.5b_instruct_4bit,qf_1082,oracle,1985,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qf_1632,oracle,1955,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qf_2092,oracle,Newbury,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qf_2320,oracle,"""Unforgettable"" by Nat King Cole featured in the 1986 film ""Unforgettable.""",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qf_2689,oracle,Will Geer,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qf_3563,oracle,"Vancouver, British Columbia",1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qg_886,oracle,Isosceles triangle,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qg_1091,oracle,Miss Scarlett,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qg_1459,oracle,Bolivia,0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qg_1704,oracle,"tl;dr means ""too long; didn't read"" in internet/texting parlance.",0.0,0.5882352941176471,
+qwen2.5_1.5b_instruct_4bit,qg_2013,oracle,"In a dojo, you practice karate, a martial art that involves striking, kicking, and other techniques.",0.0,0.25,
+qwen2.5_1.5b_instruct_4bit,qg_3242,oracle,"The human body contains the hammer, anvil, and stirrup, which are collectively referred to as the ossicles.",0.0,0.0,
+qwen2.5_1.5b_instruct_4bit,qg_3854,oracle,USS Constitution,1.0,1.0,
+qwen2.5_1.5b_instruct_4bit,qg_4628,oracle,Parson Brown,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,tc_1250,closed_book,Melanie Molitor,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,tc_1348,closed_book,Portable baby monitor,0.0,0.4,
+smollm2_1.7b_instruct_mlx_4bit,tc_2090,closed_book,Carl Barks,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,tc_2580,closed_book,Habsburg,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,tc_2957,closed_book,Luteinizing hormone,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,tc_3130,closed_book,Galaxy,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,qz_186,closed_book,Yellowstone National Park,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_603,closed_book,Chicago,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_611,closed_book,"Uncle Scrooge, Scrooge McDuck, and Gladys McDuck",0.0,0.18181818181818182,
+smollm2_1.7b_instruct_mlx_4bit,qz_881,closed_book,None,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_1032,closed_book,12,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_1918,closed_book,Wayne Newton,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_2135,closed_book,The Price is Right,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_2430,closed_book,Castor,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_2564,closed_book,Oswald Cobblepot,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_2768,closed_book,The band,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_2866,closed_book,The lungs,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_3358,closed_book,Saint Expedit,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,qz_3393,closed_book,Balthasar,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_3397,closed_book,Michael B. Jordan,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_3745,closed_book,Steve Davis,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_4056,closed_book,rennet,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_4706,closed_book,Supermarine,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_5203,closed_book,Charlie Brown,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_5999,closed_book,Miles Davis,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_6687,closed_book,"What's the Answer? ""What's the Answer?""",0.0,0.2,
+smollm2_1.7b_instruct_mlx_4bit,qb_370,closed_book,Frederick Van Pels,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_748,closed_book,Scotland,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_2184,closed_book,beef broth,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_2397,closed_book,bear,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_2514,closed_book,Léon Carné,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_2880,closed_book,Barbara W. Ser QtWidgets,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_2893,closed_book,Sindh is a province of Pakistan.,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,qb_3200,closed_book,Eucalyptus leaves,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,qb_3648,closed_book,Lyndon B. Johnson,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_4325,closed_book,"A group of ferrets is called a ""skein.""",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_4446,closed_book,Pernod,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_6073,closed_book,Canada,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_6086,closed_book,Italy,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_7781,closed_book,Hydrogen,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_7921,closed_book,Manchester,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_8010,closed_book,Heaton,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_8036,closed_book,Sus,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,qb_8261,closed_book,"The villain in the UK television series Dr Who portrayed by Terry Molloy, David Gooderson, and Julian Bleach is",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_8589,closed_book,Mohican,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_9149,closed_book,Karl Malden,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_9573,closed_book,18,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_10019,closed_book,Lincoln Cathedral,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,qb_10183,closed_book,England,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_172,closed_book,Crop: Beetles,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_277,closed_book,Dolores Haze,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_376,closed_book,Gargantua,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_1548,closed_book,Bunter,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_1865,closed_book,King Offa,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_2585,closed_book,KGB,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_2666,closed_book,Formula One,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_3492,closed_book,Giant Haystacks,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_3499,closed_book,Inter Milan,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_3842,closed_book,K,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_3949,closed_book,"The novel on which 'Half a Sixpence' was based is ""The Importance of Being Earnest"" by Oscar",0.0,0.10526315789473682,
+smollm2_1.7b_instruct_mlx_4bit,dpql_4269,closed_book,U2,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_4590,closed_book,Aristotle,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_5071,closed_book,Westlife,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_5685,closed_book,Pernod,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_5914,closed_book,TVX3,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_5968,closed_book,Monica Geller,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_6084,closed_book,Roger Federer,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_6346,closed_book,Montcalm,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_796,closed_book,Kurt Russell is the long-term partner of actress Christina Ricci.,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_829,closed_book,font,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_1763,closed_book,Scrabble,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_1933,closed_book,Ray Kroc,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_2730,closed_book,New York City,0.0,0.28571428571428575,
+smollm2_1.7b_instruct_mlx_4bit,wh_3298,closed_book,Crust,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_3819,closed_book,Spain,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_3858,closed_book,Eric Arthur Blair,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_4082,closed_book,Roger Federer,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_4195,closed_book,Marmosa,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_285,closed_book,100,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_291,closed_book,precipitation,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_338,closed_book,Vermilion,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_1172,closed_book,Rhodium,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_2142,closed_book,Hoy boats are powered by oars.,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_3981,closed_book,120,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_4028,closed_book,Anaphylaxis is a life-threatening illness.,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_4341,closed_book,1984,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_4422,closed_book,Spanish,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_4598,closed_book,Australian Football,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_4898,closed_book,Every Good Boy Deserves Favour,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_4917,closed_book,American Callan Pinckney's system became a best-selling book/video franchise in the genre of educational technology.,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_5173,closed_book,Italy,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,bb_5532,closed_book,Enclave,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_6957,closed_book,40,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_7353,closed_book,Banadir,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_7966,closed_book,Henry VIII,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_7993,closed_book,Mexico,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_8442,closed_book,Gwyl San Steffan is celebrated in Wales.,0.0,0.4,
+smollm2_1.7b_instruct_mlx_4bit,bb_9141,closed_book,Colombia,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_9212,closed_book,George IV,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_9353,closed_book,Hellenikos (Greek),0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_9471,closed_book,Huaraches,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_169,closed_book,Royal African Company,0.0,0.3333333333333333,
+smollm2_1.7b_instruct_mlx_4bit,qw_434,closed_book,Canary Islands,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_446,closed_book,Brian May,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_449,closed_book,Barcelona,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_516,closed_book,Permian,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_1329,closed_book,Samhain,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_1983,closed_book,Se Cathedral,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_2268,closed_book,Great Britain,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_2672,closed_book,Broadway,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_3180,closed_book,glucose or dextrine,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_3246,closed_book,Strait of Torres,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_3445,closed_book,The Daily Courant was the first newspaper in the world.,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,qw_3732,closed_book,USA,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_3761,closed_book,Tim Burton,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_4205,closed_book,Minos,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_4244,closed_book,Prime,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_4320,closed_book,Guernsey,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_5335,closed_book,Shanghai Ninpa,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_5510,closed_book,2,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_5633,closed_book,birds,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_6502,closed_book,Asia,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_6676,closed_book,Christine adolesc,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_7457,closed_book,1994 film,0.0,0.28571428571428575,
+smollm2_1.7b_instruct_mlx_4bit,qw_7650,closed_book,Danish actor,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_7873,closed_book,South Africa,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_8171,closed_book,France,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_8638,closed_book,Henley University Boat Club,0.0,0.5714285714285715,
+smollm2_1.7b_instruct_mlx_4bit,qw_10253,closed_book,Louis XIV,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_10268,closed_book,Abel Magwitch,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_11247,closed_book,Suggs,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_11570,closed_book,Guillemot,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_11987,closed_book,Hawaii,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_12135,closed_book,Rabbit,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,qw_12439,closed_book,Catalonia is part of Spain.,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,qw_12472,closed_book,Albert Ross,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_12518,closed_book,Lackawanna Six,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_13108,closed_book,Labyrinth,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_13295,closed_book,Canada,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_14136,closed_book,The Andrea Gail,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_14447,closed_book,Darth Vader (Episode VI),0.0,0.25,
+smollm2_1.7b_instruct_mlx_4bit,qw_14470,closed_book,Ruben Rosales,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_14685,closed_book,Bengali,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_14720,closed_book,"""Oh, Brother Where Art Thou""",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_15171,closed_book,Best New Television Program,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_15440,closed_book,Phar Lap,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_15678,closed_book,Christianity,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_16389,closed_book,Baku,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_742,closed_book,Dorothy Delancey,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_901,closed_book,Miller,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_1039,closed_book,Henry Ford,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_1058,closed_book,Hannibal,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_2305,closed_book,Clemente,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_2516,closed_book,Vanilla,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_3026,closed_book,Entomology,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_3059,closed_book,Judas Iscariot,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_3302,closed_book,Oyster and Chanterelle are types of fungi.,0.0,0.22222222222222224,
+smollm2_1.7b_instruct_mlx_4bit,jp_3321,closed_book,Walnut,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_3569,closed_book,Victorian corset,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,jp_3659,closed_book,Ulster,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,jp_3960,closed_book,Trinity Site,0.0,0.28571428571428575,
+smollm2_1.7b_instruct_mlx_4bit,sfq_346,closed_book,The Victoria Falls are on the Zambezi River.,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,sfq_735,closed_book,Tolkien,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_1263,closed_book,John Hughes,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_1740,closed_book,1981,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_1957,closed_book,Harveian Montes,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_2723,closed_book,Harland & Wolff,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_2754,closed_book,Former power station,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,sfq_2778,closed_book,PIA is the national airline of Pakistan.,0.0,0.4444444444444444,
+smollm2_1.7b_instruct_mlx_4bit,sfq_3076,closed_book,Beitou,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_3110,closed_book,Mumbai,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_3509,closed_book,Beaufort Scale,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_3811,closed_book,Katy Perry,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_3816,closed_book,Sir Tom Bradley,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_3898,closed_book,Tradd,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_4027,closed_book,Burt,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_4164,closed_book,Debra Winger,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_4319,closed_book,Hector,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_4789,closed_book,New Mexico,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_5599,closed_book,Connecticut,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_6038,closed_book,UKIP,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_6195,closed_book,Peninsular War,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_6452,closed_book,G,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_7091,closed_book,Meadowbank Thistle,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_7117,closed_book,Border Collie,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_7781,closed_book,1512,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_7873,closed_book,Wisent,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_8018,closed_book,Guys and Dolls,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_8549,closed_book,Jake LaMotta,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_8949,closed_book,Hughes,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_8956,closed_book,Friedreich's Ataxia,0.0,0.4,
+smollm2_1.7b_instruct_mlx_4bit,sfq_8996,closed_book,"The part he made his own in a log running radio series is ""The Adventures of Sherlock Holmes.""",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_9902,closed_book,Colum McCann,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_10031,closed_book,Swede,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_10512,closed_book,Tweed,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_11011,closed_book,Cornet,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_11603,closed_book,Ronald Ross,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_11726,closed_book,aether,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_12634,closed_book,John Constable,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_12682,closed_book,An unknown teacher,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_13224,closed_book,Romeo and Juliet,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_13685,closed_book,Boyle,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,sfq_14351,closed_book,Bahrain,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_14550,closed_book,Mott The Hoople,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_14587,closed_book,George Eliot,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_14862,closed_book,"High Willhays, the highest point of what National Park? Answer: Denali National Park",0.0,0.26666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,sfq_15005,closed_book,Henry Bolingbroke,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,sfq_15262,closed_book,Emerald,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_15587,closed_book,English Channel,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_15643,closed_book,Hypertension,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_15794,closed_book,Ontario,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_15907,closed_book,Anise,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_16509,closed_book,Wyoming,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_16982,closed_book,The Rime of the Ancient Mariner,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_17327,closed_book,"Costermongers sell fruit, vegetables, and other produce.",0.0,0.4,
+smollm2_1.7b_instruct_mlx_4bit,sfq_17486,closed_book,Thomas de Quincey,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_17520,closed_book,Huyton to Hightown,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_17840,closed_book,Jordan,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_17874,closed_book,Daphne Du Maurier,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_19847,closed_book,Green Sandpiper,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_19992,closed_book,Rouget,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_19994,closed_book,Kiel,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_21536,closed_book,Australia,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_21572,closed_book,England,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_21666,closed_book,"Manchester, England",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_22593,closed_book,Copenhagen,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_22920,closed_book,Kevin Spacey,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_22941,closed_book,Yellow,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_23116,closed_book,Mole Poblano,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_23289,closed_book,Phillips,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_23306,closed_book,Erik Bulwer-Lytton,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_23524,closed_book,"Cheddar Gorge, a limestone gorge, is located in the Brecon Beacons, a mountain range in Wales",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_23543,closed_book,Evander Holyfield,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_24030,closed_book,Winston Churchill,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_24654,closed_book,The 2014 Commonwealth Games Rugby Sevens tournament was held at the Jubilee Stadium.,0.0,0.15384615384615385,
+smollm2_1.7b_instruct_mlx_4bit,sfq_25261,closed_book,Norwich Union,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_26204,closed_book,Middleweight,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_26249,closed_book,Milan,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,tb_490,closed_book,Apocalypse Now,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,tb_882,closed_book,Stockholm,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,tb_960,closed_book,Boise,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,tb_1315,closed_book,Agincourt,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,tb_1826,closed_book,The Coronation Anthem,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,tb_1852,closed_book,"Madonna's ""Like A Prayer"" video",0.0,0.5714285714285715,
+smollm2_1.7b_instruct_mlx_4bit,tb_1860,closed_book,Yusuf Islam,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,tb_1951,closed_book,Mendelian transposons,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,odql_113,closed_book,"""This Is My Song""",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_671,closed_book,Titanic,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_921,closed_book,Berliner Morgenpost,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_1002,closed_book,Islamabad,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_1976,closed_book,Northumberland,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_2243,closed_book,Monkey Puzzle Tree,0.0,0.8,
+smollm2_1.7b_instruct_mlx_4bit,odql_2399,closed_book,Genoese,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_2538,closed_book,tennis,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_2550,closed_book,Department,0.0,0.4,
+smollm2_1.7b_instruct_mlx_4bit,odql_2571,closed_book,England,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_2833,closed_book,Clash of the Titans,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_3177,closed_book,William Friedkin,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_3451,closed_book,Karlsruher,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_3626,closed_book,Merlin,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_3663,closed_book,"Nouakchott, the capital of which Islamic African republic?",0.0,0.2,
+smollm2_1.7b_instruct_mlx_4bit,odql_3793,closed_book,Silurian,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_4001,closed_book,Dot Cotton married Tony Bate in 2001.,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_4052,closed_book,William Hill,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_4218,closed_book,Lord Palmerston,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,odql_4493,closed_book,Millionaire,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_5016,closed_book,catalyst,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_5225,closed_book,The Barber of Seville,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_5608,closed_book,Zephyr Sully Fish,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_5758,closed_book,Squadron Leader,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_5927,closed_book,Furnariidae,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_5979,closed_book,Sony,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_7470,closed_book,Independence Day,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_7616,closed_book,Sandro Botticelli,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_7876,closed_book,Battle of Alessandria,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,odql_7986,closed_book,African violet,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_9121,closed_book,Qaddafi,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_9743,closed_book,Raymond Briggs,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_9934,closed_book,Sir Joseph Banks,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_10315,closed_book,Led Zeppelin,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_10620,closed_book,Acetic acid,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,odql_11384,closed_book,"Mykonos, Naxos, and Santorini are in the Cyclades group of Greek islands.",0.0,0.4444444444444444,
+smollm2_1.7b_instruct_mlx_4bit,odql_11533,closed_book,Maxwell,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_11833,closed_book,Gibberish Plain,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,odql_12312,closed_book,Turkey,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_12334,closed_book,Hector Berlioz,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_12631,closed_book,limbs,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_12997,closed_book,Against which power did Rome fight the 'Punic Wars'? The power was Carthage.,0.0,0.16666666666666669,
+smollm2_1.7b_instruct_mlx_4bit,odql_13000,closed_book,Maurice Ravel,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_13898,closed_book,South Carolina,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_14104,closed_book,Frank O. Gehry,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_14187,closed_book,Brian Cowen,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_15009,closed_book,The Joker,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_189,closed_book,Bob Dylan,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_316,closed_book,Oklahoma City Federal Building,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_1839,closed_book,Carlos Irwin Montoya,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_2065,closed_book,Pudding Lane,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_2207,closed_book,Bingo,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_3010,closed_book,Yellowstone,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_3236,closed_book,"""What Was Singer Jack Jones' Father Allan's Theme Song?""",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_4053,closed_book,telephone,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_4413,closed_book,John Entwistle,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_4547,closed_book,Spain,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qf_487,closed_book,Whitney Houston,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qf_1082,closed_book,1996,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qf_1632,closed_book,1936,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qf_2092,closed_book,Harness Racing Track,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qf_2320,closed_book,"The film is ""Beaches""",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qf_2689,closed_book,John Vernon,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qf_3563,closed_book,Vancouver,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qg_886,closed_book,Scalene triangle,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,qg_1091,closed_book,Miss Scarlett,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qg_1459,closed_book,Magellan Strait,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qg_1704,closed_book,TL;DR,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qg_2013,closed_book,Karate,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qg_3242,closed_book,The human body contains these three essential structures in the middle ear.,0.0,0.33333333333333337,
+smollm2_1.7b_instruct_mlx_4bit,qg_3854,closed_book,USS Constitution,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qg_4628,closed_book,Tchaikovsky,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,tc_1250,rag,"Melanie Molitor is the mom of Serena Williams, the tennis world No. 1.",0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,tc_1348,rag,Collapsible baby buggy,0.0,0.8,True
+smollm2_1.7b_instruct_mlx_4bit,tc_2090,rag,Mickey Mouse was first drawn by Ub Iwerks when Walt Disney first supplied the voice.,0.0,0.25,True
+smollm2_1.7b_instruct_mlx_4bit,tc_2580,rag,Switzerland,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,tc_2957,rag,FSH,0.0,0.2222222222222222,True
+smollm2_1.7b_instruct_mlx_4bit,tc_3130,rag,The Milky Way,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_186,rag,Alaska's most popular natural attraction,0.0,0.2222222222222222,False
+smollm2_1.7b_instruct_mlx_4bit,qz_603,rag,Chicago,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_611,rag,"Huey, Dewey, and Louie",1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_881,rag,10,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_1032,rag,692,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_1918,rag,The other musician who died in the plane crash along with Buddy Holly and The Big Bopper was Roger Peterson.,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_2135,rag,Melinda's Big Night In,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_2430,rag,Castor,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_2564,rag,Oswald Chesterfield Cobblepot,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_2768,rag,Spandau Ballet,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_2866,rag,The right side of the heart pumps blood to the lungs.,0.0,0.3333333333333333,True
+smollm2_1.7b_instruct_mlx_4bit,qz_3358,rag,Saint Jude,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_3393,rag,B. Quint,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,qz_3397,rag,James Woods,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_3745,rag,Cliff Thorburn,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_4056,rag,Chymosin,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_4706,rag,Vickers-Armstrongs,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_5203,rag,The Beano: The Menace Gallery,0.0,0.4,False
+smollm2_1.7b_instruct_mlx_4bit,qz_5999,rag,"Charlie ""Bird"" Parker",0.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qz_6687,rag,"""Some Kind of Wonderful""",0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_370,rag,Steve Biko,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_748,rag,Wanlockhead is the highest village in Scotland.,0.0,0.4444444444444444,True
+smollm2_1.7b_instruct_mlx_4bit,qb_2184,rag,beetroot,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_2397,rag,Baloo is a brown bear in the novel 'The Jungle Book' by Rudyard Kipling.,0.0,0.16666666666666669,True
+smollm2_1.7b_instruct_mlx_4bit,qb_2514,rag,Ludwig Minkus,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_2880,rag,Muriel Spark,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_2893,rag,Sindh is a province of Pakistan.,0.0,0.5,True
+smollm2_1.7b_instruct_mlx_4bit,qb_3200,rag,Koalas feed on leaves.,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_3648,rag,Lyndon B. Johnson,1.0,1.0,False
+smollm2_1.7b_instruct_mlx_4bit,qb_4325,rag,a business,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_4446,rag,Absinthe,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_6073,rag,Canada,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_6086,rag,Italy,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_7781,rag,hydrogen and helium,0.0,0.5,True
+smollm2_1.7b_instruct_mlx_4bit,qb_7921,rag,Cambridge,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_8010,rag,Leeds,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_8036,rag,"Artiodactyla Suidae is the scientific name for the scientific name of a farm animal, which is the domestic pig",0.0,0.125,True
+smollm2_1.7b_instruct_mlx_4bit,qb_8261,rag,"Terry Molloy, David Gooderson, and Julian Bleach have all portrayed Davros in the UK television series Dr",0.0,0.11764705882352941,True
+smollm2_1.7b_instruct_mlx_4bit,qb_8589,rag,Nathaniel Poe,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_9149,rag,Gregory Peck,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_9573,rag,Kuwait,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_10019,rag,Ely Cathedral,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qb_10183,rag,Acmeism relates to poetry from the early 20th Century in Russia.,0.0,0.18181818181818182,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_172,rag,potatoes,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_277,rag,Dolores Haze,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_376,rag,Pantagruel was the son of the giant Gargantua.,0.0,0.5,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_1548,rag,Quelch,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_1865,rag,Mercia,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_2585,rag,SMERSH,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_2666,rag,Formula One World Drivers' Champions,0.0,0.6666666666666665,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_3492,rag,Giant Haystacks,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_3499,rag,Manchester United,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,dpql_3842,rag,10,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,dpql_3949,rag,H.G. Wells,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_4269,rag,Shakespears Sister,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_4590,rag,Socrates,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_5071,rag,"""Seasons in the Sun""",1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_5685,rag,Joseph Dubonnet,0.0,0.6666666666666666,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_5914,rag,Vespa,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_5968,rag,Jennifer Aniston,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_6084,rag,Tommy Haas,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,dpql_6346,rag,Joseph de Moncton,0.0,0.5,False
+smollm2_1.7b_instruct_mlx_4bit,wh_796,rag,Goldie Hawn,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,wh_829,rag,soft spots,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,wh_1763,rag,Uckers,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,wh_1933,rag,Ray Kroc,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,wh_2730,rag,Sydney,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,wh_3298,rag,Basaltic crust,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,wh_3819,rag,Spain,1.0,1.0,False
+smollm2_1.7b_instruct_mlx_4bit,wh_3858,rag,Eric Arthur Blair,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,wh_4082,rag,Andy Murray,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,wh_4195,rag,margay,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,bb_285,rag,972,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_291,rag,"deposit, or feature",0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_338,rag,Vermilion,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_1172,rag,"Red gold is made by adding copper to gold, which is mixed with gold to make red gold.",0.0,0.10526315789473684,True
+smollm2_1.7b_instruct_mlx_4bit,bb_2142,rag,a hoye,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_3981,rag,120,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_4028,rag,Anaphylaxis is a life-threatening illness.,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_4341,rag,1984,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_4422,rag,Spanish,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_4598,rag,"Flemington, Greyville, and Longchamp are associated with horse racing in their respective countries.",0.0,0.3529411764705882,True
+smollm2_1.7b_instruct_mlx_4bit,bb_4898,rag,"The given evidence states that ""Every Good Boy Deserves Favour"" is a mnemonic used to remember the treble",0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_4917,rag,fitness,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_5173,rag,"Messina, founded by ancient Greeks, site of a 1908 seismic disaster, is the main port of",0.0,0.11764705882352941,True
+smollm2_1.7b_instruct_mlx_4bit,bb_5532,rag,An enclave nation is defined as a country that is entirely or almost entirely surrounded by another country.,0.0,0.11764705882352941,False
+smollm2_1.7b_instruct_mlx_4bit,bb_6957,rag,Lent (Quadragesima) is traditionally a Christian religious fast of 40 days.,0.0,0.18181818181818182,False
+smollm2_1.7b_instruct_mlx_4bit,bb_7353,rag,Khartoum,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_7966,rag,Rick Wakeman released an album entitled The Six Wives of Henry VIII.,0.0,0.33333333333333337,True
+smollm2_1.7b_instruct_mlx_4bit,bb_7993,rag,France,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_8442,rag,Wales,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_9141,rag,Ecuador,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_9212,rag,George IV,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_9353,rag,The Black Sea,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bb_9471,rag,Huaraches would be worn on the body.,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_169,rag,Hudson's Bay Company,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_434,rag,"The Canary Islands in the Atlantic are named after the Nukkari Berber tribe living in the Moroccan Atlas, named",0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_446,rag,John Entwistle,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_449,rag,"The FIBA (Basketball) World Championships were held in 2002 in Indianapolis, USA.",0.0,0.3076923076923077,True
+smollm2_1.7b_instruct_mlx_4bit,qw_516,rag,Triassic,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_1329,rag,Hogmanay,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_1983,rag,St. Peter's Basilica,1.0,1.0,False
+smollm2_1.7b_instruct_mlx_4bit,qw_2268,rag,Great Britain,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,qw_2672,rag,Sweeney Todd was the demon barber of Fleet Street.,0.0,0.4,True
+smollm2_1.7b_instruct_mlx_4bit,qw_3180,rag,D-glucose or dextrine,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_3246,rag,Torres Strait,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_3445,rag,"""The Daily Courant"" was special because it was the first daily newspaper in London, published three times a week,",0.0,0.47619047619047616,True
+smollm2_1.7b_instruct_mlx_4bit,qw_3732,rag,The United States,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_3761,rag,Denzel Washington,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_4205,rag,Minos,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_4244,rag,Prime number,1.0,1.0,False
+smollm2_1.7b_instruct_mlx_4bit,qw_4320,rag,Corfu,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_5335,rag,Charlie Chan,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_5510,rag,1,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_5633,rag,duck,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_6502,rag,Taiwan is off the coast of mainland China.,0.0,0.42857142857142855,True
+smollm2_1.7b_instruct_mlx_4bit,qw_6676,rag,Honor Blackman,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_7457,rag,Four Weddings and a Funeral,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_7650,rag,"Yorick, a character in Shakespeare's ""Hamlet"", was a court jester.",0.0,0.3636363636363636,True
+smollm2_1.7b_instruct_mlx_4bit,qw_7873,rag,South Africa,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_8171,rag,New Zealand,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_8638,rag,Leander,0.0,0.6666666666666666,True
+smollm2_1.7b_instruct_mlx_4bit,qw_10253,rag,William of Orange,0.0,0.4,True
+smollm2_1.7b_instruct_mlx_4bit,qw_10268,rag,Abel Magwitch,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_11247,rag,Madness,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_11570,rag,Guillemot,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_11987,rag,Puerto Rico,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_12135,rag,Rabbit,0.0,0.6666666666666666,True
+smollm2_1.7b_instruct_mlx_4bit,qw_12439,rag,Spain,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_12472,rag,Aiwass,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_12518,rag,The Lackawanna Six,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_13108,rag,"Daedalus built a labyrinth at Cnossos, Crete, to contain his son, the Minotaur.",0.0,0.16666666666666669,True
+smollm2_1.7b_instruct_mlx_4bit,qw_13295,rag,Canada,1.0,1.0,False
+smollm2_1.7b_instruct_mlx_4bit,qw_14136,rag,"The story of Andrea Gail and her crew inspired Sebastian Junger's 1997 book, The Perfect Storm",0.0,0.23529411764705882,True
+smollm2_1.7b_instruct_mlx_4bit,qw_14447,rag,"""Star Wars: Episode III: Revenge of the Sith""",1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_14470,rag,Jorge Lorenzo,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_14685,rag,Bangla,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_14720,rag,Bound for Glory,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_15171,rag,"""Outstanding Special Visual Effects for a Series""",1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_15440,rag,Phar Lap,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_15678,rag,Christianity,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qw_16389,rag,Baku,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,jp_742,rag,Eleanor Roosevelt's maiden name was Roosevelt.,0.0,0.25,True
+smollm2_1.7b_instruct_mlx_4bit,jp_901,rag,Marx,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,jp_1039,rag,Henry Ford,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,jp_1058,rag,Spartacus,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,jp_2305,rag,Pope Benedict XVI,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,jp_2516,rag,vanilla,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,jp_3026,rag,"An entomologist studies insects, including their classification, behavior, physiology, ecology, and interactions with other organisms.",0.0,0.13333333333333333,True
+smollm2_1.7b_instruct_mlx_4bit,jp_3059,rag,Judas Iscariot,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,jp_3302,rag,Chanterelle and Oyster are types of edible fungi.,0.0,0.2,True
+smollm2_1.7b_instruct_mlx_4bit,jp_3321,rag,Maple,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,jp_3569,rag,corset stays,0.0,0.6666666666666666,True
+smollm2_1.7b_instruct_mlx_4bit,jp_3659,rag,Ireland,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,jp_3960,rag,Bikini Atoll,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_346,rag,The Victoria Falls are on the Zambezi River.,0.0,0.5,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_735,rag,Stephen King,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_1263,rag,Ned Sherrin,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_1740,rag,1972,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_1957,rag,Bernardo Bertolucci,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_2723,rag,Harland and Wolff,1.0,1.0,False
+smollm2_1.7b_instruct_mlx_4bit,sfq_2754,rag,"Formerly, the building housed the Tate Modern Power Station.",0.0,0.4,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_2778,rag,Pakistan,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_3076,rag,Botswana,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_3110,rag,Mumbai,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_3509,rag,10,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_3811,rag,Justin Timberlake,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_3816,rag,Ferrovial,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_3898,rag,Wilkins,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_4027,rag,Richard,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,sfq_4164,rag,Pauline Quirke,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_4319,rag,Paris,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_4789,rag,New Mexico,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_5599,rag,Connecticut,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_6038,rag,Nigel Farage is the leader of the UK Independence Party (UKIP).,0.0,0.7142857142857143,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_6195,rag,Peninsular War,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_6452,rag,E,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_7091,rag,Livingston,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_7117,rag,Greyfriars Bobby,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_7781,rag,1066,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_7873,rag,Wisent is an alternative name for the European bison.,0.0,0.4444444444444445,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_8018,rag,Babes in Arms,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_8549,rag,Jake LaMotta,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_8949,rag,Guest,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_8956,rag,James Parkinson,0.0,0.5,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_8996,rag,The Archers,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_9902,rag,Roddy Doyle,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_10031,rag,Rutabaga,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_10512,rag,The advance south into England by Bonnie Prince Charlie in 1745 reached approximately as far as the Swark,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_11011,rag,electronic musical instrument,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_11603,rag,Sir Ronald Ross,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_11726,rag,aether,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_12634,rag,Willy Lott's Cottage,0.0,0.6666666666666666,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_12682,rag,Anne Sullivan,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_13224,rag,Tybalt is a character in William Shakespeare's play Romeo and Juliet.,0.0,0.5333333333333333,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_13685,rag,Amedeo Avogadro,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_14351,rag,Bahrain,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_14550,rag,David Bowie,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_14587,rag,George Eliot,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_14862,rag,Dartmoor National Park,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_15005,rag,Henry VI,1.0,1.0,False
+smollm2_1.7b_instruct_mlx_4bit,sfq_15262,rag,yellow bricks,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_15587,rag,England,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_15643,rag,Hypertension and chronic heart failure.,0.0,0.5714285714285715,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_15794,rag,Canada's most populous province is Ontario.,0.0,0.4444444444444445,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_15907,rag,The flavouring of the liqueur Amaretto is a combination of almonds and apricot pits.,0.0,0.26666666666666666,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_16509,rag,Nebraska,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,sfq_16982,rag,Childe Harold's Pilgrimage,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_17327,rag,"a costermonger sells fruit and vegetables, as well as fish, meat, and other goods.",0.0,0.25,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_17486,rag,Thomas De Quincey,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_17520,rag,The River Alt,0.0,0.6666666666666666,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_17840,rag,Jordan,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_17874,rag,Daphne du Maurier,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_19847,rag,Northern lapwing,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_19992,rag,French onion soup,0.0,0.5,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_19994,rag,"The villain, played by Richard Kiel, who appeared in two James Bond movies, 'The Spy Who Loved Me",0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_21536,rag,New Zealand,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_21572,rag,England,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_21666,rag,Australia,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_22593,rag,Copenhagen,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_22920,rag,Arlene Phillips,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_22941,rag,The laburnum tree has yellow flowers.,0.0,0.33333333333333337,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_23116,rag,Tamales,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_23289,rag,"William Thackeray's middle name was ""Richmond.""",0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_23306,rag,"Ottorino Respighi composed the works """"The Fountains of Rome"""" and """"The Pines of Rome",0.0,0.3076923076923077,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_23524,rag,"The Cheddar Gorge is located in the Mendip Hills, a range of hills in Somerset, England.",0.0,0.2666666666666667,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_23543,rag,Henry Tillman,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_24030,rag,Eden,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,sfq_24654,rag,Ibrox Stadium,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_25261,rag,Norwich Union,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_26204,rag,Middleweight,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,sfq_26249,rag,Venice,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,tb_490,rag,Hearts of Darkness: A Filmmaker's Apocalypse,0.0,0.25,True
+smollm2_1.7b_instruct_mlx_4bit,tb_882,rag,Stockholm,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,tb_960,rag,Rio de Janeiro,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,tb_1315,rag,Battle of Agincourt,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,tb_1826,rag,Zadok the Priest,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,tb_1852,rag,"""Like a Prayer""",1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,tb_1860,rag,Yusuf Islam,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,tb_1951,rag,transposons,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_113,rag,A Countess from Hong Kong,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_671,rag,James Cameron,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_921,rag,The Daily Telegraph,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,odql_1002,rag,Islamabad,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_1976,rag,Northumberland,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_2243,rag,Araucaria araucana,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_2399,rag,Tenerife,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_2538,rag,Lacrosse,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_2550,rag,The name of Jim Hacker's department in the TV comedy 'Yes Minister' is the Department of Administrative Affairs.,0.0,0.4,True
+smollm2_1.7b_instruct_mlx_4bit,odql_2571,rag,Australia,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,odql_2833,rag,Wrath of the Titans,0.0,0.6666666666666666,True
+smollm2_1.7b_instruct_mlx_4bit,odql_3177,rag,John Frankenheimer,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_3451,rag,Scharnhorst,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_3626,rag,Merlin Entertainments,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_3663,rag,Mauritania,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_3793,rag,Silurian,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_4001,rag,Dot Cotton married Charlie Cotton in 2001.,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,odql_4052,rag,"The first ever winners of the FA Cup, in 1872, were Wanderers.",0.0,0.18181818181818182,True
+smollm2_1.7b_instruct_mlx_4bit,odql_4218,rag,"Henry John Temple, 3rd Viscount Palmerston",0.0,0.6666666666666666,True
+smollm2_1.7b_instruct_mlx_4bit,odql_4493,rag,Meet Me in St. Louis,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_5016,rag,Catalyst,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_5225,rag,Tosca,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_5608,rag,Robert Stroud,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_5758,rag,Lieutenant Colonel,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_5927,rag,Loxia,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_5979,rag,Sony,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_7470,rag,Independence Day,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_7616,rag,Raphael,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_7876,rag,Battle of Marengo,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_7986,rag,Saintpaulia,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_9121,rag,King Idris I,0.0,0.8,True
+smollm2_1.7b_instruct_mlx_4bit,odql_9743,rag,Arthur Ransome,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_9934,rag,Joseph Banks,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_10315,rag,Led Zeppelin,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_10620,rag,malic acid,0.0,0.5,True
+smollm2_1.7b_instruct_mlx_4bit,odql_11384,rag,"Mykonos, Naxos, and Santorini are in the Aegean Islands group of Greek islands.",0.0,0.3157894736842105,True
+smollm2_1.7b_instruct_mlx_4bit,odql_11533,rag,oersted,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_11833,rag,Australia,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,odql_12312,rag,1990,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_12334,rag,Franz Schubert,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_12631,rag,Lower limbs,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_12997,rag,Rome,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_13000,rag,Franck,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_13898,rag,South Carolina,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_14104,rag,Mark Rothko,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,odql_14187,rag,Bertie Ahern,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,odql_15009,rag,Steve Miller Band,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bt_189,rag,Bob Dylan,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,bt_316,rag,Ryder Truck,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,bt_1839,rag,Paul Newman,0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,bt_2065,rag,Pudding Lane,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bt_2207,rag,You are playing a two-person team event in a bonspiel.,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,bt_3010,rag,Yellowstone,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bt_3236,rag,"""Donkey Serenade""",1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bt_4053,rag,a telephone,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bt_4413,rag,John Entwistle,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,bt_4547,rag,Spain,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qf_487,rag,Diana Ross and Lionel Richie,0.0,0.5714285714285715,True
+smollm2_1.7b_instruct_mlx_4bit,qf_1082,rag,1985,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qf_1632,rag,1955,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qf_2092,rag,Newbury,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qf_2320,rag,"""The Nat King Cole Story""",0.0,0.0,False
+smollm2_1.7b_instruct_mlx_4bit,qf_2689,rag,Richard Thomas played the father of the Waltons children.,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qf_3563,rag,Vancouver,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qg_886,rag,An isosceles triangle,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qg_1091,rag,"Miss Scarlett, Mrs. White, Mr. Green, Mrs. Peacock, and Professor Plum are all",0.0,0.2666666666666667,True
+smollm2_1.7b_instruct_mlx_4bit,qg_1459,rag,Drake Passage,0.0,0.0,True
+smollm2_1.7b_instruct_mlx_4bit,qg_1704,rag,TL;DR,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qg_2013,rag,karate,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qg_3242,rag,"The human body has the hammer, anvil, and stirrup in the middle ear, specifically in the middle ear bones",0.0,0.23529411764705882,True
+smollm2_1.7b_instruct_mlx_4bit,qg_3854,rag,USS Constitution,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,qg_4628,rag,Parson Brown,1.0,1.0,True
+smollm2_1.7b_instruct_mlx_4bit,tc_1250,oracle,Melanie Molitor,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,tc_1348,oracle,Collapsible baby buggy,0.0,0.8,
+smollm2_1.7b_instruct_mlx_4bit,tc_2090,oracle,When did Disney first supply the voice for Mickey Mouse?,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,tc_2580,oracle,"The castle that gives the Habsburg dynasty its name is in Switzerland, specifically in the Swiss canton of Aargau.",0.0,0.21052631578947367,
+smollm2_1.7b_instruct_mlx_4bit,tc_2957,oracle,Luteinizing hormone (LH),0.0,0.8,
+smollm2_1.7b_instruct_mlx_4bit,tc_3130,oracle,The Milky Way is a barred spiral galaxy that contains between 200 and 400 billion stars and is,0.0,0.3157894736842105,
+smollm2_1.7b_instruct_mlx_4bit,qz_186,oracle,Denali National Park and Preserve,0.0,0.33333333333333337,
+smollm2_1.7b_instruct_mlx_4bit,qz_603,oracle,"You would find O'Hare International Airport in Chicago, Illinois.",0.0,0.33333333333333337,
+smollm2_1.7b_instruct_mlx_4bit,qz_611,oracle,"Donald Duck's three nephews are Huey, Dewey, and Louie.",0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,qz_881,oracle,None,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_1032,oracle,692,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_1918,oracle,The other musician who died in the plane crash in February 1959 was Ritchie Valens.,0.0,0.2666666666666667,
+smollm2_1.7b_instruct_mlx_4bit,qz_2135,oracle,Fort Boyard,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_2430,oracle,"In Greek mythology, Castor was the twin of Polydeuces. They were the Dioskouri, or divine",0.0,0.14285714285714288,
+smollm2_1.7b_instruct_mlx_4bit,qz_2564,oracle,The comic book villain Oswald Chesterfield Cobblepot is better known as the Penguin.,0.0,0.5333333333333333,
+smollm2_1.7b_instruct_mlx_4bit,qz_2768,oracle,Tony Hadley was the lead singer with the 1980s new romantic band Spandau Ballet,0.0,0.2857142857142857,
+smollm2_1.7b_instruct_mlx_4bit,qz_2866,oracle,"The right side of the heart pumps blood to the lungs, where carbon dioxide is exchanged for oxygen. The pulmonary arteries carry",0.0,0.1818181818181818,
+smollm2_1.7b_instruct_mlx_4bit,qz_3358,oracle,Saint Jude is the patron saint of lost causes.,0.0,0.7692307692307693,
+smollm2_1.7b_instruct_mlx_4bit,qz_3393,oracle,Bruce,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_3397,oracle,James Woods,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_3745,oracle,Cliff Thorburn,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_4056,oracle,"The name of the enzyme usually added to milk to coagulate it, to make ""curds and whey"" is",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_4706,oracle,"Vickers-Armstrongs, a subsidiary of Vickers-Armstrong, was responsible for the production of the Sp",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_5203,oracle,The cartoon strip character who first appeared in The Beano in 1951 is Dennis the Menace.,0.0,0.2666666666666667,
+smollm2_1.7b_instruct_mlx_4bit,qz_5999,oracle,Charlie Parker,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qz_6687,oracle,"""Baby, It's Cold Outside""",1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_370,oracle,Steve Biko,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_748,oracle,Wanlockhead is the highest village in Scotland.,0.0,0.4444444444444444,
+smollm2_1.7b_instruct_mlx_4bit,qb_2184,oracle,beetroot,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_2397,oracle,"In the novel ""The Jungle Book"" by Rudyard Kipling, Baloo is a bear.",0.0,0.18181818181818182,
+smollm2_1.7b_instruct_mlx_4bit,qb_2514,oracle,Pyotr Ilyich Tchaikovsky composed the ballet 'Swan Lake'.,0.0,0.6,
+smollm2_1.7b_instruct_mlx_4bit,qb_2880,oracle,Muriel Spark,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_2893,oracle,Sindh is a province of Pakistan.,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,qb_3200,oracle,"Koalas feed on leaves from the Eucalyptus genus, which is their preferred diet. They tend to choose species with",0.0,0.10526315789473684,
+smollm2_1.7b_instruct_mlx_4bit,qb_3648,oracle,Lyndon B. Johnson became John Kennedy's Vice President in 1961.,0.0,0.5333333333333333,
+smollm2_1.7b_instruct_mlx_4bit,qb_4325,oracle,a business,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_4446,oracle,The chemical compound Thujone is best known for being present in absinthe.,0.0,0.16666666666666669,
+smollm2_1.7b_instruct_mlx_4bit,qb_6073,oracle,"On June 4th 1979, Joe Clark became the 16th and youngest Prime Minister of",0.0,0.125,
+smollm2_1.7b_instruct_mlx_4bit,qb_6086,oracle,Dino Zoff and Simone Barone have both played for the Italian national football team.,0.0,0.13333333333333336,
+smollm2_1.7b_instruct_mlx_4bit,qb_7781,oracle,The Sun is composed of mostly hydrogen and helium gases.,0.0,0.3333333333333333,
+smollm2_1.7b_instruct_mlx_4bit,qb_7921,oracle,"Parker's Piece is in Cambridge, England.",0.0,0.4444444444444445,
+smollm2_1.7b_instruct_mlx_4bit,qb_8010,oracle,Leeds,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_8036,oracle,"The scientific name for the farm animal commonly known as a pig is Sus scrofa. The name ""Sus"" is",0.0,0.125,
+smollm2_1.7b_instruct_mlx_4bit,qb_8261,oracle,"Terry Molloy, David Gooderson, and Julian Bleach have all portrayed Davros in the UK television series Dr",0.0,0.11764705882352941,
+smollm2_1.7b_instruct_mlx_4bit,qb_8589,oracle,"The nickname of the frontiersman Nathaniel Poe, played by Daniel Day Lewis, in the 1992 film '",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_9149,oracle,Gregory Peck played the title role in the 1951 film 'Captain Horatio Hornblower RN,0.0,0.2857142857142857,
+smollm2_1.7b_instruct_mlx_4bit,qb_9573,oracle,16,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qb_10019,oracle,"The cathedral in Ely, the British city known as 'The Ship of the Fens' is Ely Cathedral.",0.0,0.2666666666666667,
+smollm2_1.7b_instruct_mlx_4bit,qb_10183,oracle,Russia,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_172,oracle,"The Colorado Beetle is known to attack potato plants, specifically is a notorious pest of potato plants. Crops are destroyed and",0.0,0.18181818181818182,
+smollm2_1.7b_instruct_mlx_4bit,dpql_277,oracle,Dolores Haze,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_376,oracle,Gargantua,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_1548,oracle,Mr.,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_1865,oracle,"Offa was a King of Mercia, a Saxon kingdom in what is now England.",0.0,0.4,
+smollm2_1.7b_instruct_mlx_4bit,dpql_2585,oracle,SMERSH,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_2666,oracle,Nino Farina was the first world champion of Formula One.,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,dpql_3492,oracle,Giant Haystacks,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_3499,oracle,Manchester United,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_3842,oracle,The value of the letter 'K' in the game of Scrabble is 10 points.,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_3949,oracle,Kipps: The Story of a Simple Soul,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_4269,oracle,Siobhan Fahey and Marcella Detroit featured in the band Shakespears Sister.,0.0,0.33333333333333337,
+smollm2_1.7b_instruct_mlx_4bit,dpql_4590,oracle,Plato and Xenophon were both pupils of Socrates.,0.0,0.2222222222222222,
+smollm2_1.7b_instruct_mlx_4bit,dpql_5071,oracle,"""Seasons in the Sun"" was a UK number one for Terry Jacks in 1974 and for",0.0,0.35294117647058826,
+smollm2_1.7b_instruct_mlx_4bit,dpql_5685,oracle,Dubonnet,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,dpql_5914,oracle,The Vespa scooter had a name meaning 'wasp'.,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,dpql_5968,oracle,Jennifer Aniston played Rachel Green in the Friends TV series.,0.0,0.3636363636363636,
+smollm2_1.7b_instruct_mlx_4bit,dpql_6084,oracle,Stanislas Wawrinka won the men’s singles title at the 2014 Australian Open,0.0,0.3076923076923077,
+smollm2_1.7b_instruct_mlx_4bit,dpql_6346,oracle,Wolfe's opposing French general who died with him on the Plains of Abraham was Marquis de Montcalm.,0.0,0.2727272727272727,
+smollm2_1.7b_instruct_mlx_4bit,wh_796,oracle,Goldie Hawn,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_829,oracle,"The soft spots on a baby's head, which enable the bony plates of the skull to flex allowing the child's head",0.0,0.19999999999999998,
+smollm2_1.7b_instruct_mlx_4bit,wh_1763,oracle,"The traditional Royal Navy game of Uckers, invented in the late 18th century, is an early version",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_1933,oracle,Ray Kroc bought the McDonald's fast food outlet business from the McDonald brothers in 1961 and went on,0.0,0.21052631578947367,
+smollm2_1.7b_instruct_mlx_4bit,wh_2730,oracle,"The rock star Michael Hutchence was found dead in Sydney, Australia in 1997.",0.0,0.2857142857142857,
+smollm2_1.7b_instruct_mlx_4bit,wh_3298,oracle,The structure of the Earth between the core and its crust is composed of the mantle. The mantle makes up about 8,0.0,0.1111111111111111,
+smollm2_1.7b_instruct_mlx_4bit,wh_3819,oracle,England,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_3858,oracle,Eric Arthur Blair,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,wh_4082,oracle,Andy Murray defeated Novak Djokovic in the Wimbledon men's singles final in 20,0.0,0.2666666666666667,
+smollm2_1.7b_instruct_mlx_4bit,wh_4195,oracle,"A margay is a type of small cat, specifically a member of the Felidae family.",0.0,0.16666666666666669,
+smollm2_1.7b_instruct_mlx_4bit,bb_285,oracle,"The title of Ray Bradbury's 1953 novel about a futuristic society in which reading books is illegal,",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_291,oracle,"In climatology, pluvial refers to a climate characterized by relatively high precipitation or humidity.",0.0,0.14285714285714288,
+smollm2_1.7b_instruct_mlx_4bit,bb_338,oracle,Vermilion is a shade of red.,0.0,0.33333333333333337,
+smollm2_1.7b_instruct_mlx_4bit,bb_1172,oracle,Red gold is typically mixed with copper to make it.,0.0,0.18181818181818182,
+smollm2_1.7b_instruct_mlx_4bit,bb_2142,oracle,"a combination of human power, wind power, and possibly some form of auxiliary power, such as a small engine or paddle",0.0,0.1,
+smollm2_1.7b_instruct_mlx_4bit,bb_3981,oracle,120,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_4028,oracle,Anaphylaxis is a life-threatening illness.,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_4341,oracle,Band-Aid's Do They Know It's Christmas was the UK Christmas chart-topping record in 19,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_4422,oracle,Mexico's most commonly used language is Spanish.,0.0,0.2222222222222222,
+smollm2_1.7b_instruct_mlx_4bit,bb_4598,oracle,"Flemington, Greyville, and Longchamp are associated with horse racing in their respective countries.",0.0,0.3529411764705882,
+smollm2_1.7b_instruct_mlx_4bit,bb_4898,oracle,The Moody Blues,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_4917,oracle,American Callan Pinckney's eponymously named system became a best-selling (1980s-,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_5173,oracle,"Messina, founded by ancient Greeks, is the main port of Sicily.",0.0,0.30769230769230765,
+smollm2_1.7b_instruct_mlx_4bit,bb_5532,oracle,An enclave nation is surrounded by another nation.,0.0,0.25,
+smollm2_1.7b_instruct_mlx_4bit,bb_6957,oracle,Lent (Latin Quadragesima) is traditionally a Christian religious fast of 40 days.,0.0,0.16666666666666669,
+smollm2_1.7b_instruct_mlx_4bit,bb_7353,oracle,"Gillian Gibbons was imprisoned for the blasphemous naming of a teddy bear incident in Khartoum, Sudan",0.0,0.25,
+smollm2_1.7b_instruct_mlx_4bit,bb_7966,oracle,Rick Wakeman,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_7993,oracle,"The first team to score a 'Golden Goal' in the soccer World Cup Finals was France, who defeated West Germany",0.0,0.2,
+smollm2_1.7b_instruct_mlx_4bit,bb_8442,oracle,Gwyl San Steffan is the name for 26th December (St Stephen's Day or Boxing,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bb_9141,oracle,The Orinoco river meets the sea on the coast of Venezuela.,0.0,0.36363636363636365,
+smollm2_1.7b_instruct_mlx_4bit,bb_9212,oracle,Mrs. Maria Fitzherbert was the wife of King George IV.,0.0,0.5333333333333333,
+smollm2_1.7b_instruct_mlx_4bit,bb_9353,oracle,"The Black Sea was previously called the Euxine, after early colonisation of its southern coastline by Greeks, derived from",0.0,0.21052631578947367,
+smollm2_1.7b_instruct_mlx_4bit,bb_9471,oracle,Huarache,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_169,oracle,Hudson's Bay Company,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_434,oracle,Canary Islands,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_446,oracle,"John Entwistle, best known as part of """"The Who"""", died in June 2002.",0.0,0.2857142857142857,
+smollm2_1.7b_instruct_mlx_4bit,qw_449,oracle,Greece,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_516,oracle,Triassic,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_1329,oracle,"The Scottish word that applies to New Year's Eve is ""Hogmanay.""",0.0,0.28571428571428575,
+smollm2_1.7b_instruct_mlx_4bit,qw_1983,oracle,St. Peter's Basilica,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_2268,oracle,"The foxtrot, a dance introduced to Great Britain around 1914, originated in the United States.",0.0,0.2857142857142857,
+smollm2_1.7b_instruct_mlx_4bit,qw_2672,oracle,Fleet Street,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_3180,oracle,"The product of photosynthesis, a carbohydrate occurring in the cells of plants, that can be changed into glucose or dextrine",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_3246,oracle,"The name of the strait between New Guinea and the Australian mainland is ""Torres Strait.""",0.0,0.4,
+smollm2_1.7b_instruct_mlx_4bit,qw_3445,oracle,"""The Daily Courant"" was the first daily newspaper in London, published from 1660 to 1",0.0,0.5555555555555556,
+smollm2_1.7b_instruct_mlx_4bit,qw_3732,oracle,The United States,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_3761,oracle,Sam Mendes,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_4205,oracle,"According to legend, the son of Zeus and Europa who became King of Crete is Minos. He was the king of",0.0,0.1904761904761905,
+smollm2_1.7b_instruct_mlx_4bit,qw_4244,oracle,The name given to a positive whole number that can only be divided by 1 or itself is a prime number.,0.0,0.3478260869565218,
+smollm2_1.7b_instruct_mlx_4bit,qw_4320,oracle,Corfu,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_5335,oracle,Charlie Chan,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_5510,oracle,"The names of 48 states of the USA start and end with the letter ""A"".",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_5633,oracle,"Mallard, Mandarin, Red-crested Pochard, Teal, Muscovy, and Eider",0.0,0.1818181818181818,
+smollm2_1.7b_instruct_mlx_4bit,qw_6502,oracle,The island of Taiwan is off the coast of Southeast Asia.,0.0,0.16666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,qw_6676,oracle,Honor Blackman,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_7457,oracle,"""Four Weddings and a Funeral""",1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_7650,oracle,jester,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_7873,oracle,The Limpopo River separates Zimbabwe and Botswana from South Africa.,0.0,0.3636363636363636,
+smollm2_1.7b_instruct_mlx_4bit,qw_8171,oracle,New Zealand,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_8638,oracle,Leander,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,qw_10253,oracle,"The motto ""Je Maintiendrai"" belongs to the House of Orange-Nassau, a prominent",0.0,0.16666666666666669,
+smollm2_1.7b_instruct_mlx_4bit,qw_10268,oracle,"Abel Magwitch is a character in Charles Dickens' ""Great Expectations."" He is a convict who escapes from a",0.0,0.125,
+smollm2_1.7b_instruct_mlx_4bit,qw_11247,oracle,The lead singer of the band is known as Suggs.,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_11570,oracle,Guillemot,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_11987,oracle,"A second referendum is due to be held for which commonwealth to decide whether, among other options, to become the",0.0,0.0909090909090909,
+smollm2_1.7b_instruct_mlx_4bit,qw_12135,oracle,"The main character in a series of novels by John Updike, who is nicknamed ""Rabbit,"" is named Rabbit",0.0,0.1111111111111111,
+smollm2_1.7b_instruct_mlx_4bit,qw_12439,oracle,Catalonia is part of Spain.,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,qw_12472,oracle,"Aleister Crowley is credited with writing """"Liber AL vel Legis"""", the central sacred text of The",0.0,0.25,
+smollm2_1.7b_instruct_mlx_4bit,qw_12518,oracle,"The Lackawanna Six were collectively known as the ""Buffalo Six"" and by the name ""Lackawanna",0.0,0.2857142857142857,
+smollm2_1.7b_instruct_mlx_4bit,qw_13108,oracle,"According to Greek legend, Daedalus built the Labyrinth at Cnossos, Crete, by him.",0.0,0.15384615384615385,
+smollm2_1.7b_instruct_mlx_4bit,qw_13295,oracle,"If you travel due south from Detroit, Michigan, the first country you reach is Canada.",0.0,0.13333333333333333,
+smollm2_1.7b_instruct_mlx_4bit,qw_14136,oracle,"The story of Andrea Gail and her crew inspired Sebastian Junger's 1997 book, The Perfect Storm",0.0,0.23529411764705882,
+smollm2_1.7b_instruct_mlx_4bit,qw_14447,oracle,"In the ""Star Wars"" episode ""Revenge of the Sith"", Anakin Skywalker transforms into the",0.0,0.6666666666666665,
+smollm2_1.7b_instruct_mlx_4bit,qw_14470,oracle,Jorge Lorenzo,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_14685,oracle,The official language of the People's Republic of Bangladesh is Bengali.,0.0,0.18181818181818182,
+smollm2_1.7b_instruct_mlx_4bit,qw_14720,oracle,Bound for Glory,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_15171,oracle,Visual Effects for a Series,0.0,0.8,
+smollm2_1.7b_instruct_mlx_4bit,qw_15440,oracle,Phar Lap,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qw_15678,oracle,The Council of Trent in the 16th century was held between believers of Roman Catholicism.,0.0,0.14285714285714288,
+smollm2_1.7b_instruct_mlx_4bit,qw_16389,oracle,Baku,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_742,oracle,Eleanor Roosevelt's maiden name was Roosevelt.,0.0,0.25,
+smollm2_1.7b_instruct_mlx_4bit,jp_901,oracle,"The last name of brothers Chico, Harpo, Groucho, Zeppo, and Gummo is Marx.",0.0,0.15384615384615385,
+smollm2_1.7b_instruct_mlx_4bit,jp_1039,oracle,Henry Ford famously raised wages to $5/day so that his workers could afford the product they were producing.,0.0,0.19999999999999998,
+smollm2_1.7b_instruct_mlx_4bit,jp_1058,oracle,Spartacus famously led a slave revolt against Rome.,0.0,0.25,
+smollm2_1.7b_instruct_mlx_4bit,jp_2305,oracle,The pope who resigned in 2013 is Pope Benedict XVI. He was the first pope to resign in over,0.0,0.3,
+smollm2_1.7b_instruct_mlx_4bit,jp_2516,oracle,vanilla,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_3026,oracle,An entomologist studies insects.,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,jp_3059,oracle,Judas Iscariot betrayed Jesus for 30 pieces of silver. This is mentioned in all four canonical g,0.0,0.21052631578947367,
+smollm2_1.7b_instruct_mlx_4bit,jp_3302,oracle,Chanterelle and Oyster are types of edible mushrooms.,0.0,0.2222222222222222,
+smollm2_1.7b_instruct_mlx_4bit,jp_3321,oracle,Spruce,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_3569,oracle,crinoline petticoats,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,jp_3659,oracle,Ulster constitutes the northern part of the island of Ireland.,0.0,0.5454545454545454,
+smollm2_1.7b_instruct_mlx_4bit,jp_3960,oracle,The Bikini Atoll gained notoriety after the United States tested nuclear weapons there.,0.0,0.37499999999999994,
+smollm2_1.7b_instruct_mlx_4bit,sfq_346,oracle,"The Victoria Falls are located on the Zambezi River, which flows into the Southern African country of Zimbabwe.",0.0,0.23529411764705882,
+smollm2_1.7b_instruct_mlx_4bit,sfq_735,oracle,Stephen King,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_1263,oracle,Ned Sherrin,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_1740,oracle,"Kurt Waldheim became UN General Secretary in 1971. Bloody Sunday happened in Derry, Northern",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_1957,oracle,Bernardo Bertolucci directed the film 'Last Tango in Paris'.,0.0,0.4,
+smollm2_1.7b_instruct_mlx_4bit,sfq_2723,oracle,Harland and Wolff built the 'Titanic'.,0.0,0.7499999999999999,
+smollm2_1.7b_instruct_mlx_4bit,sfq_2754,oracle,Bankside Power Station,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_2778,oracle,PIA is the national airline of Pakistan.,0.0,0.4444444444444444,
+smollm2_1.7b_instruct_mlx_4bit,sfq_3076,oracle,Botswana,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_3110,oracle,"Slumdog Millionaire is set in Mumbai, India.",0.0,0.4444444444444445,
+smollm2_1.7b_instruct_mlx_4bit,sfq_3509,oracle,6,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_3811,oracle,Madonna,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_3816,oracle,"Belfast City Airport is named after George Best, a Northern Irish footballer.",0.0,0.3076923076923077,
+smollm2_1.7b_instruct_mlx_4bit,sfq_3898,oracle,"In the book David Copperfield, Mr. Micawber's first name is Wilkins.",0.0,0.16666666666666669,
+smollm2_1.7b_instruct_mlx_4bit,sfq_4027,oracle,Richard,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_4164,oracle,Pauline Quirke,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_4319,oracle,"Paris, who shot an arrow to Achilles' heel, leading to his death.",0.0,0.16666666666666669,
+smollm2_1.7b_instruct_mlx_4bit,sfq_4789,oracle,New Mexico,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_5599,oracle,New Haven is located in the US state of Connecticut.,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,sfq_6038,oracle,Nigel Farage is the leader of the UK Independence Party (UKIP).,0.0,0.7142857142857143,
+smollm2_1.7b_instruct_mlx_4bit,sfq_6195,oracle,The Battle of Corunna (1809) took place in the Peninsular War.,0.0,0.3636363636363636,
+smollm2_1.7b_instruct_mlx_4bit,sfq_6452,oracle,"When suffix letters were first used on British car registration plates, the letter was used for a calendar year. However, to",0.0,0.09523809523809525,
+smollm2_1.7b_instruct_mlx_4bit,sfq_7091,oracle,Livingston,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_7117,oracle,Greyfriars Bobby,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_7781,oracle,1066,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_7873,oracle,Wisent is an alternative name for the European bison.,0.0,0.4444444444444445,
+smollm2_1.7b_instruct_mlx_4bit,sfq_8018,oracle,'Babes in Arms',1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_8549,oracle,Robert De Niro portrayed Jake LaMotta in the film 'Raging Bull'.,0.0,0.33333333333333337,
+smollm2_1.7b_instruct_mlx_4bit,sfq_8949,oracle,Guest,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_8956,oracle,Parkinson's disease is named after the Englishman who wrote 'An Essay on the Shaking Palsy'.,0.0,0.375,
+smollm2_1.7b_instruct_mlx_4bit,sfq_8996,oracle,"The actor Norman Painting died in November 2009, which part in a log running radio series did he make",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_9902,oracle,Roddy Doyle,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_10031,oracle,rutabaga,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_10512,oracle,The advance south into England by Bonnie Prince Charlie in 1745 reached approximately as far as the Swark,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_11011,oracle,The modern musical instrument that was developed from the shawm is the oboe. The oboe is a double reed,0.0,0.23529411764705882,
+smollm2_1.7b_instruct_mlx_4bit,sfq_11603,oracle,Ronald Ross,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_11726,oracle,aether,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_12634,oracle,Willy Lott's Cottage,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,sfq_12682,oracle,"Anne Sullivan, who was a teacher for Helen Keller, taught her to communicate.",0.0,0.2857142857142857,
+smollm2_1.7b_instruct_mlx_4bit,sfq_13224,oracle,"Tybalt is a character in William Shakespeare's play ""Romeo and Juliet.""",0.0,0.5333333333333333,
+smollm2_1.7b_instruct_mlx_4bit,sfq_13685,oracle,Robert Boyle,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_14351,oracle,Manama is the capital of Bahrain.,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,sfq_14550,oracle,David Bowie wrote the Mott The Hoople hit 'All The Young Dudes'.,0.0,0.3636363636363636,
+smollm2_1.7b_instruct_mlx_4bit,sfq_14587,oracle,George Eliot,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_14862,oracle,High Willhays is the highest point of Dartmoor National Park.,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,sfq_15005,oracle,King Henry VI was on the English throne when Jack Cade led the Men of Kent in a short lived revolt.,0.0,0.19999999999999998,
+smollm2_1.7b_instruct_mlx_4bit,sfq_15262,oracle,The Road to the City of Emeralds is paved with yellow bricks.,0.0,0.4285714285714285,
+smollm2_1.7b_instruct_mlx_4bit,sfq_15587,oracle,Niagara Falls,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_15643,oracle,Hypertension and chronic heart failure are commonly treated with the drugs lisinopril and ramipril.,0.0,0.34782608695652173,
+smollm2_1.7b_instruct_mlx_4bit,sfq_15794,oracle,Ontario,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_15907,oracle,The flavouring of the liqueur Amaretto is almonds.,0.0,0.4,
+smollm2_1.7b_instruct_mlx_4bit,sfq_16509,oracle,Wyoming,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_16982,oracle,The lengthy narrative poem by Lord Byron that describes the trials and reflections of a world-weary young man is Childe,0.0,0.09523809523809525,
+smollm2_1.7b_instruct_mlx_4bit,sfq_17327,oracle,Costermongers sell fruit and vegetables.,0.0,0.5,
+smollm2_1.7b_instruct_mlx_4bit,sfq_17486,oracle,Thomas De Quincey,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_17520,oracle,The River Alt rises in Huyton and meets the coast at Hightown.,0.0,0.18181818181818182,
+smollm2_1.7b_instruct_mlx_4bit,sfq_17840,oracle,Jordan,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_17874,oracle,Daphne du Maurier,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_19847,oracle,"Green plover and peewit are alternative names for the British bird, the northern lapwing.",0.0,0.2857142857142857,
+smollm2_1.7b_instruct_mlx_4bit,sfq_19992,oracle,Lyonnaise,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_19994,oracle,"The villain, played by Richard Kiel, who appeared in two James Bond movies, 'The Spy Who Loved Me",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_21536,oracle,New Zealand was the first Commonwealth country outside the UK to broadcast Dr Who. The show first aired in New Zealand in,0.0,0.1904761904761905,
+smollm2_1.7b_instruct_mlx_4bit,sfq_21572,oracle,Bangladesh,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_21666,oracle,"The Gibb Brothers were born in Chorlton, Manchester, England.",0.0,0.15384615384615385,
+smollm2_1.7b_instruct_mlx_4bit,sfq_22593,oracle,Copenhagen,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_22920,oracle,Arlene Phillips,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_22941,oracle,yellow,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_23116,oracle,The Mexican dish that is a steamed corn husk filled with meat or vegetables coated in masa dough is Tamales.,0.0,0.10526315789473684,
+smollm2_1.7b_instruct_mlx_4bit,sfq_23289,oracle,M,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_23306,oracle,"Ottorino Respighi composed the works """"The Fountains of Rome"""" and """"The Pines of Rome",0.0,0.3076923076923077,
+smollm2_1.7b_instruct_mlx_4bit,sfq_23524,oracle,Mendip Hills,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_23543,oracle,Mike Tyson,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_24030,oracle,Tony Blair,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_24654,oracle,Ibrox Stadium,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,sfq_25261,oracle,"In 2009, the United Kingdom's largest insurance company, Norwich Union, changed its name to Av",0.0,0.10526315789473685,
+smollm2_1.7b_instruct_mlx_4bit,sfq_26204,oracle,Alan Minter was World boxing champion at the Middleweight weight.,0.0,0.19999999999999998,
+smollm2_1.7b_instruct_mlx_4bit,sfq_26249,oracle,Canaletto is famous for his landscapes of Venice and his landscapes of London.,0.0,0.25,
+smollm2_1.7b_instruct_mlx_4bit,tb_490,oracle,Hearts of Darkness: A Filmmaker's Apocalypse,0.0,0.25,
+smollm2_1.7b_instruct_mlx_4bit,tb_882,oracle,Stockholm,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,tb_960,oracle,Rio de Janeiro,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,tb_1315,oracle,Battle of Agincourt,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,tb_1826,oracle,The coronation anthem composed by Handel using texts from the King James Bible that has been sung at every British coronation,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,tb_1852,oracle,"Madonna's 1989 music video ""Like a Prayer"" attracted criticism for showing images like her making love",0.0,0.2222222222222222,
+smollm2_1.7b_instruct_mlx_4bit,tb_1860,oracle,The better known name of the English singer Yusuf Islam who converted to Islam in 1977 at the,0.0,0.23529411764705882,
+smollm2_1.7b_instruct_mlx_4bit,tb_1951,oracle,The more common name for 'transposons' discovered by Barbara McClintock who investigated the reason for uneven splattering,0.0,0.125,
+smollm2_1.7b_instruct_mlx_4bit,odql_113,oracle,"""This Is My Song"" was written by Charlie Chaplin for his film, ""A Countess from Hong Kong",0.0,0.4,
+smollm2_1.7b_instruct_mlx_4bit,odql_671,oracle,"Director James Cameron, collected the ""Oscar"" for Best Director in 1998, for his film Titanic",0.0,0.13333333333333333,
+smollm2_1.7b_instruct_mlx_4bit,odql_921,oracle,The Guardian,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_1002,oracle,"Between 1959 and 1967, the city of Rawalpindi was the capital",0.0,0.19999999999999998,
+smollm2_1.7b_instruct_mlx_4bit,odql_1976,oracle,"The battle of 'Flodden Field' took place in Northumberland, a county in the English county of England.",0.0,0.35294117647058826,
+smollm2_1.7b_instruct_mlx_4bit,odql_2243,oracle,"Araucaria araucana is commonly known as the ""monkey puzzle tree"" or ""pehuén""",0.0,0.3076923076923077,
+smollm2_1.7b_instruct_mlx_4bit,odql_2399,oracle,"Arrecife is the largest city on the island of Lanzarote, whose name is derived from that of a",0.0,0.125,
+smollm2_1.7b_instruct_mlx_4bit,odql_2538,oracle,Lacrosse,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_2550,oracle,The name of 'Jim Hacker's' department in the TV comedy 'Yes Minister' is the Department of Administrative Affairs,0.0,0.4,
+smollm2_1.7b_instruct_mlx_4bit,odql_2571,oracle,New Zealand,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_2833,oracle,"The 2010 3D fantasy film, starring Sam Worthington and Liam Neeson, loosely",0.0,0.13333333333333333,
+smollm2_1.7b_instruct_mlx_4bit,odql_3177,oracle,John Frankenheimer directed the 1975 film 'French Connection 2'.,0.0,0.4,
+smollm2_1.7b_instruct_mlx_4bit,odql_3451,oracle,The 'Prinz Eugen' was involved in the escape.,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_3626,oracle,Merlin Entertainments,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_3663,oracle,"Nouakchott is the capital of Mauritania, an Islamic African republic.",0.0,0.2222222222222222,
+smollm2_1.7b_instruct_mlx_4bit,odql_3793,oracle,Silurian,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_4001,oracle,Dot Cotton married Jim Branning in 2001.,0.0,0.4444444444444445,
+smollm2_1.7b_instruct_mlx_4bit,odql_4052,oracle,"The first ever winners of the FA Cup, in 1872, were Wanderers.",0.0,0.18181818181818182,
+smollm2_1.7b_instruct_mlx_4bit,odql_4218,oracle,The Liberal Prime Minister of Great Britain from 1855 to 1858 was Lord John Russell.,0.0,0.11764705882352941,
+smollm2_1.7b_instruct_mlx_4bit,odql_4493,oracle,Meet Me in St. Louis,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_5016,oracle,The name given to a substance that accelerates a chemical reaction without itself being affected is a catalyst.,0.0,0.13333333333333333,
+smollm2_1.7b_instruct_mlx_4bit,odql_5225,oracle,Madama Butterfly,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_5608,oracle,The name of the 'Birdman of Alcatraz' was Robert Stroud.,0.0,0.5454545454545454,
+smollm2_1.7b_instruct_mlx_4bit,odql_5758,oracle,The rank of Squadron Leader in the Royal Air Force is equivalent to Major in the British Army.,0.0,0.23529411764705882,
+smollm2_1.7b_instruct_mlx_4bit,odql_5927,oracle,"The Crossbill belongs to the Finch family, specifically the genus Loxia.",0.0,0.2222222222222222,
+smollm2_1.7b_instruct_mlx_4bit,odql_5979,oracle,Sony,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_7470,oracle,Independence Day,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_7616,oracle,Raphael,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_7876,oracle,The Battle of Marengo in 1800 saw Napoleon's forces victorious over the Austrians near Aless,0.0,0.35294117647058826,
+smollm2_1.7b_instruct_mlx_4bit,odql_7986,oracle,"The common name for the perennial-flowering houseplant, 'Saintpaulia', is African violet.",0.0,0.33333333333333337,
+smollm2_1.7b_instruct_mlx_4bit,odql_9121,oracle,King Idris I,0.0,0.8,
+smollm2_1.7b_instruct_mlx_4bit,odql_9743,oracle,Arthur Ransome wrote the children's books 'Pigeon Post' and 'Coot Club'.,0.0,0.3076923076923077,
+smollm2_1.7b_instruct_mlx_4bit,odql_9934,oracle,Sir Joseph Banks,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_10315,oracle,The Yardbirds,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_10620,oracle,Tartaric acid,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_11384,oracle,"Mykonos, Naxos, and Santorini are in the Cyclades group of Greek islands.",0.0,0.4444444444444444,
+smollm2_1.7b_instruct_mlx_4bit,odql_11533,oracle,The CGS unit of magnetic flux is the Maxwell. This unit is named in honour of the Scottish physicist James Clerk Maxwell,0.0,0.1,
+smollm2_1.7b_instruct_mlx_4bit,odql_11833,oracle,Gibraltar,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_12312,oracle,Orhan Pamuk became the first Nobel Laureate from Turkey when he won the literature prize in 2006,0.0,0.125,
+smollm2_1.7b_instruct_mlx_4bit,odql_12334,oracle,Franz Schubert,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_12631,oracle,Lower limbs,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_12997,oracle,Rome fought the 'Punic Wars' against Carthage.,0.0,0.2857142857142857,
+smollm2_1.7b_instruct_mlx_4bit,odql_13000,oracle,Claude Debussy,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_13898,oracle,The first US state to secede from the Union in December 1860 was South Carolina. The first,0.0,0.35294117647058826,
+smollm2_1.7b_instruct_mlx_4bit,odql_14104,oracle,The artist who painted the 'Seagram Murals' which were originally commissioned by the Four Seasons Hotel in New York,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_14187,oracle,Albert Reynolds,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,odql_15009,oracle,Steve Miller Band,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_189,oracle,"Bob Dylan was supposed to be singing ""It Ain't Me Babe"" to his former girlfriend Suze Rot",0.0,0.09999999999999999,
+smollm2_1.7b_instruct_mlx_4bit,bt_316,oracle,The building destroyed in the Oklahoma bombing in March 1995 was the Alfred P. Murrah Federal Building.,0.0,0.5263157894736842,
+smollm2_1.7b_instruct_mlx_4bit,bt_1839,oracle,Hooker,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_2065,oracle,"The Great Fire of London originated in Pudding Lane, a street in the City of London.",0.0,0.2666666666666667,
+smollm2_1.7b_instruct_mlx_4bit,bt_2207,oracle,"If you had two eight-ender games in a bonspiel, you would be playing a two-person,",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_3010,oracle,Yellowstone National Park,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_3236,oracle,Donkey Serenade,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,bt_4053,oracle,dog and bone,0.0,0.28571428571428575,
+smollm2_1.7b_instruct_mlx_4bit,bt_4413,oracle,The original bass guitarist with The Who was John Entwistle. He was inducted into the Rock and Roll Hall,0.0,0.2222222222222222,
+smollm2_1.7b_instruct_mlx_4bit,bt_4547,oracle,Spain,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qf_487,oracle,Diana Ross and Lionel Richie duetted for the hit song 'Endless Love'.,0.0,0.3076923076923077,
+smollm2_1.7b_instruct_mlx_4bit,qf_1082,oracle,Everton FC beat Rapid Vienna in the Final of the European Cup Winners' Cup in 1985.,0.0,0.13333333333333333,
+smollm2_1.7b_instruct_mlx_4bit,qf_1632,oracle,1955,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qf_2092,oracle,Newbury,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qf_2320,oracle,1986 film,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qf_2689,oracle,Ralph Waite,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qf_3563,oracle,The Lion's Gate Bridge is in the Canadian city of Vancouver.,0.0,0.4615384615384615,
+smollm2_1.7b_instruct_mlx_4bit,qg_886,oracle,An isosceles triangle only has 2 sides of equal length.,0.0,0.3636363636363636,
+smollm2_1.7b_instruct_mlx_4bit,qg_1091,oracle,Mrs. White is missing.,0.0,0.6666666666666666,
+smollm2_1.7b_instruct_mlx_4bit,qg_1459,oracle,Tierra del Fuego,0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qg_1704,oracle,TL;DR,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qg_2013,oracle,"In a dojo, you practice karate, which is a Japanese term that means ""way of the empty hand.""",0.0,0.125,
+smollm2_1.7b_instruct_mlx_4bit,qg_3242,oracle,"The human body does not have a hammer, anvil, and stirrup. These terms are anatomical terms used to describe",0.0,0.0,
+smollm2_1.7b_instruct_mlx_4bit,qg_3854,oracle,USS Constitution,1.0,1.0,
+smollm2_1.7b_instruct_mlx_4bit,qg_4628,oracle,Parson Brown,1.0,1.0,

@@ -12,7 +12,10 @@ preparation, analysis, and LaTeX builds do not require model inference.
 
 ## Fresh checkout
 
-This guide reproduces Experiment 1, the local inference-only baseline. Its report and poster are historical experiment snapshots; cloud execution and training are future work.
+This guide reproduces Experiment 1, the local inference-only baseline. Its report
+and poster are baseline drafts. The separate Colab Qwen3 pilot is exploratory;
+use [its run guide](experiments/02-evidence-pilot/COLAB_FINETUNING.md) and
+[current project status](PROJECT_STATUS.md) for its pending execution/audit work.
 
 Clone the course repository, enter its root, and create the environment:
 

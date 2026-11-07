@@ -1,5 +1,21 @@
 # Colab Qwen3 QLoRA pilot
 
+## Current status — 7 November 2026
+
+The corrected notebook is published without outputs and with a fresh-run TODO.
+The user reported an earlier interrupted session restored to a 20-step checkpoint:
+on 100 already-exposed development questions, base EM/F1 was 57.0/66.4655 and
+adapted EM/F1 was 59.0/67.5714, with 47 changed predictions. Full exported
+predictions, checkpoint and logs have not been independently audited. This
+summary does not validate the corrected notebook end to end or establish a
+held-out improvement. Recover the export or perform a bounded documented rerun
+before selecting the final training comparison. See
+[project status](../../PROJECT_STATUS.md).
+
+The dated implementation records below describe what was verified at each stage;
+their original pending checks are historical, not a claim that no user run
+subsequently occurred.
+
 Status: correction cycle implementation and CPU-side validation complete,
 2 November 2026.
 No Colab training run, paid GPU job, model download on this machine, commit,

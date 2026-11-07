@@ -1,0 +1,6 @@
+slice,method,method_label,questions,recall_at_1_count,recall_at_5_count,recall_at_10_count,recall_at_1_percent,recall_at_5_percent,recall_at_10_percent,rag_exact_match_percent,rag_f1_percent,supplied_context_alias_recall_percent
+development_[0:200],baseline_bm25,BM25,200,98,156,177,49.0,78.0,88.5,,,
+development_[0:200],title_bm25,Title BM25,200,97,154,176,48.5,77.0,88.0,,,
+development_[0:200],tfidf_cosine,TF-IDF cosine,200,107,158,180,53.5,79.0,90.0,,,
+holdout_[200:400],baseline_bm25,BM25,200,93,157,171,46.5,78.5,85.5,42.5,51.92153995814986,78.5
+holdout_[200:400],tfidf_cosine,TF-IDF cosine,200,98,160,173,49.0,80.0,86.5,42.5,51.73143186363001,80.0

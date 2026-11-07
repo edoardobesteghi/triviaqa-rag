@@ -2,6 +2,11 @@
 
 Status: completed baseline; project improvement remains open. Recorded 2 November 2026; evaluation performed 31 October 2026.
 
+Update, 7 November: the [completed report analyses](../analysis/report-analysis-completion.md)
+add full retrieval metrics and alias-conditioned QA results from the same saved
+outputs. The six-page report remains an Experiment 1 draft; the final project
+comparison, including the separate Colab pilot, is still being developed.
+
 ## Purpose and scope
 Establish a reproducible first step for ATNLP (Edoardo Besteghi and Luka Sagolj): compare two small instruction models using only local inference on Apple Silicon. This experiment did not train or fine-tune weights, use Colab/Kaggle, or run on a remote GPU. Local SmolLM2 4-bit conversion is quantization, not training.
 
@@ -35,5 +40,10 @@ RAG improves both models over closedbook, but substantial answer errors remain d
 
 Large rawruns, datasets and weights remain local and excluded fromGit. Compact results, code, protocol and editable report/poster sources are archived here. Filenames containing `final` refer to this baseline's frozen evaluation. Report/poster are first-experiment drafts, not finalsubmission.
 
-## Step 2 — To be designed
-Assess Colab/Kaggle feasibility and a GPU-compatible backend; compare stronger pretrained inference before deciding whether training/fine-tuning is warranted. Define objective, trainingdata, validation selection, compute limits and evaluation protocol before executing. No platform/model/trainingmethod has been selected and no cloudresources started. Keep this baseline fixed. The test has already been used; do not optimize against its answers, and disclose reuse in any later comparison.
+## Step 2 — Colab pilot pending completion and audit
+The separate Qwen3-4B QLoRA pilot and corrected notebook are described in the
+[Colab guide](02-evidence-pilot/COLAB_FINETUNING.md). Its early-stopped result is
+user-reported and development-only; complete exported artifacts and a fresh
+corrected-notebook execution remain pending. Keep the local baseline fixed and
+follow [project status](../PROJECT_STATUS.md) for remaining work. The historical
+test has already been used; do not tune on its answers or hide later reuse.

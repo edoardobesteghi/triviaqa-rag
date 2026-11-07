@@ -11,6 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ANALYSIS = ROOT / "docs/analysis/final-test-318"
+ANALYSIS_COMPLETION = ROOT / "docs/analysis/report-analysis-completion"
+REPORT_GENERATED = ROOT / "docs/report/generated"
+TASK_RENDERS = ROOT / "docs/agent-work/report-analysis-completion/qa-renders"
 DEFAULT_POPPLER = (
     Path.home()
     / ".cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override"
@@ -82,6 +85,11 @@ def main() -> int:
         default=ROOT / "output/pdf/triviaqa-two-model-final-poster-A1.pdf",
     )
     parser.add_argument(
+        "--report-preview-dir",
+        type=Path,
+        default=TASK_RENDERS,
+    )
+    parser.add_argument(
         "--output",
         type=Path,
         default=ROOT / "output/pdf/verification.json",
@@ -123,6 +131,12 @@ def main() -> int:
         raise ValueError("public protocol is not byte-identical to original freeze")
 
     report_source = (ROOT / "docs/report/main.tex").read_text(encoding="utf-8")
+    retrieval_table = (REPORT_GENERATED / "validation-analysis.tex").read_text(
+        encoding="utf-8"
+    )
+    alias_table = (REPORT_GENERATED / "qa-alias-conditional.tex").read_text(
+        encoding="utf-8"
+    )
     poster_source = (ROOT / "docs/poster/main.tex").read_text(encoding="utf-8")
     for em, f1 in EXPECTED_GROUPS.values():
         for source in (report_source, poster_source):
@@ -138,20 +152,48 @@ def main() -> int:
             "mean question-level F1",
             "GiB",
             "Validation-only design choices",
-            "Dev [0:100], holdout [100:200]",
-            "Dev [0:200], holdout [200:400]",
-            "50.00/58.55",
-            "52.00/58.50",
-            "42.5/42.5",
-            "51.92/51.73",
-            "78.5\\%/80.0\\%",
+            "development [0:100]",
+            "holdout [100:200]",
             "53,988",
             "ATNLP Course Project",
             "5,000 bootstrap resamples of the 318 paired questions",
             "oracle-condition difference",
             "figures/final-test-scores.pdf",
+            "tab:retrieval-complete",
+            "tab:alias-conditional",
+            "290 alias-present and 28 alias-absent",
+            "post-hoc lexical conditionals",
+            "Alias presence does not verify semantic sufficiency",
+            "different cleaned predictions",
+            "five slice-method combinations across the two stored validation slices",
+            "does not load tokenizers or recompute rendered prompt token counts",
         ),
         "report source",
+    )
+    require_text(
+        retrieval_table,
+        (
+            "Development [0:200] & BM25",
+            "Development [0:200] & Title BM25",
+            "Development [0:200] & TF-IDF cosine",
+            "Holdout [200:400] & BM25",
+            "Holdout [200:400] & TF-IDF cosine",
+            "51.9215",
+            "51.7314",
+        ),
+        "validation analysis table",
+    )
+    require_text(
+        alias_table,
+        (
+            "Qwen2.5 1.5B & Present & 290",
+            "Qwen2.5 1.5B & Absent & 28",
+            "SmolLM2 1.7B & Present & 290",
+            "SmolLM2 1.7B & Absent & 28",
+            "Mean official",
+            "F1 (\\%)",
+        ),
+        "alias-conditional table",
     )
     require_text(
         poster_source,
@@ -166,6 +208,65 @@ def main() -> int:
     for stale in ("5,000-question", "long-context pattern", "2.16 GB"):
         if stale in report_source or stale in poster_source:
             raise ValueError(f"document source retains stale wording: {stale}")
+
+    completion_summary = json.loads(
+        (ANALYSIS_COMPLETION / "summary.json").read_text(encoding="utf-8")
+    )
+    if completion_summary.get("status") != "passed":
+        raise ValueError("completed report analysis did not pass its own replay")
+    for source, expected_hash in completion_summary["source_hashes"].items():
+        source_path = ROOT / source
+        if not source_path.exists() or sha256(source_path) != expected_hash:
+            raise ValueError(f"completed report analysis source hash mismatch: {source}")
+    retrieval_rows = completion_summary["retrieval"]["metrics"]
+    development_rows = [
+        row for row in retrieval_rows if row["slice"].startswith("development")
+    ]
+    holdout_rows = [
+        row for row in retrieval_rows if row["slice"].startswith("holdout")
+    ]
+    if {row["method"] for row in development_rows} != {
+        "baseline_bm25",
+        "title_bm25",
+        "tfidf_cosine",
+    }:
+        raise ValueError("completed report analysis omits a development method")
+    if {row["method"] for row in holdout_rows} != {
+        "baseline_bm25",
+        "tfidf_cosine",
+    }:
+        raise ValueError("completed report analysis has an unexpected holdout method")
+    if any(int(row["questions"]) != 200 for row in retrieval_rows):
+        raise ValueError("completed report analysis retrieval slice size mismatch")
+    alias_groups = completion_summary["qa"]["alias_groups"]
+    if (
+        int(completion_summary["qa"]["checks"]["result_plan_alignment_checks"])
+        != int(completion_summary["qa"]["checks"]["logical_outputs"])
+    ):
+        raise ValueError("not every result was aligned to its model-specific plan")
+    if (
+        int(completion_summary["qa"]["checks"]["run_fingerprint_checks"])
+        != int(completion_summary["qa"]["checks"]["logical_outputs"])
+    ):
+        raise ValueError("not every result run fingerprint was checked")
+    for model_id in completion_summary["qa"]["checks"]["models"]:
+        groups = {
+            bool(row["alias_in_supplied_context"]): row
+            for row in alias_groups
+            if row["model_id"] == model_id
+        }
+        if set(groups) != {True, False}:
+            raise ValueError(f"completed report analysis lacks alias groups: {model_id}")
+        if (
+            int(groups[True]["questions"]) != 290
+            or int(groups[False]["questions"]) != 28
+        ):
+            raise ValueError(f"alias group denominator mismatch: {model_id}")
+        if (
+            int(groups[True]["questions"]) + int(groups[False]["questions"])
+            != 318
+        ):
+            raise ValueError(f"alias groups do not partition test data: {model_id}")
 
     figure_manifest = json.loads(
         (ROOT / "docs/figures/final-evaluation/manifest.json").read_text(
@@ -210,8 +311,10 @@ def main() -> int:
             raise ValueError(f"stale copied PDF: {copied_pdf}")
     report_info = pdf_info(args.pdfinfo, report_pdf)
     poster_info = pdf_info(args.pdfinfo, poster_pdf)
-    if report_info["pages"] != 5:
-        raise ValueError(f"report must have 5 pages, got {report_info['pages']}")
+    if not 4 <= report_info["pages"] <= 6:
+        raise ValueError(
+            f"report must have 4-6 pages, got {report_info['pages']}"
+        )
     if poster_info["pages"] != 1:
         raise ValueError(f"poster must have 1 page, got {poster_info['pages']}")
     if not (
@@ -221,9 +324,9 @@ def main() -> int:
         raise ValueError(f"poster is not A1 portrait: {poster_info}")
 
     previews = ROOT / "output/pdf/previews"
-    report_previews = sorted(previews.glob("report-page-*.png"))
+    report_previews = sorted(args.report_preview_dir.glob("report-page-*.png"))
     poster_previews = sorted(previews.glob("poster-page-*.png"))
-    if len(report_previews) != 5 or len(poster_previews) != 1:
+    if len(report_previews) != report_info["pages"] or len(poster_previews) != 1:
         raise ValueError("preview page count mismatch")
     if any(path.stat().st_size < 10_000 for path in report_previews + poster_previews):
         raise ValueError("a rendered preview is unexpectedly small")
@@ -237,11 +340,14 @@ def main() -> int:
 
     result = {
         "status": "passed",
-        "numeric_rows_checked": 6,
+        "numeric_rows_checked": 15,
         "report": {
             **report_info,
             "sha256": sha256(report_pdf),
             "previews": [str(path) for path in report_previews],
+            "completed_analysis_sha256": sha256(
+                ANALYSIS_COMPLETION / "summary.json"
+            ),
         },
         "poster": {
             **poster_info,

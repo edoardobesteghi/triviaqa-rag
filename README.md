@@ -9,8 +9,8 @@ the `triviaqa_rag` package contains the executable implementation.
 ## Project stage
 
 **Experiment 1 is a completed local inference baseline, not the final optimized system.**
-All experiments ran on Apple Silicon using MLX and 4-bit models. No model training
-or fine-tuning, Colab, Kaggle, or hosted GPU execution was performed.
+All experiments in Experiment 1 ran on Apple Silicon using MLX and 4-bit models,
+without training. The separate Colab Qwen3 fine-tuning pilot is described below.
 
 Start with the [Experiment 1 record](docs/experiments/01-local-baseline.md),
 [full test analysis](docs/analysis/final-test-318.md), and
@@ -32,11 +32,26 @@ whose cause was not isolated.
 snapshot drafts**, not final project deliverables. Their historical filenames
 use `final` to identify this experiment's frozen test, not project completion.
 
-**Next step (planned, not started):** assess Colab or Kaggle GPU feasibility,
-stronger inference baselines, and whether a justified training/fine-tuning
-experiment is appropriate. Choose settings on training/validation data. The
-318 test questions have already been evaluated; any later comparison must
-report this reuse honestly and must not tune on their outcomes.
+**Update, 7 November 2026:** the baseline report now includes complete
+Recall@1/5/10 comparisons and QA accuracy/F1 conditional on alias occurrence in
+the supplied passages. See the [completed analyses](docs/analysis/report-analysis-completion.md).
+The six-page PDF remains an Experiment 1 draft; its ACL layout still needs review.
+
+**Experiment 2: Colab fine-tuning remains exploratory.** An interrupted
+Qwen3-4B pilot produced a user-reported before/after result on 100 already-exposed
+development questions: EM 57.0 to 59.0, F1 66.47 to 67.57. The complete exported
+training run has not been independently audited. These figures are not directly
+comparable with the 318-question, different-model baseline above. The
+[corrected, output-free notebook](notebooks/03_colab_qwen3_qlora.ipynb) and
+[verified input bundle](output/colab/triviaqa_colab_bundle.zip) are available;
+see the [run guide](docs/experiments/02-evidence-pilot/COLAB_FINETUNING.md).
+A fresh end-to-end run of the corrected version remains pending.
+
+**Next:** recover and audit the pilot export or perform a bounded documented
+rerun, then decide the final Colab comparison and reorganize the final report
+around the verified experimental story. Decision-model/Kev work is deferred.
+The 318 test questions have already been evaluated; any later reuse must be
+disclosed and must not guide method selection. See [project status](docs/PROJECT_STATUS.md).
 
 ## What it measures
 
@@ -201,7 +216,7 @@ small quantized models and a lexical oracle. It includes bounded validation
 prompt/retrieval studies and a frozen test, not a full 7,900-question validation
 sweep. Results and drafts are preserved as the starting point for improvement.
 
-The next phase will consider Colab/Kaggle and possible training after selecting
-an appropriate GPU backend, model and validation protocol. The current MLX
-backend is for Apple Silicon and is not a Colab/CUDA backend. No cloud job,
-training run or paid resource has been started.
+The next phase closes the separate Colab Qwen3 pilot and its before/after
+evaluation. The current MLX backend remains the Apple Silicon baseline; the
+Colab notebook uses a separate CUDA stack. Final results, the corrected-notebook
+rerun, ACL formatting and poster updates remain pending as recorded above.

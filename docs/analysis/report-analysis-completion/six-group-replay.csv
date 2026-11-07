@@ -1,0 +1,7 @@
+model_id,condition,questions,exact_match_percent,f1_percent
+qwen2.5_1.5b_instruct_4bit,closed_book,318,22.955974842767297,34.817256338519286
+qwen2.5_1.5b_instruct_4bit,rag,318,57.23270440251572,68.12996463301113
+qwen2.5_1.5b_instruct_4bit,oracle,318,65.72327044025157,75.73599193436803
+smollm2_1.7b_instruct_mlx_4bit,closed_book,318,28.30188679245283,35.19980249622752
+smollm2_1.7b_instruct_mlx_4bit,rag,318,51.257861635220124,59.5555601521926
+smollm2_1.7b_instruct_mlx_4bit,oracle,318,27.67295597484277,44.548535984078654
