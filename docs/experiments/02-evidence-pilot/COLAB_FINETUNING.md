@@ -1,269 +1,249 @@
-# Colab Qwen3 QLoRA pilot
+# Resumable Colab Qwen3 QLoRA
 
-## Current status — 7 November 2026
+## Current entry point
 
-The corrected notebook is published without outputs and with a fresh-run TODO.
-The user reported an earlier interrupted session restored to a 20-step checkpoint:
-on 100 already-exposed development questions, base EM/F1 was 57.0/66.4655 and
-adapted EM/F1 was 59.0/67.5714, with 47 changed predictions. Full exported
-predictions, checkpoint and logs have not been independently audited. This
-summary does not validate the corrected notebook end to end or establish a
-held-out improvement. Recover the export or perform a bounded documented rerun
-before selecting the final training comparison. See
-[project status](../../PROJECT_STATUS.md).
+The current notebook is
+[`notebooks/02_colab_qlora_resumable.ipynb`](../../../notebooks/02_colab_qlora_resumable.ipynb).
+It replaces the earlier custom-loop notebook. The old local GPU smoke notebook
+was also retired into the pre-edit backup; its imported result remains historical
+evidence.
 
-The dated implementation records below describe what was verified at each stage;
-their original pending checks are historical, not a claim that no user run
-subsequently occurred.
+The workflow uses the native Transformers `Trainer` and PEFT checkpoint format.
+An earlier custom `checkpoint.pt` is a different format and is not resumed by
+this workflow. Keep old runs for history; start the new smoke or pilot with its
+own run name.
 
-Status: correction cycle implementation and CPU-side validation complete,
-2 November 2026.
-No Colab training run, paid GPU job, model download on this machine, commit,
-publication, or production change was performed.
+Status at the corrected implementation checkpoint: output-free notebook and
+portable runner complete; local CPU Trainer/PEFT stop/resume proof passed;
+static, completed-run inventory, checkpoint-corruption, fallback, retention,
+config-mismatch, stale-receipt, missing-receipt retry, notebook bootstrap,
+Drive-containment, bundle, tokenizer, masking and scorer checks pass. A real
+T4/Drive execution has not yet been performed and remains required.
 
-The entry point is
-[`notebooks/03_colab_qwen3_qlora.ipynb`](../../../notebooks/03_colab_qwen3_qlora.ipynb).
-It loads the verified
-[`triviaqa_colab_bundle.zip`](../../../output/colab/triviaqa_colab_bundle.zip),
-runs a quantized base evaluation, trains one LoRA adapter with real
-forward/backward/optimizer steps, saves resumable checkpoints, and evaluates the
-adapted model with the original saved prompts and the official TriviaQA scorer.
+The user-reported earlier 20-step development result remains preliminary:
+base EM/F1 57.0/66.4655 and adapted 59.0/67.5714 on 100 already-exposed
+development questions, with 47 changed predictions. Its complete export has not
+been audited. It neither validates this workflow nor establishes held-out
+improvement.
 
-## Protocol
+## Fixed protocol
 
-- Backbone: `Qwen/Qwen3-4B-Instruct-2507`; resolve the public model repository
-  commit SHA once and record it before loading weights.
-- Quantization: bitsandbytes NF4, 4-bit double quantization, FP16 compute. The
-  target hardware class is Tesla T4; BF16 and FlashAttention2 are not forced.
-- Adapter defaults: rank 16, alpha 32, dropout 0.05; q/k/v/o and MLP projection
-  modules. Microbatch 1, gradient accumulation 8, sequence budget 1536.
-- Profile: `full_pilot` is the default and consumes the accepted training set
-  once. With 1,000 accepted examples and accumulation 8, that is 125 optimizer
-  steps. `pilot20` is an explicit 20-step execution check. Both are exploratory
-  settings, not tuned stopping rules or claims of an accuracy improvement.
-- Supervision: the native Qwen chat template is rendered with and without the
-  assistant answer. The completion must preserve the prompt prefix. Prompt and
-  padding labels are `-100`; answer tokens and EOS are supervised.
-- Inference: greedy decoding, at most 24 new tokens, identical rendered prompts
-  and budget before and after adaptation.
-- Scoring: the vendored official TriviaQA v1.0 scorer at upstream revision
-  `51b53595131828a00a1fed09cca9c87f512090e2`. The scorer SHA-256 is
-  `51785a3bc2e02a8f1ebf9db3aa18834c6a5daa5089ee5d435c99e0babf4be682`.
+- Model: `Qwen/Qwen3-4B-Instruct-2507`.
+- Revision: `cdbee75f17c01a7cc42f958dc650907174af0554`.
+- Compute: bitsandbytes NF4 4-bit with double quantization and FP16 on T4.
+- LoRA: rank 16, alpha 32, dropout 0.05, attention and MLP projections.
+- Supervision: bundled Qwen chat template, prompt and padding labels `-100`,
+  answer tokens plus EOS supervised, no answer/prompt truncation.
+- Data: the same original 1,000 training IDs; development prompts are
+  validation `[0:100]`. Test and confirmation reserve are not read.
+- Retrieval: frozen natural-noisy or lexical-clean contexts from the compact
+  bundle. The lexical arm is a weak automatic screen, not verified evidence.
+- Evaluation: identical saved prompts, greedy decoding, 24 new tokens, official
+  TriviaQA scorer.
+- Package anchors: Transformers 5.22.1, PEFT 0.20.0, Accelerate 1.15.0,
+  bitsandbytes 0.50.2, safetensors 0.8.0.
 
-The tokenizer-only Qwen snapshot is pinned at repository revision
-`cdbee75f17c01a7cc42f958dc650907174af0554` and bundled locally. All 100
-validation prompts and both versions of all 1,000 training examples were fitted
-with this exact tokenizer. Validation inputs range from 458 to 1,358 tokens.
-Exact fitting required dropping one trailing chunk in five natural-noisy and
-three lexical-clean training examples. Final training sequences range from 308
-to 1,530 tokens for noisy and 136 to 1,530 for clean. No answer or prompt was
-truncated; dropped full chunks and final lengths are recorded.
+The trainer uses `save_only_model=False`, `ignore_data_skip=False`,
+`optim="adamw_torch"`, constant scheduling, seed 42, microbatch 1, and fixed
+`max_steps` on initial and resumed processes. It retains Trainer adapter,
+optimizer, scheduler, RNG, Trainer state, and FP16 scaler files.
 
-The package anchors are `transformers==5.22.1`, `peft==0.20.0`,
-`accelerate==1.15.0`, `bitsandbytes==0.50.2`, and
-`safetensors==0.8.0`. The notebook preserves Colab's CUDA-enabled PyTorch,
-checks the same loaded Torch object, version, CUDA version, and distribution
-metadata before and after installation, and fails with a restart instruction if
-the package step changes Torch. The exact runtime is included in the run
-manifest and checkpoint fingerprint.
+The small private trainer subclass appends
+`accelerate.utils.GradScalerKwargs(init_scale=1024)` to
+`Trainer._build_accelerator_args`. This is guarded by the exact package pins and
+is called out as an internal API dependency, not a stable public API. The saved
+scaler is loaded by Trainer on resume and is not reset afterward.
 
-Primary references checked:
+Transformers increments `global_step` even when AMP skips an update. The
+callback records successful and skipped updates separately across resume. The
+smoke passes only after two successful updates, not merely two step boundaries.
 
-- [Qwen3-4B-Instruct-2507 model card](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)
-- [Transformers bitsandbytes integration](https://huggingface.co/docs/transformers/main/quantization/bitsandbytes)
-- [PEFT quantization guide](https://huggingface.co/docs/peft/main/en/developer_guides/quantization)
-- [bitsandbytes installation guide](https://huggingface.co/docs/bitsandbytes/main/installation)
-- [Transformers 5.22.1 on PyPI](https://pypi.org/project/transformers/5.22.1/)
-- [PEFT on PyPI](https://pypi.org/project/peft/)
-- [Accelerate on PyPI](https://pypi.org/project/accelerate/)
-- [bitsandbytes on PyPI](https://pypi.org/project/bitsandbytes/)
-- [Google Colab FAQ](https://research.google.com/colaboratory/faq.html)
+## Profiles
 
-## Data contract
+`smoke` is the default first test:
 
-The source remains the prescribed original archive and split manifest:
+- two training examples, accumulation 1, two optimizer-step boundaries;
+- five development questions;
+- checkpoint every boundary;
+- process one deliberately stops after verified step 1;
+- a fresh process resumes to step 2 and completes base/adapted evaluation;
+- rerunning a completed smoke is idempotent;
+- no accuracy claim is made.
 
-- Training source: original `wikipedia-train.json[7900:]`.
-- Development evaluation: original validation `[0:100]`.
-- Test: the 318-question test is not read or included in the bundle.
-- Confirmation reserve: not read.
+`pilot` uses a separate run name and fingerprint:
 
-Training IDs are selected without replacement by a stable seed and question-ID
-hash. The same 1,000 underlying questions exist in both training arms:
+- 1,000 training examples, accumulation 8, one epoch, 125 step boundaries;
+- all 100 development prompts;
+- checkpoint at step 1 and then at most every five boundaries;
+- base and adapted evaluation reuse completed per-question predictions after a
+  disconnect.
 
-- `natural_noisy`: top five BM25 chunks from the question-associated Wikipedia
-  documents, ranked from question text only.
-- `lexical_clean`: up to five BM25-ranked chunks whose normalized text contains
-  an accepted alias for the same question.
+The two profiles never share adapter weights or checkpoints. Old custom-loop
+checkpoints also cannot enter either profile.
 
-The clean arm is still weak automatic supervision. Alias occurrence does not
-prove that the passage is sufficient, necessary, unambiguous, or human-verified.
-The natural noisy bundle has a lexical alias hit for 869/1,000 questions; the
-clean arm has at least one context for 994/1,000. Six clean-arm rows retain the
-same ID and use `(none available)` rather than silently changing the sample.
-No synthetic counterfactual examples are generated.
+## Persistent Drive state
 
-Validation retrieval and prompt construction are query-only. Gold labels are in
-`validation_answers.jsonl`; `validation_prompts.jsonl` has no answer, target, or
-accepted-answer field. The notebook reads labels only after generation.
+The notebook requires a mounted
+`/content/drive/MyDrive/ATNLP/triviaqa-rag/<run-name>` directory. Each run stores:
 
-The first 100 validation questions were inspected in earlier work. Their use here
-is development evaluation. Results cannot be described as held-out confirmation.
+```text
+run_config.json
+run_state.json
+input/triviaqa_colab_bundle.zip
+checkpoints/checkpoint-N/
+adapter/
+predictions/{base,adapted}.jsonl
+metrics/{training,base,adapted}.json
+comparison.json
+RUN_COMPLETE.json
+```
+
+The bundle, config, predictions, metrics and checkpoints stay on Drive. Base
+model weights may stay in Colab's transient Hugging Face cache. Dataset and
+tokenization objects remain in RAM.
+
+Every native save is verified after Trainer writes it. The callback checks
+adapter config and safetensors, optimizer, scheduler, RNG, Trainer state, and
+FP16 scaler; writes a per-file hash manifest; and writes `COMPLETE.json` last.
+Native `save_total_limit` is `None` because Trainer rotates before the callback.
+The callback prunes only after the new checkpoint verifies and keeps the latest
+two completed checkpoints.
+
+On reconnect, the runner scans native checkpoint directories, verifies manifest
+hashes, fingerprint and Trainer-state step, and selects the highest complete
+valid step. An incomplete or corrupt latest save is quarantined and the latest
+valid checkpoint is resumed. A changed model, bundle, selected data, arm,
+supervision, LoRA or training/evaluation setting fails before model training or
+evaluation modifies the run.
+
+Evaluation appends one question per fsynced physical JSONL line. On resume, only
+an unterminated final write is discarded; parsing is by physical LF only, so
+Unicode line separators inside JSON strings remain data. Malformed completed
+lines fail before the incomplete tail is truncated. This avoids repeating
+completed baseline or adapted questions.
+
+Drive is enforced twice: the notebook requires `/content/drive` itself to be a
+mount and the run path to resolve inside mounted `MyDrive`; the production
+runner repeats that check before writing run configuration or training state.
+A locally created directory named `MyDrive` is rejected. The CPU proof does not
+use this production path.
+
+The smoke launcher receives the exact configured `--run-dir`, including its
+profile-derived run name; it no longer reconstructs a path from the parent
+directory. If process one committed step 1 but died before writing its receipt,
+a retry recognizes the reached stop boundary before model loading or training
+and records `stop_boundary_already_reached`. A completed smoke receipt is
+accepted only after re-verifying run config, artifact hashes and the final
+checkpoint; stale process claims are replaced with the verified state.
+
+Checkpoint verification requires every native file to be present in the hash
+inventory, including `scaler.pt` for FP16 runs. It checks integer step and
+progress counters, requires
+`successful_updates + skipped_updates == trainer global_step`, and records
+selected/rejected checkpoint diagnostics instead of silently restarting.
+
+Persistence has limits: progress after the last completed checkpoint can be
+lost, and Colab/Drive can fail. A completion hash detects changed or incomplete
+bytes, not future server-side loss.
 
 ## Bundle
 
-The compact bundle is generated with:
+Build deterministically from the existing frozen data:
 
 ```bash
 .venv/bin/python scripts/prepare_colab_finetuning.py --overwrite
 ```
 
-It contains:
+The bundle preserves the current training examples, validation prompts and
+answers, retrieval records, tokenizer, and official scorer bytes. It adds:
 
 ```text
-output/colab/
-  preparation_summary.json
-  triviaqa_colab_bundle.zip
-  triviaqa_colab_bundle/
-    colab_finetuning.py
-    manifest.json
-    protocol.json
-    source_summary.json
-    data_summary.json
-    train_examples.jsonl
-    validation_prompts.jsonl
-    validation_answers.jsonl
-    validation_retrieval.jsonl
-    scorer/
-    tokenizer/
+colab_qlora_resume.py
+colab_checkpoint_smoke.py
 ```
 
 Current ZIP SHA-256:
 
 ```text
-1d4b9d6d842479519af6bac55ec33e23b73fc39998524b0b9718bdc8bf26eae2
+c0e58388878d3e846d23d554c25ddefadd33a8d54a9cb9171259e49c34b918e9
 ```
 
-The notebook embeds this exact hash. Rebuilding the bundle therefore requires
-updating `EXPECTED_BUNDLE_ZIP_SHA256` in the configuration cell. ZIP members must
-be relative, non-duplicate, non-symlink regular files; extraction has bounded
-member and uncompressed-size limits. The manifest then verifies every extracted
-file before the bundled Python helper is imported.
-
-Current content hashes:
-
-```text
-train_examples.jsonl
-dcabc2c9e4620791735d521f86c4239a0ace87f4de953429cc848572109c83e3
-
-validation_prompts.jsonl
-839bda53df997ee37307097f028c615a9c64384f2e79c51c7d57ae3e532f742d
-
-validation_answers.jsonl
-5fd747bbe99d93b2ffc5d03e84828ac964ed3f4c2ba0f3bbbf681645c345cf70
-```
+The notebook embeds this hash, verifies the uploaded ZIP, reuses
+`safe_extract_zip`, and verifies every manifest file before importing training
+code. No private repository clone or access token is used.
 
 ## Run on Colab
 
-1. Upload `notebooks/03_colab_qwen3_qlora.ipynb` to Colab.
-2. Select **Runtime > Change runtime type > GPU**. The observed target is a
-   Tesla T4 with 14.56 GiB total memory.
-3. Run the cells in order. Upload
-   `output/colab/triviaqa_colab_bundle.zip` when requested.
-4. Retain the exported run ZIP and receipt before disconnecting.
+1. Open
+   `notebooks/02_colab_qlora_resumable.ipynb` in Colab.
+2. Select a T4 GPU runtime.
+3. Run configuration and dependency cells. The notebook preserves Colab's CUDA
+   PyTorch and performs an actual NF4 CUDA round trip before loading weights.
+4. Mount Drive and grant the requested access.
+5. Upload `output/colab/triviaqa_colab_bundle.zip`.
+6. Run the default smoke cell. It launches two fresh runner processes, verifies
+   step-1 recovery and step-2 completion, and evaluates five development items.
+7. Inspect `smoke_receipt.json`, `comparison.json`, metrics, predictions and both
+   checkpoint markers.
+8. For the pilot, change only `TRAIN_PROFILE = "pilot"` and run the configuration
+   through the runner cell. The pilot run directory is separate.
 
-For an interrupted session, use the same notebook, bundle, `RUN_NAME`, model
-revision, arm, and training settings. Set `RESUME=True` before rerunning. The
-checkpoint contains the adapter, optimizer, scheduler, scaler, RNG states, and
-the current example order, as well as a fingerprint of the bundle, model
-revision, model config, package/runtime versions, selected training IDs, prompt
-protocol, arm, seed, and training settings. The saved run manifest is restored
-instead of being replaced by a blank skeleton. If training crashed before the
-first checkpoint, the compatible manifest and completed baseline evaluations
-are reused and training restarts from step 0 with that explicitly reported.
+After a disconnect, use the same notebook, bundle, model revision, arm, profile
+and run name. Re-run setup and the runner cell. The same run directory resumes
+automatically; there is no separate fragile `RESUME=True` manual path.
 
-Colab-local files disappear with the runtime. In a new session, either mount
-Drive and set `RESTORE_RUN_DIR` to the saved run directory, or upload/extract the
-exported run ZIP and set `RESTORE_RUN_DIR` to that extracted directory.
-`RESUME=True` with no recoverable manifest stops with these instructions.
+## Local verification
 
-PEFT adapter checkpoints use `get_peft_model_state_dict` and
-`set_peft_model_state_dict`. Saved, checkpointed, and loaded key sets must match
-exactly, contain no `.default` adapter-name suffix, and round-trip every tensor
-byte-for-byte before optimization continues.
-
-To train the clean arm, change both `TRAIN_ARM="lexical_clean"` and `RUN_NAME`.
-The model, seed, evaluation prompts, and decoding settings should remain fixed
-for a matched comparison.
-
-To run the short execution check, set `TRAIN_PROFILE="pilot20"` and use a new
-`RUN_NAME`. The full-pilot profile consumes 1,000 examples in 125 steps; the
-20-step profile consumes 160 examples. The last accumulation segment uses its
-actual microbatch count for loss normalization and reporting.
-
-Drive use is opt-in through `SAVE_TO_DRIVE=True`, which explicitly mounts Drive
-and stores the run in a dedicated folder. The default is Colab-local output plus
-an explicit download. There is no automatic Hub, GitHub, or cloud publication.
-
-## Local verification and remaining GPU checks
-
-The following checks passed locally on the real 2.5 GB archive and compact
-bundle:
+The required isolated CPU proof is:
 
 ```bash
-.venv/bin/python scripts/prepare_colab_finetuning.py --overwrite
-.venv/bin/python -m pytest
+/private/tmp/triviaqa-colab-cpu-check/bin/python \
+  scripts/colab_checkpoint_smoke.py --cpu-proof-dir /private/tmp/cpu-proof
 ```
 
-A separate `nbformat` schema validation compiles all ten code cells. Local
-checks cover deterministic selection, split disjointness, validation origin
-`0:100`, training origin in the original train remainder, prompt independence
-from gold labels, no evaluation answer fields, answer-only label masking,
-padding masks, EOS/newline trimming, archive traversal, ZIP traversal, portable
-helper imports, canonical PEFT state round trips, actual notebook fingerprint
-construction, saved-manifest restoration, and epoch-tail accumulation counts.
+It trains a randomly initialized tiny GPT-2 LoRA model on fixed synthetic
+tensors with dropout. It compares uninterrupted step 2 against a fresh-process
+stop-at-step-1/resume-to-step-2 run. Adapter tensors, recursive Adam state,
+scheduler state, and progress must match. It then reruns the resume leg to check
+idempotence. This is CPU Trainer/PEFT evidence only.
 
-The real Qwen tokenizer audit reads every shipped example and verifies its stored
-token count and answer-label count. An isolated CPU PEFT 0.20.0 test on a
-randomly initialized tiny GPT-2 LoRA model confirmed canonical keys and
-byte-exact `get_peft_model_state_dict`/`set_peft_model_state_dict` round trips.
-The notebook tests also execute its own fingerprint builder, manifest restore
-merge, Torch identity guard, manifest verifier, and full/tail accumulation-count
-functions.
+Repository checks:
 
-Detailed local logs are stored under `output/colab/`, including:
+```bash
+.venv/bin/python -m pytest
+.venv/bin/python -m py_compile \
+  scripts/colab_qlora_resume.py scripts/colab_checkpoint_smoke.py
+```
 
-- `tokenizer_audit.log`
-- `peft_state_roundtrip.log`
-- `pytest.log`
-- `notebook_validation.log`
-- `bundle_audit.log`
-- `preservation_report.json`
+Tests cover answer-only masks, padding masks, exact Qwen tokenizer fit, official
+scorer provenance, actual-bundle dataclass bootstrap, comparable Torch identity,
+checkpoint corruption and fallback, missing scaler/hash inventory, malformed
+progress, pruning safety, config mismatch, physical-LF JSONL recovery, real
+Drive containment, exact run-dir routing, completed-run artifact reentry,
+stale-receipt rejection, stop-boundary retry, notebook syntax/output-free status,
+and portable bundle consistency.
 
 Not verified locally:
 
-- Model revision resolution and package installation in the current Colab image.
-- CUDA bitsandbytes kernels and the Torch-preservation check in the real Colab
-  package environment.
-- T4 memory fit at sequence budget 1536 for Qwen3-4B NF4 with gradient
-  checkpointing.
-- One actual LoRA forward/backward/optimizer step.
-- Generation parity, adapted EM/F1, adapter reload after a fresh runtime, and
-  resume after an interrupted Colab session.
+- Qwen3-4B NF4 weights, T4 memory fit, and real forward/backward;
+- FP16 GradScaler creation and native scaler restoration on CUDA;
+- live Drive mount and durability;
+- real five- or 100-question generation;
+- actual development EM/F1 for this workflow.
 
-Those checks require the notebook to execute on Colab and must be reported from
-the exported run, not inferred from local tests.
+Those checks must be reported from a completed Colab export. Do not describe a
+CPU test or smoke software test as T4 recovery or accuracy evidence.
 
-## Colab dependency-check fix — 3 November 2026
+## Verified references
 
-A user run stopped at global `pip check` with exit code 1; the traceback alone did not identify the conflicting packages. The installation cell now prints global diagnostics and independently validates the transitive, marker-aware dependency graph rooted at the training packages, Torch and NumPy. Relevant missing/incompatible dependencies still stop execution; unrelated Colab package conflicts no longer stop it by themselves. Torch identity and NF4 CUDA checks remain mandatory. Updated targeted suite: 25 passed; notebook schema/syntax passed. Real Colab rerun remains pending.
+Ponytail guidance was read at
+`dietrichgebert/ponytail@96608e078b2d5ea607c5c3b8b5a54d1c1fba6846`,
+`skills/ponytail/SKILL.md`. It informed the small native-Trainer design; it is
+not installed globally.
 
-For an existing Colab copy, replace the entire installation cell with `output/colab/02_install_dependencies.py`, then rerun that cell. The data ZIP is unchanged.
-
-## FP16 overflow recovery — 3 November 2026
-
-The first user training step completed with loss 2.1571 and peak allocated memory 7.433 GiB; the next attempt stopped at a non-finite gradient norm. This establishes one real optimizer step on T4, not successful full training. Overflow is a candidate explanation; no completed before/after evaluation is available.
-
-The notebook now starts GradScaler at 1024 and checks unscaled gradients before clipping. AMP-detected inf/nan skips the update, reduces scale and retries the same examples (at most eight retries). Optimizer-step/example counters and the scheduler advance only after success. Non-finite loss or persistent overflow still fails explicitly. Retry events are saved in amp_events.jsonl. AMP settings are fingerprinted; default run name is now qwen3-4b-instruct-2507-qlora-full-pilot-amp-v3. Start a fresh runtime/run for this policy; do not rerun adapter construction on the already-wrapped in-memory model.
-
-Root executed the actual notebook finish_amp_step function using a real CPU Torch GradScaler: an injected infinite gradient left weights unchanged and halved scale; a finite retry updated weights. Targeted tests: 25 passed, notebook schema passed. Corrected T4 execution is still pending. Bundle unchanged.
+- [Transformers 5.22.1 Trainer](https://github.com/huggingface/transformers/blob/v5.22.1/src/transformers/trainer.py)
+- [Transformers 5.22.1 training arguments](https://github.com/huggingface/transformers/blob/v5.22.1/src/transformers/training_args.py)
+- [Accelerate 1.15 GradScaler arguments](https://github.com/huggingface/accelerate/blob/v1.15.0/src/accelerate/utils/dataclasses.py)
+- [Accelerate 1.15 optimizer wrapper](https://github.com/huggingface/accelerate/blob/v1.15.0/src/accelerate/optimizer.py)
+- [PEFT 0.20 checkpoint guide](https://github.com/huggingface/peft/blob/v0.20.0/docs/source/developer_guides/checkpoint.md)
+- [Google Colab runtime FAQ](https://research.google.com/colaboratory/faq.html)

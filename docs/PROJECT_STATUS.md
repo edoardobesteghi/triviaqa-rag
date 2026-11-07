@@ -29,12 +29,14 @@ An imported 2 November T4 smoke run established Qwen2.5-1.5B FP16 inference on
 five already-exposed development questions (ten outputs). It is an execution
 check, not an accuracy or training experiment.
 
-The separate [Qwen3 QLoRA notebook](../notebooks/03_colab_qwen3_qlora.ipynb)
-uses Qwen/Qwen3-4B-Instruct-2507, NF4 and LoRA, with 1,000 original training
-questions and matched base/adapted evaluation on validation[0:100]. Its
-[guide](experiments/02-evidence-pilot/COLAB_FINETUNING.md) documents package,
-checkpoint and FP16-overflow corrections. The published notebook is output-free
-and explicitly marks a fresh full execution as TODO.
+The current
+[Qwen3 QLoRA notebook](../notebooks/02_colab_qlora_resumable.ipynb) uses
+Qwen/Qwen3-4B-Instruct-2507 at the pinned revision, NF4 and LoRA, with 1,000
+original training questions and matched base/adapted evaluation on
+validation[0:100]. Its
+[guide](experiments/02-evidence-pilot/COLAB_FINETUNING.md) documents native
+Trainer checkpoints, mandatory Drive persistence, the first recovery test,
+separate smoke/pilot fingerprints, and current T4 validation limits.
 
 The user reported an interrupted development pilot restored to a 20-step
 checkpoint. Its summary gives base EM/F1 57.0/66.4655 and adapted
@@ -45,9 +47,9 @@ or proof that the corrected notebook has completed end to end.
 
 ## Remaining work, in order
 
-1. Recover and audit the complete Colab pilot export, or execute a bounded
-   documented rerun of the corrected notebook. Establish the exact retained
-   checkpoint, settings and matched before/after predictions.
+1. Execute the first T4/Drive recovery smoke, then run or recover compatible
+   native pilot checkpoints and audit the complete export. Establish the exact
+   retained checkpoint, settings and matched before/after predictions.
 2. Decide the final experimental comparison using development data. Audit the
    exposure of proposed confirmation IDs before calling any subset untouched.
 3. Align reproduction instructions and experiment versions, retaining historical

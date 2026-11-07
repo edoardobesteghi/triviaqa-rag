@@ -19,6 +19,10 @@ from typing import Any, Iterable
 
 BUNDLE_SCHEMA_VERSION = 1
 PROTOCOL_VERSION = "triviaqa-qwen3-qlora-pilot-v1"
+PORTABLE_COLAB_FILES = (
+    "scripts/colab_qlora_resume.py",
+    "scripts/colab_checkpoint_smoke.py",
+)
 MODEL_ID = "Qwen/Qwen3-4B-Instruct-2507"
 TOKENIZER_REPO = MODEL_ID
 TRAIN_SEED = 42
@@ -1136,6 +1140,13 @@ def build_bundle(
             project_root / "triviaqa_rag/colab_finetuning.py",
             staging / "colab_finetuning.py",
         )
+        for relative in PORTABLE_COLAB_FILES:
+            source = project_root / relative
+            if not source.is_file():
+                raise ColabPreparationError(
+                    f"required portable Colab file missing: {relative}"
+                )
+            shutil.copy2(source, staging / source.name)
         scorer_files = _copy_scorer(project_root, staging / "scorer")
         tokenizer_files = (
             _copy_tokenizer(tokenizer_dir, staging / "tokenizer")
@@ -1302,8 +1313,9 @@ def build_bundle(
         manifest = {
             "schema_version": BUNDLE_SCHEMA_VERSION,
             "protocol_version": PROTOCOL_VERSION,
-            "created_for": "Google Colab T4 QLoRA pilot",
+            "created_for": "Google Colab T4 native-Trainer QLoRA resume workflow",
             "files": manifest_files,
+            "portable_files": [Path(relative).name for relative in PORTABLE_COLAB_FILES],
             "counts": {
                 "validation": len(validation_rows),
                 "training": len(train_rows),
@@ -1339,6 +1351,8 @@ def build_bundle(
         "bundle_zip": str(zip_path),
         "bundle_zip_sha256": zip_sha,
         "bundle_zip_bytes": zip_path.stat().st_size,
+        "portable_files": ["colab_qlora_resume.py", "colab_checkpoint_smoke.py"],
+        "checkpoint_format": "Transformers Trainer 5.22.1 native checkpoints",
         **summary,
     }
     atomic_write_json(output_root / "preparation_summary.json", preparation)

@@ -41,14 +41,16 @@ The six-page PDF remains an Experiment 1 draft; its ACL layout still needs revie
 Qwen3-4B pilot produced a user-reported before/after result on 100 already-exposed
 development questions: EM 57.0 to 59.0, F1 66.47 to 67.57. The complete exported
 training run has not been independently audited. These figures are not directly
-comparable with the 318-question, different-model baseline above. The
-[corrected, output-free notebook](notebooks/03_colab_qwen3_qlora.ipynb) and
-[verified input bundle](output/colab/triviaqa_colab_bundle.zip) are available;
-see the [run guide](docs/experiments/02-evidence-pilot/COLAB_FINETUNING.md).
-A fresh end-to-end run of the corrected version remains pending.
+comparable with the 318-question, different-model baseline above. The current
+[output-free Colab notebook](notebooks/02_colab_qlora_resumable.ipynb) and
+[verified input bundle](output/colab/triviaqa_colab_bundle.zip) implement a
+native Transformers `Trainer` checkpoint workflow, mandatory Drive persistence,
+a two-process stop/resume smoke, and separate smoke/pilot run names. See the
+[run guide](docs/experiments/02-evidence-pilot/COLAB_FINETUNING.md).
+A fresh end-to-end run of this version remains pending.
 
-**Next:** recover and audit the pilot export or perform a bounded documented
-rerun, then decide the final Colab comparison and reorganize the final report
+**Next:** execute and audit the resumable T4/Drive run, then decide the final
+Colab comparison and reorganize the final report
 around the verified experimental story. Decision-model/Kev work is deferred.
 The 318 test questions have already been evaluated; any later reuse must be
 disclosed and must not guide method selection. See [project status](docs/PROJECT_STATUS.md).
