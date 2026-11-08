@@ -1,0 +1,117 @@
+{
+  "run_name": "qwen3-4b-instruct-2507-nf4-fp16-pilot-v1",
+  "run_fingerprint": "d8da302fe29fee5db17835dc4f68195662ca06960b51f16378e249af015bf17f",
+  "scope": "JSON evidence only; binary weights stay on Drive",
+  "files": [
+    {
+      "path": "RUN_COMPLETE.json",
+      "bytes": 1258,
+      "sha256": "4f925c0ffa602e50f7cc1c98f7e1d83f1d906d3318c57b6e285cc53840aa3178"
+    },
+    {
+      "path": "adapter/adapter_config.json",
+      "bytes": 1160,
+      "sha256": "41579ad71d6a8f3e8084ca6147db14ee5294005802b665a33488b44dfe98d33b"
+    },
+    {
+      "path": "adapter_manifest.json",
+      "bytes": 436,
+      "sha256": "1cdf915b19715379c3835e252f12fcb7c96f61383b26a825a1556795efcda75d"
+    },
+    {
+      "path": "checkpoint_recovery.json",
+      "bytes": 348,
+      "sha256": "a1e6c0ea06b6493154396ce775bdffbefb0dfa08b9b587d7badb217ddbd69e81"
+    },
+    {
+      "path": "checkpoints/checkpoint-120/COMPLETE.json",
+      "bytes": 238,
+      "sha256": "aae25e26c43f097689b26e7dbce495384298704d49f357ac2a1afc5402f61d66"
+    },
+    {
+      "path": "checkpoints/checkpoint-120/adapter_config.json",
+      "bytes": 1160,
+      "sha256": "41579ad71d6a8f3e8084ca6147db14ee5294005802b665a33488b44dfe98d33b"
+    },
+    {
+      "path": "checkpoints/checkpoint-120/amp_progress.json",
+      "bytes": 282,
+      "sha256": "828b1a0024449d22d04213605773e382ab0fbd8532aa698f144bdeb61ccb7494"
+    },
+    {
+      "path": "checkpoints/checkpoint-120/checkpoint_manifest.json",
+      "bytes": 1077,
+      "sha256": "1a426782c9755d3c5a9199394b7d5b60e71ab40ed4f1d8bd60c31d6c49599d60"
+    },
+    {
+      "path": "checkpoints/checkpoint-120/trainer_state.json",
+      "bytes": 19402,
+      "sha256": "b9bbeb3c52ae7254c1027dd484eedfad417c7b41bba7ba8c3cee58bdf4f62407"
+    },
+    {
+      "path": "checkpoints/checkpoint-125/COMPLETE.json",
+      "bytes": 238,
+      "sha256": "7002df09573d56b0e5b95feec6071bc0456e01e1173cccadda363bec8f5c9978"
+    },
+    {
+      "path": "checkpoints/checkpoint-125/adapter_config.json",
+      "bytes": 1160,
+      "sha256": "41579ad71d6a8f3e8084ca6147db14ee5294005802b665a33488b44dfe98d33b"
+    },
+    {
+      "path": "checkpoints/checkpoint-125/amp_progress.json",
+      "bytes": 291,
+      "sha256": "f57fee82933606597987ef1fc58e646b089adeaafdae5f0d488de232da25aec3"
+    },
+    {
+      "path": "checkpoints/checkpoint-125/checkpoint_manifest.json",
+      "bytes": 1077,
+      "sha256": "ba296c3fbf4dfede91d826d9182ee503ac3ab4c3c422c426636e2c32e006033a"
+    },
+    {
+      "path": "checkpoints/checkpoint-125/trainer_state.json",
+      "bytes": 20180,
+      "sha256": "b6931a6f39f3dbdc21ae36fcf560c847a211fd46d855825d2e49f3dc8b7230b5"
+    },
+    {
+      "path": "comparison.json",
+      "bytes": 592,
+      "sha256": "b9d33c3d66aad12e66894e319e18d175c061ba05a37c02ee67d5970b8da7c861"
+    },
+    {
+      "path": "metrics/adapted.json",
+      "bytes": 304,
+      "sha256": "9653225b7a4a1bbb8b6f3f75c1d48881642cbd51c4b4b161655bef9ca99ea040"
+    },
+    {
+      "path": "metrics/base.json",
+      "bytes": 315,
+      "sha256": "0b692e85ade6a8d0daac700fe1d5eed733916e2c24c6df708a26bb2eba20a1f6"
+    },
+    {
+      "path": "metrics/training.json",
+      "bytes": 1057,
+      "sha256": "12f0e8ba5e91291b5bfe1662974bb877f5ba7ff2063d9e2e49d263fc541b8a0a"
+    },
+    {
+      "path": "predictions/adapted.jsonl",
+      "bytes": 35364,
+      "sha256": "5e54e3e02d8af71499db7d555a97347a85998f4406f4df6e008269f26429ea9d"
+    },
+    {
+      "path": "predictions/base.jsonl",
+      "bytes": 37654,
+      "sha256": "3a3837552d5e7cab862bf2dc7f0c4cf56b434e001e22884b4c89f16b345b577d"
+    },
+    {
+      "path": "run_config.json",
+      "bytes": 1932,
+      "sha256": "6692552c45444b041462421dfb321679a47e9a697cecdcc56e85527a348c8fc6"
+    },
+    {
+      "path": "run_state.json",
+      "bytes": 182,
+      "sha256": "ac1a7c31af46f77ac07264379556f9df7c6db8e3d632e308750320169626c899"
+    }
+  ]
+}

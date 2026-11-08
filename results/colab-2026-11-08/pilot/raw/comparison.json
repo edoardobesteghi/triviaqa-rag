@@ -1,0 +1,24 @@
+{
+  "adapted": {
+    "exact_match": 63.0,
+    "f1": 71.0
+  },
+  "arm": "natural_noisy",
+  "base": {
+    "exact_match": 57.0,
+    "f1": 66.46551226551226
+  },
+  "changed_predictions": 42,
+  "completed_at_utc": "2026-11-08T01:57:56Z",
+  "delta": {
+    "exact_match": 6.0,
+    "f1": 4.53448773448774
+  },
+  "development_only": true,
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "profile": "pilot",
+  "questions": 100,
+  "run_fingerprint": "d8da302fe29fee5db17835dc4f68195662ca06960b51f16378e249af015bf17f",
+  "status": "complete"
+}

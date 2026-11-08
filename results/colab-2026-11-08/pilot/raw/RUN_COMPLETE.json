@@ -1,0 +1,18 @@
+{
+  "completed_at_utc": "2026-11-08T01:57:56Z",
+  "files": {
+    "adapter/adapter_config.json": "41579ad71d6a8f3e8084ca6147db14ee5294005802b665a33488b44dfe98d33b",
+    "adapter/adapter_model.safetensors": "a78ea5a8eb1d67ca29df65fae0c41910c97e26212e45b79b72a5466ef7e4b503",
+    "adapter_manifest.json": "1cdf915b19715379c3835e252f12fcb7c96f61383b26a825a1556795efcda75d",
+    "comparison.json": "b9d33c3d66aad12e66894e319e18d175c061ba05a37c02ee67d5970b8da7c861",
+    "input/triviaqa_colab_bundle.zip": "c0e58388878d3e846d23d554c25ddefadd33a8d54a9cb9171259e49c34b918e9",
+    "metrics/adapted.json": "9653225b7a4a1bbb8b6f3f75c1d48881642cbd51c4b4b161655bef9ca99ea040",
+    "metrics/base.json": "0b692e85ade6a8d0daac700fe1d5eed733916e2c24c6df708a26bb2eba20a1f6",
+    "metrics/training.json": "12f0e8ba5e91291b5bfe1662974bb877f5ba7ff2063d9e2e49d263fc541b8a0a",
+    "predictions/adapted.jsonl": "5e54e3e02d8af71499db7d555a97347a85998f4406f4df6e008269f26429ea9d",
+    "predictions/base.jsonl": "3a3837552d5e7cab862bf2dc7f0c4cf56b434e001e22884b4c89f16b345b577d",
+    "run_config.json": "6692552c45444b041462421dfb321679a47e9a697cecdcc56e85527a348c8fc6"
+  },
+  "fingerprint": "d8da302fe29fee5db17835dc4f68195662ca06960b51f16378e249af015bf17f",
+  "status": "complete"
+}

@@ -31,23 +31,43 @@ cross-checks seed, optimizer, LoRA, quantization, sequence/decoding and save
 settings. Required JSON/JSONL/native evidence must be present; only the
 explicitly omitted checkpoint/bundle binaries are recorded as absent.
 
-## Pilot
+## Audited pilot
 
-No pilot outcome is recorded here. The 1,000-row natural-noisy run was started and has
-125 attempted optimizer-step boundaries. When its compact export is available,
-use the same audited path:
+The [pilot audit](pilot/audit.md) passed against the original compact ZIP:
 
-```bash
-.venv/bin/python scripts/audit_colab_results.py \
-  --archive /path/to/pilot-results.zip \
-  --output-dir results/colab-2026-11-08/pilot \
-  --profile pilot
-```
+- source ZIP, 35,624 bytes, SHA-256
+  `2fc59180b25bf56829b20be5f9a2d338ac8d5700b2474571c4996518ee3b5735`;
+- run fingerprint
+  `d8da302fe29fee5db17835dc4f68195662ca06960b51f16378e249af015bf17f`;
+- 1,000 original training rows, accumulation 8;
+- 125 attempted boundaries, 125 successful updates, zero skipped;
+- final checkpoint step 125;
+- 100 already-exposed development prompts, one seed.
+
+| Stage | EM | F1 |
+|---|---:|---:|
+| Base | 57.00 | 66.465512 |
+| Adapted | 63.00 | 71.000000 |
+| Delta | +6.00 | +4.534488 |
+
+Forty-two of 100 predictions changed. Paired exact-match transitions are
+54 both-correct, 9 gained, 3 lost, and 34 both-incorrect. These are measured
+development results for one training seed and one frozen natural-noisy setting,
+not held-out confirmation or a controlled comparison against the separate
+318-question baseline models.
+
+Use the replay commands below to audit the tracked archive into a new temporary
+directory without overwriting the published results.
 
 The audit script validates manifest hashes, config/prediction/metric
 fingerprints, all 100 matched development prompts, checkpoint accounting, and
 official-scorer recomputation. It reports successful and skipped updates
 separately from the 125 attempted boundaries.
+
+Checkpoint binaries remain on Drive. The compact ZIP contains their recorded
+hashes but not adapter, optimizer, scheduler, RNG, scaler, training-argument or
+input-bundle bytes. This audit therefore does not establish independent
+optimizer/scaler equality or deleted-VM/browser/Drive reconnection.
 
 ## Evidence layout
 
@@ -60,6 +80,16 @@ results/colab-2026-11-08/smoke/
   raw/
     export_manifest.json
     original JSON and JSONL evidence
+results/colab-2026-11-08/pilot/
+  audit.json
+  audit.md
+  metrics.csv
+  paired_transitions.csv
+  raw/
+    export_manifest.json
+    original JSON and JSONL evidence
+results/colab-2026-11-08/exports/
+  original smoke and pilot ZIPs
 ```
 
 The original `smoke-first-process.json` and `smoke-resume-process.json` remain
@@ -85,3 +115,14 @@ audit_workspace=$(mktemp -d)
 ```
 
 The audit creates a new output directory and preserves the published evidence.
+
+Reproduce the pilot audit with the same extracted bundle:
+
+```bash
+.venv/bin/python scripts/audit_colab_results.py \
+  --archive results/colab-2026-11-08/exports/qwen3-4b-instruct-2507-nf4-fp16-pilot-v1-results.zip \
+  --bundle-dir "$audit_workspace/bundle" \
+  --bundle-zip output/colab/triviaqa_colab_bundle.zip \
+  --output-dir "$audit_workspace/pilot-audit" \
+  --profile pilot
+```

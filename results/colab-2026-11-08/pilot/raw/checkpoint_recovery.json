@@ -1,0 +1,12 @@
+{
+  "action": "new_checkpoint_verified",
+  "initial_recovery": {
+    "action": "start_step_0",
+    "rejected": [],
+    "selected_path": null,
+    "selected_step": null
+  },
+  "rejected": [],
+  "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-pilot-v1/checkpoints/checkpoint-125",
+  "selected_step": 125
+}

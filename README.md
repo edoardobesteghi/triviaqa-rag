@@ -37,11 +37,15 @@ Recall@1/5/10 comparisons and QA accuracy/F1 conditional on alias occurrence in
 the supplied passages. See the [completed analyses](docs/analysis/report-analysis-completion.md).
 The six-page PDF remains an Experiment 1 draft; its ACL layout still needs review.
 
-**Experiment 2: Colab fine-tuning remains exploratory.** An interrupted
-Qwen3-4B pilot produced a user-reported before/after result on 100 already-exposed
-development questions: EM 57.0 to 59.0, F1 66.47 to 67.57. The complete exported
-training run has not been independently audited. These figures are not directly
-comparable with the 318-question, different-model baseline above. The current
+**Experiment 2: Colab fine-tuning has one audited development result.** The
+current Qwen3-4B workflow completed 125 attempted optimizer boundaries on 1,000
+original training rows with 125 successful updates and zero AMP skips. On the
+same 100 already-exposed development prompts, official TriviaQA EM/F1 changed
+from **57.00 / 66.47** before adaptation to **63.00 / 71.00** after adaptation.
+Forty-two predictions changed, with 9 gained, 3 lost, 54 both-correct and 34
+both-incorrect questions. This is one-seed, frozen natural-noisy development
+evidence and is not directly comparable with the different-model,
+318-question baseline. The current
 [output-free Colab notebook](notebooks/02_colab_qlora_resumable.ipynb) and
 [verified input bundle](output/colab/triviaqa_colab_bundle.zip) implement a
 native Transformers `Trainer` checkpoint workflow, mandatory Drive persistence,
@@ -52,11 +56,13 @@ fresh-process step 1-to-2, two successful updates, zero skipped updates and the
 saved JSON evidence. Its five-question base/adapted EM/F1 is 60.0/70.0 in both
 conditions, a software integration result reported for provenance rather than
 accuracy. See the [audited smoke](results/colab-2026-11-08/smoke/audit.md).
-The separate 1,000-row, 125-boundary pilot was started; its complete export and audit remain pending.
+The [audited pilot](results/colab-2026-11-08/pilot/audit.md) records the
+measured development result, full configuration and per-question transitions.
+An earlier interrupted 20-step run reported EM 57.0 to 59.0 and remains
+unaudited historical evidence; it is distinct from this completed run.
 
-**Next:** retrieve and audit the complete 1,000-row pilot export, then decide the final
-Colab comparison and reorganize the final report
-around the verified experimental story. Decision-model/Kev work is deferred.
+**Next:** decide how the audited development result enters the final comparison
+and report. Decision-model/Kev work is deferred.
 The 318 test questions have already been evaluated; any later reuse must be
 disclosed and must not guide method selection. See [project status](docs/PROJECT_STATUS.md).
 

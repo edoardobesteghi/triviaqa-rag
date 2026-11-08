@@ -20,9 +20,13 @@ and zero skipped updates. The compact JSON export passed manifest, fingerprint,
 prediction, official-scorer and checkpoint-accounting checks. See the
 [audited smoke](../../../results/colab-2026-11-08/smoke/audit.md).
 
-The started natural-noisy pilot is separate: 1,000 rows, 125 attempted
-boundaries, accumulation 8, and 100 development prompts. No pilot result is
-recorded here until its export completes and passes the same audit.
+The natural-noisy pilot completed 1,000 rows and 125 attempted boundaries with
+accumulation 8. It recorded 125 successful updates, zero skips, and final
+checkpoint step 125. On the same 100 already-exposed development prompts,
+official EM/F1 changed from 57.00/66.4655 to 63.00/71.00, with 42 changed
+predictions, 9 gains and 3 losses. The
+[pilot audit](../../../results/colab-2026-11-08/pilot/audit.md) preserves the
+complete predictions and official-score recomputation.
 
 The user-reported earlier 20-step development result remains preliminary:
 base EM/F1 57.0/66.4655 and adapted 59.0/67.5714 on 100 already-exposed
@@ -227,19 +231,21 @@ Drive containment, exact run-dir routing, completed-run artifact reentry,
 stale-receipt rejection, stop-boundary retry, notebook syntax/output-free status,
 and portable bundle consistency.
 
-Still not independently verified locally:
+Not independently repeated on this local workstation:
 
 - Qwen3-4B NF4 weights, T4 memory fit, and real forward/backward;
 - FP16 GradScaler creation and native scaler restoration on CUDA;
 - live Drive mount and durability;
 - real five- or 100-question generation;
-- actual development EM/F1 for this workflow.
+- checkpoint binary contents, restored optimizer values and restored scaler
+  values, which stayed on Drive.
 
 The compact T4 smoke verifies the real integration path and original two-process
 receipts. Its checkpoint binaries stayed on Drive, so their recorded hashes were
 not rehashed locally. It did not independently compare restored scaler values or
 delete and reconnect a VM. Do not describe the five-question smoke as accuracy
-evidence, and do not infer the pending 100-question pilot result.
+evidence. The 100-question result is one-seed development evidence on a frozen
+natural-noisy setting; it is not held-out confirmation.
 
 ## Verified references
 

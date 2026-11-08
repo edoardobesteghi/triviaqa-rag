@@ -1,0 +1,101 @@
+question_id,base_prediction,adapted_prediction,base_correct,adapted_correct,transition
+tc_3,"Heworth, North Riding of Yorkshire",York,False,True,gained
+tc_8,Portugal,Portugal,True,True,both_correct
+tc_9,Chicago,Chicago,True,True,both_correct
+tc_10,Chicago Bears,Chicago Bears,True,True,both_correct
+tc_11,Belarus,France,False,False,both_incorrect
+tc_15,Japan,Japan,True,True,both_correct
+tc_16,Walter,Walter,True,True,both_correct
+tc_17,William Golding,William Golding,False,False,both_incorrect
+tc_21,Joan Rivers,Joan Rivers,True,True,both_correct
+tc_22,Ballet,Ballet,True,True,both_correct
+tc_23,"None of the provided evidence mentions silk production. Therefore, based on the evidence, the question cannot be answered.",Turkey,False,False,both_incorrect
+tc_24,Helicopter,Helicopter,True,True,both_correct
+tc_25,University of Heidelberg,University of Heidelberg,False,False,both_incorrect
+tc_26,Prince Andrew,Prince Edward,False,False,both_incorrect
+tc_27,1914,1914,True,True,both_correct
+tc_30,Sporty Spice,Geri Halliwell,False,False,both_incorrect
+tc_31,No answer can be derived from the provided evidence.,ALG,False,False,both_incorrect
+tc_32,Not specified in the evidence.,Helicopter accident,False,True,gained
+tc_38,Maeve Binchy,Maeve Binchy,True,True,both_correct
+tc_39,Fiji,Fiji,True,True,both_correct
+tc_41,Ballet and children's literature,Ballet,False,True,gained
+tc_43,Paper Lace and Bo Donaldson & The Heywoods,Paper Lace,False,False,both_incorrect
+tc_45,Federico Fellini,Federico Fellini,True,True,both_correct
+tc_46,Costa Rica,Costa Rica,True,True,both_correct
+tc_47,Stanley Kubrick,Stanley Kubrick,True,True,both_correct
+tc_48,Iwo Jima,Iwo Jima,True,True,both_correct
+tc_50,Boxing,Boxing,True,True,both_correct
+tc_52,Not specified in the evidence.,Amelia Earhart,False,True,gained
+tc_53,Lake Washington,Seattle,False,True,gained
+tc_55,Gerald Ford,Gerald Ford,True,True,both_correct
+tc_58,The evidence does not specify which George invented the Kodak roll-film camera. It mentions George Eastman as the founder,George Eastman,False,False,both_incorrect
+tc_60,Television series,The Odd Couple,False,True,gained
+tc_61,Sony,Sony,True,True,both_correct
+tc_63,Switzerland,Switzerland,True,True,both_correct
+tc_66,Dragon,Dragon,False,False,both_incorrect
+tc_67,6,4,True,False,lost
+tc_68,Colorado,Colorado,True,True,both_correct
+tc_70,Evidence does not specify Kevin Kline's first movie.,The Conspirator,False,False,both_incorrect
+tc_77,"October 24 and 29, 1929",Tuesday,False,False,both_incorrect
+tc_78,Panama,Panama,False,False,both_incorrect
+tc_80,Purple Rain,Purple Rain,False,False,both_incorrect
+tc_81,Bad,Bad,True,True,both_correct
+tc_82,Battle of Osan,UNSAN,False,False,both_incorrect
+tc_84,"The evidence provided does not contain any information about Princess Diana or her visits to Caribbean islands. Therefore, based solely on the",Barbados,False,False,both_incorrect
+tc_85,1940s,1940s,False,False,both_incorrect
+tc_86,Gigi,Gigi,True,True,both_correct
+tc_87,Hong Kong Victoria Harbour,Hong Kong,False,True,gained
+tc_88,"The evidence provided does not mention Columbo or the breed of dog he owned. Therefore, based on the given information,",Poodle,False,False,both_incorrect
+tc_97,Aja,THE POSTMAN ALWAYS RINGS TWICE,False,False,both_incorrect
+tc_98,Rabbit,Rabbit,False,False,both_incorrect
+tc_99,Austria,AUSTRIA,True,True,both_correct
+tc_100,"None of the provided evidence mentions Theodore Francis International Airport or its location. Therefore, based solely on the given information, the",Massachusetts,False,False,both_incorrect
+tc_101,General Hospital,General Hospital,True,True,both_correct
+tc_102,12 million,8 million,False,False,both_incorrect
+tc_103,"Pottery designs and ware, including the ""Bizarre"" ware and the ""My Garden"" series.",Bizarre ware,False,False,both_incorrect
+tc_104,On Her Majesty's Secret Service,ON HER MAJESTY'S SECRET SERVICE,True,True,both_correct
+tc_107,1965,1965,True,True,both_correct
+tc_108,Evidence does not support that Anna Kournikova signed a contract to model anything in 1999. The,Clothes,False,False,both_incorrect
+tc_109,None of the Monkees members are stated to have come from Washington DC in the evidence. The question may be based on,Davy Jones,False,False,both_incorrect
+tc_112,Len Deighton,Len Deighton,True,True,both_correct
+tc_114,Switzerland,Switzerland,True,True,both_correct
+tc_115,"""...And that's the way it is""",And that's the way it is,True,True,both_correct
+tc_117,Bellamy Brothers,The Bellamy Brothers,True,True,both_correct
+tc_120,Nevada,Nevada,True,True,both_correct
+tc_123,Korean War,Korean War,False,False,both_incorrect
+tc_125,Warner Cable,Warner Cable,False,False,both_incorrect
+tc_126,Radium,Radium,True,True,both_correct
+tc_127,Elephant,Elephant,True,True,both_correct
+tc_128,REO Speedwagon,REO Speedwagon,True,True,both_correct
+tc_130,38th parallel,38th,True,False,lost
+tc_131,B,B,False,False,both_incorrect
+tc_134,Not specified in the evidence.,The Lodger,False,False,both_incorrect
+tc_135,None. Jackie Kennedy did not work for a newspaper before her marriage. The evidence shows she attended school and was involved in,The New York Times,False,False,both_incorrect
+tc_136,TR,TR,True,True,both_correct
+tc_138,Henry James,Henry James,True,True,both_correct
+tc_139,Nautilus,NAUTILUS,True,True,both_correct
+tc_140,Friendship 7,Friendship 7,True,True,both_correct
+tc_141,Hematology,Hematology,True,True,both_correct
+tc_145,"Bình Dương Province, Vietnam",Vietnam,False,True,gained
+tc_146,Nitrous oxide,Nitrous Oxide,True,True,both_correct
+tc_150,60 feet,60 feet,True,True,both_correct
+tc_154,0,Zero,False,False,both_incorrect
+tc_186,Bagel,Bagel,True,True,both_correct
+tc_196,Cannot be determined from the evidence.,San Diego,False,False,both_incorrect
+tc_205,Suez Canal,Suez Canal,True,True,both_correct
+tc_206,Egypt,Egypt,True,True,both_correct
+tc_207,Uganda,Uganda,True,True,both_correct
+tc_209,South Africa,South Africa,True,True,both_correct
+tc_210,Dahomey,Dahomey,True,True,both_correct
+tc_211,Morocco,Morocco,True,True,both_correct
+tc_212,Anwar Sadat,Anwar Sadat,False,False,both_incorrect
+tc_215,Burkina Faso,Burkina Faso,True,True,both_correct
+tc_218,Tutankhamun,Tutankhamun,True,True,both_correct
+tc_221,White Nile and Blue Nile,The Blue Nile and the White Nile,False,True,gained
+tc_223,Morocco,Morocco,True,True,both_correct
+tc_224,Charles George Gordon,CHARLES GORDON,False,False,both_incorrect
+tc_225,Zambia and Zimbabwe,Zimbabwe and Zambia,True,False,lost
+tc_227,Great Rift Valley,The Great Rift Valley,True,True,both_correct
+tc_228,Humphrey Bogart,Humphrey Bogart,True,True,both_correct
+tc_229,Alan Paton,Alan Paton,True,True,both_correct

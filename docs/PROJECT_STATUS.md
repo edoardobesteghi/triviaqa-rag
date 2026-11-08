@@ -1,6 +1,6 @@
 # Project status: baseline complete, Colab comparison still exploratory
 
-Updated 7 November 2026. Authors: Edoardo Besteghi and Luka Sagolj. Course:
+Updated 8 November 2026. Authors: Edoardo Besteghi and Luka Sagolj. Course:
 ATNLP. The user confirms that the professor approved the two-person team.
 Affiliation remains unspecified.
 
@@ -46,10 +46,20 @@ changed prediction. This is software-integration evidence only. The
 [smoke audit](../results/colab-2026-11-08/smoke/audit.md) also records that
 checkpoint binaries stayed on Drive and were not independently rehashed.
 
-The existing shared CLI started the separate natural-noisy pilot: 1,000
-training rows, 125 attempted boundaries, accumulation 8, and the same 100
-development prompts for both base and adapted models. No pilot result is
-recorded until its compact export finishes and passes the same audit.
+The separate natural-noisy pilot completed 1,000 training rows, 125 attempted
+boundaries and accumulation 8. The final checkpoint is step 125, with 125
+successful updates and zero AMP skips. On the same 100 already-exposed
+development prompts, official EM/F1 changed from 57.00/66.4655 to 63.00/71.00:
+delta +6.00 EM and +4.5345 F1. Forty-two predictions changed, with 9 gained,
+3 lost, 54 both-correct and 34 both-incorrect. The
+[pilot audit](../results/colab-2026-11-08/pilot/audit.md) preserves predictions,
+official-score recomputation, paired transitions and the original compact ZIP.
+
+This is one completed seed on a frozen natural-noisy setting and exposed
+development data. It is not a hyperparameter comparison, held-out confirmation,
+or a controlled comparison with the separate 318-question baseline models.
+Checkpoint binaries remained on Drive, so recorded optimizer and scaler hashes
+were not independently rehashed.
 
 The user reported an interrupted development pilot restored to a 20-step
 checkpoint. Its summary gives base EM/F1 57.0/66.4655 and adapted
@@ -60,14 +70,12 @@ or proof that the corrected notebook has completed end to end.
 
 ## Remaining work, in order
 
-1. Retrieve the completed 1,000-row T4 pilot export and audit it,
-   including successful versus skipped attempts and matched before/after
-   predictions.
-2. Decide the final experimental comparison using development data. Audit the
+1. Decide the final experimental comparison using the audited development
+   result. Audit the
    exposure of proposed confirmation IDs before calling any subset untouched.
-3. Align reproduction instructions and experiment versions, retaining historical
+2. Align reproduction instructions and experiment versions, retaining historical
    runs rather than weakening fingerprint checks or overwriting their files.
-4. Condense the baseline and integrate verified Colab findings into the final
+3. Condense the baseline and integrate verified Colab findings into the final
    4-6-page ACL report. Correct the existing layout. Update the poster, including
    the oracle diagram, and prepare the two-person presentation.
 

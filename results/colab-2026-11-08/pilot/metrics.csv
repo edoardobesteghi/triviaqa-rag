@@ -1,0 +1,4 @@
+stage,questions,exact_match,f1
+base,100,57.0,66.46551226551226
+adapted,100,63.0,71.0
+delta,100,6.0,4.53448773448774
