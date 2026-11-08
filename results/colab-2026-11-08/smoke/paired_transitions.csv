@@ -1,0 +1,6 @@
+question_id,base_prediction,adapted_prediction,base_correct,adapted_correct,transition
+tc_3,"Heworth, North Riding of Yorkshire","Heworth, North Riding of Yorkshire",False,False,both_incorrect
+tc_8,Portugal,Portugal,True,True,both_correct
+tc_9,Chicago,Chicago,True,True,both_correct
+tc_10,Chicago Bears,Chicago Bears,True,True,both_correct
+tc_11,Belarus,Unknown,False,False,both_incorrect

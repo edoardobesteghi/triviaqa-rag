@@ -1,0 +1,31 @@
+{
+  "artifact_paths": [
+    "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-2",
+    "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/predictions/base.jsonl",
+    "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/predictions/adapted.jsonl",
+    "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/metrics/base.json",
+    "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/metrics/adapted.json",
+    "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/comparison.json"
+  ],
+  "checkpoint_selection": {
+    "action": "new_checkpoint_verified",
+    "initial_recovery": {
+      "action": "resume_step_1",
+      "rejected": [],
+      "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+      "selected_step": 1
+    },
+    "rejected": [],
+    "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-2",
+    "selected_step": 2
+  },
+  "completed_at_utc": "2026-11-08T00:45:32Z",
+  "end_step": 2,
+  "resumed_from": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+  "run_dir": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+  "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+  "skipped_updates": 0,
+  "start_step": 1,
+  "status": "complete",
+  "successful_updates": 2
+}

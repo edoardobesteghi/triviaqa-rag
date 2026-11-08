@@ -1,0 +1,110 @@
+{
+  "artifacts_verified": [
+    "run_config.json",
+    "input/triviaqa_colab_bundle.zip",
+    "metrics/training.json",
+    "metrics/base.json",
+    "metrics/adapted.json",
+    "predictions/base.jsonl",
+    "predictions/adapted.jsonl",
+    "adapter/adapter_config.json",
+    "adapter/adapter_model.safetensors",
+    "adapter_manifest.json",
+    "comparison.json"
+  ],
+  "checkpoint_selection": {
+    "action": "completed_run",
+    "rejected": [],
+    "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-2",
+    "selected_step": 2
+  },
+  "comparison": {
+    "adapted": {
+      "exact_match": 60.0,
+      "f1": 70.0
+    },
+    "arm": "natural_noisy",
+    "base": {
+      "exact_match": 60.0,
+      "f1": 70.0
+    },
+    "changed_predictions": 1,
+    "completed_at_utc": "2026-11-08T00:45:32Z",
+    "delta": {
+      "exact_match": 0.0,
+      "f1": 0.0
+    },
+    "development_only": true,
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "profile": "smoke",
+    "questions": 5,
+    "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+    "status": "complete"
+  },
+  "first_process": {
+    "artifact_paths": [
+      "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1"
+    ],
+    "checkpoint_selection": {
+      "action": "new_checkpoint_verified",
+      "initial_recovery": {
+        "action": "start_step_0",
+        "rejected": [],
+        "selected_path": null,
+        "selected_step": null
+      },
+      "rejected": [],
+      "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+      "selected_step": 1
+    },
+    "end_step": 1,
+    "resumed_from": null,
+    "run_dir": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+    "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+    "skipped_updates": 0,
+    "start_step": 0,
+    "status": "checkpointed_stop",
+    "successful_updates": 1
+  },
+  "kind": "Colab T4 two-process checkpoint/evaluation smoke",
+  "receipt_revalidated_against_artifacts": true,
+  "resume_process": {
+    "artifact_paths": [
+      "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-2",
+      "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/predictions/base.jsonl",
+      "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/predictions/adapted.jsonl",
+      "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/metrics/base.json",
+      "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/metrics/adapted.json",
+      "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/comparison.json"
+    ],
+    "checkpoint_selection": {
+      "action": "new_checkpoint_verified",
+      "initial_recovery": {
+        "action": "resume_step_1",
+        "rejected": [],
+        "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+        "selected_step": 1
+      },
+      "rejected": [],
+      "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-2",
+      "selected_step": 2
+    },
+    "completed_at_utc": "2026-11-08T00:45:32Z",
+    "end_step": 2,
+    "resumed_from": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+    "run_dir": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+    "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+    "skipped_updates": 0,
+    "start_step": 1,
+    "status": "complete",
+    "successful_updates": 2
+  },
+  "run_dir": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+  "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+  "status": "complete",
+  "training_progress": {
+    "skipped_updates": 0,
+    "successful_updates": 2
+  }
+}

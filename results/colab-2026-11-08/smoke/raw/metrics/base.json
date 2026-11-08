@@ -1,0 +1,12 @@
+{
+  "common": 5,
+  "denominator": 5,
+  "evaluation_seconds_this_session": 5.765909016000023,
+  "exact_match": 60.0,
+  "f1": 70.0,
+  "gold_len": 5,
+  "pred_len": 5,
+  "questions": 5,
+  "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+  "stage": "base"
+}

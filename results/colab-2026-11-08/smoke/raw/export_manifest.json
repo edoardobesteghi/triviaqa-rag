@@ -1,0 +1,132 @@
+{
+  "run_name": "qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+  "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+  "scope": "JSON evidence only; binary weights stay on Drive",
+  "files": [
+    {
+      "path": "RUN_COMPLETE.json",
+      "bytes": 1258,
+      "sha256": "864e7fd4edac6ed0a299cff1e4bf27f24965adc645b918e8b4abbea2f1af0570"
+    },
+    {
+      "path": "adapter/adapter_config.json",
+      "bytes": 1160,
+      "sha256": "4d8fdb5eb75b4781eb81ca460009bb6d7a5e07ebd79e3580d1366cacc8b35a13"
+    },
+    {
+      "path": "adapter_manifest.json",
+      "bytes": 434,
+      "sha256": "99351e72075c88113b424a3d17ba8321218900805e0a0736f3eaa6294eab4f81"
+    },
+    {
+      "path": "checkpoint_recovery.json",
+      "bytes": 447,
+      "sha256": "db2becf4ad8177d9eb5f6bcac1fe28dbb0f79fbb72de9b312f1b86502c8e435a"
+    },
+    {
+      "path": "checkpoints/checkpoint-1/COMPLETE.json",
+      "bytes": 236,
+      "sha256": "1c95df4209dbd803a9fc53a63a3ef4926b8be5b225836e16691d122b85fd04e4"
+    },
+    {
+      "path": "checkpoints/checkpoint-1/adapter_config.json",
+      "bytes": 1160,
+      "sha256": "d473ee819a69685aec7eb5b4b6f9ff0cbf05a4ce0754c07d8dfca56f28e7265b"
+    },
+    {
+      "path": "checkpoints/checkpoint-1/amp_progress.json",
+      "bytes": 84,
+      "sha256": "0f91e6d2dfa8094aebbee674679b3fdfe65943be7ca6f8ac2ef52a4b82c59192"
+    },
+    {
+      "path": "checkpoints/checkpoint-1/checkpoint_manifest.json",
+      "bytes": 1075,
+      "sha256": "b31cee547bb92d3fbbd80bd57d5d2abba61bffd2645234caf6d2ef457565fb0b"
+    },
+    {
+      "path": "checkpoints/checkpoint-1/trainer_state.json",
+      "bytes": 919,
+      "sha256": "285d93ca31e59244ea578bfb99dea80bdf32d3c1be9a109d96633043a37a317e"
+    },
+    {
+      "path": "checkpoints/checkpoint-2/COMPLETE.json",
+      "bytes": 236,
+      "sha256": "66eef4fce8017f008b8f9811b33fc3e909fc46a27b66a5118d240928438fee33"
+    },
+    {
+      "path": "checkpoints/checkpoint-2/adapter_config.json",
+      "bytes": 1160,
+      "sha256": "4d8fdb5eb75b4781eb81ca460009bb6d7a5e07ebd79e3580d1366cacc8b35a13"
+    },
+    {
+      "path": "checkpoints/checkpoint-2/amp_progress.json",
+      "bytes": 91,
+      "sha256": "06d27c49a66c0accca33fc5e328833c28426ba2d0aa52cf726240cc39eb72eb1"
+    },
+    {
+      "path": "checkpoints/checkpoint-2/checkpoint_manifest.json",
+      "bytes": 1075,
+      "sha256": "41b02ebbb280ca3764ac9821395c038a76cbf4d932cde9cea9d87b84c0bf596a"
+    },
+    {
+      "path": "checkpoints/checkpoint-2/trainer_state.json",
+      "bytes": 1069,
+      "sha256": "4db1b862bf5064e5d8a0b88541f597a7650520138bbcb591f4a3b19e9363077c"
+    },
+    {
+      "path": "comparison.json",
+      "bytes": 563,
+      "sha256": "c00de2bf825771d47b9fd082ffd5f8e60564a43042f39fec4a7967eb52d27e1c"
+    },
+    {
+      "path": "metrics/adapted.json",
+      "bytes": 294,
+      "sha256": "df9f57a7f75925229d82baaf543de13d59b9458e849e49918194b4c9dc4d0a82"
+    },
+    {
+      "path": "metrics/base.json",
+      "bytes": 291,
+      "sha256": "a1e83d1092eecc298935a0d37545aa4642c3b04ca90fd5a2192fd4616fcf920f"
+    },
+    {
+      "path": "metrics/training.json",
+      "bytes": 853,
+      "sha256": "91c152b1878cbb8e5aaf2abced794a404bcebaa8d05d7847fdc817298b359bca"
+    },
+    {
+      "path": "predictions/adapted.jsonl",
+      "bytes": 1799,
+      "sha256": "17e079b0c90cb137dd3822c660abc85a3cc093e45030451bc7f26a6054271154"
+    },
+    {
+      "path": "predictions/base.jsonl",
+      "bytes": 1782,
+      "sha256": "4f9fd3385795b62d2a6e4f0a582771b9552e07401dcf0527524e7fa190673974"
+    },
+    {
+      "path": "receipts/smoke-first-process.json",
+      "bytes": 869,
+      "sha256": "89ca648350067842edb4f7bfcb9cb04f7c2425bdbccd381fe05270ba6efc2955"
+    },
+    {
+      "path": "receipts/smoke-resume-process.json",
+      "bytes": 1668,
+      "sha256": "87bf767eb3e02c1ff6c37adcc28fcf8f366f9665d18072b354b550ac91781fbd"
+    },
+    {
+      "path": "run_config.json",
+      "bytes": 1922,
+      "sha256": "8fb59f322e4c62d029ba0e9d2036a6787bad92799736a4262654a68a7dd1e405"
+    },
+    {
+      "path": "run_state.json",
+      "bytes": 182,
+      "sha256": "70a9a24e9daebb99da05329ad8f53f03f4ff19a9b4924b6b041857806fbdc31a"
+    },
+    {
+      "path": "smoke_receipt.json",
+      "bytes": 4326,
+      "sha256": "736ed44fc4300ca3b2a69fef526991660afa122d79b5c86a12fe0f33f8e6d96e"
+    }
+  ]
+}

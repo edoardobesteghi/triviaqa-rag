@@ -1,0 +1,433 @@
+{
+  "attempted_boundaries": 2,
+  "binary_files_absent_from_compact_export": [
+    "checkpoints/checkpoint-1/adapter_model.safetensors",
+    "checkpoints/checkpoint-1/optimizer.pt",
+    "checkpoints/checkpoint-1/rng_state.pth",
+    "checkpoints/checkpoint-1/scaler.pt",
+    "checkpoints/checkpoint-1/scheduler.pt",
+    "checkpoints/checkpoint-1/training_args.bin",
+    "checkpoints/checkpoint-2/adapter_model.safetensors",
+    "checkpoints/checkpoint-2/optimizer.pt",
+    "checkpoints/checkpoint-2/rng_state.pth",
+    "checkpoints/checkpoint-2/scaler.pt",
+    "checkpoints/checkpoint-2/scheduler.pt",
+    "checkpoints/checkpoint-2/training_args.bin",
+    "run:adapter/adapter_model.safetensors",
+    "run:input/triviaqa_colab_bundle.zip"
+  ],
+  "bundle_sha256": "c0e58388878d3e846d23d554c25ddefadd33a8d54a9cb9171259e49c34b918e9",
+  "claims": {
+    "attested_binary_hashes_available": true,
+    "binary_checkpoint_files_independently_rehashed": false,
+    "five_question_smoke_is_software_test_only": true,
+    "fresh_process_checkpoint_resume_verified": true,
+    "hundred_question_pilot_development_evidence": false,
+    "independent_scaler_state_equality_verified": false,
+    "model_config_hash_independently_verified": false,
+    "native_t4_integration_verified": true,
+    "vm_browser_drive_reconnection_exercised": false
+  },
+  "export_manifest": {
+    "files": [
+      {
+        "bytes": 1258,
+        "path": "RUN_COMPLETE.json",
+        "sha256": "864e7fd4edac6ed0a299cff1e4bf27f24965adc645b918e8b4abbea2f1af0570"
+      },
+      {
+        "bytes": 1160,
+        "path": "adapter/adapter_config.json",
+        "sha256": "4d8fdb5eb75b4781eb81ca460009bb6d7a5e07ebd79e3580d1366cacc8b35a13"
+      },
+      {
+        "bytes": 434,
+        "path": "adapter_manifest.json",
+        "sha256": "99351e72075c88113b424a3d17ba8321218900805e0a0736f3eaa6294eab4f81"
+      },
+      {
+        "bytes": 447,
+        "path": "checkpoint_recovery.json",
+        "sha256": "db2becf4ad8177d9eb5f6bcac1fe28dbb0f79fbb72de9b312f1b86502c8e435a"
+      },
+      {
+        "bytes": 236,
+        "path": "checkpoints/checkpoint-1/COMPLETE.json",
+        "sha256": "1c95df4209dbd803a9fc53a63a3ef4926b8be5b225836e16691d122b85fd04e4"
+      },
+      {
+        "bytes": 1160,
+        "path": "checkpoints/checkpoint-1/adapter_config.json",
+        "sha256": "d473ee819a69685aec7eb5b4b6f9ff0cbf05a4ce0754c07d8dfca56f28e7265b"
+      },
+      {
+        "bytes": 84,
+        "path": "checkpoints/checkpoint-1/amp_progress.json",
+        "sha256": "0f91e6d2dfa8094aebbee674679b3fdfe65943be7ca6f8ac2ef52a4b82c59192"
+      },
+      {
+        "bytes": 1075,
+        "path": "checkpoints/checkpoint-1/checkpoint_manifest.json",
+        "sha256": "b31cee547bb92d3fbbd80bd57d5d2abba61bffd2645234caf6d2ef457565fb0b"
+      },
+      {
+        "bytes": 919,
+        "path": "checkpoints/checkpoint-1/trainer_state.json",
+        "sha256": "285d93ca31e59244ea578bfb99dea80bdf32d3c1be9a109d96633043a37a317e"
+      },
+      {
+        "bytes": 236,
+        "path": "checkpoints/checkpoint-2/COMPLETE.json",
+        "sha256": "66eef4fce8017f008b8f9811b33fc3e909fc46a27b66a5118d240928438fee33"
+      },
+      {
+        "bytes": 1160,
+        "path": "checkpoints/checkpoint-2/adapter_config.json",
+        "sha256": "4d8fdb5eb75b4781eb81ca460009bb6d7a5e07ebd79e3580d1366cacc8b35a13"
+      },
+      {
+        "bytes": 91,
+        "path": "checkpoints/checkpoint-2/amp_progress.json",
+        "sha256": "06d27c49a66c0accca33fc5e328833c28426ba2d0aa52cf726240cc39eb72eb1"
+      },
+      {
+        "bytes": 1075,
+        "path": "checkpoints/checkpoint-2/checkpoint_manifest.json",
+        "sha256": "41b02ebbb280ca3764ac9821395c038a76cbf4d932cde9cea9d87b84c0bf596a"
+      },
+      {
+        "bytes": 1069,
+        "path": "checkpoints/checkpoint-2/trainer_state.json",
+        "sha256": "4db1b862bf5064e5d8a0b88541f597a7650520138bbcb591f4a3b19e9363077c"
+      },
+      {
+        "bytes": 563,
+        "path": "comparison.json",
+        "sha256": "c00de2bf825771d47b9fd082ffd5f8e60564a43042f39fec4a7967eb52d27e1c"
+      },
+      {
+        "bytes": 294,
+        "path": "metrics/adapted.json",
+        "sha256": "df9f57a7f75925229d82baaf543de13d59b9458e849e49918194b4c9dc4d0a82"
+      },
+      {
+        "bytes": 291,
+        "path": "metrics/base.json",
+        "sha256": "a1e83d1092eecc298935a0d37545aa4642c3b04ca90fd5a2192fd4616fcf920f"
+      },
+      {
+        "bytes": 853,
+        "path": "metrics/training.json",
+        "sha256": "91c152b1878cbb8e5aaf2abced794a404bcebaa8d05d7847fdc817298b359bca"
+      },
+      {
+        "bytes": 1799,
+        "path": "predictions/adapted.jsonl",
+        "sha256": "17e079b0c90cb137dd3822c660abc85a3cc093e45030451bc7f26a6054271154"
+      },
+      {
+        "bytes": 1782,
+        "path": "predictions/base.jsonl",
+        "sha256": "4f9fd3385795b62d2a6e4f0a582771b9552e07401dcf0527524e7fa190673974"
+      },
+      {
+        "bytes": 869,
+        "path": "receipts/smoke-first-process.json",
+        "sha256": "89ca648350067842edb4f7bfcb9cb04f7c2425bdbccd381fe05270ba6efc2955"
+      },
+      {
+        "bytes": 1668,
+        "path": "receipts/smoke-resume-process.json",
+        "sha256": "87bf767eb3e02c1ff6c37adcc28fcf8f366f9665d18072b354b550ac91781fbd"
+      },
+      {
+        "bytes": 1922,
+        "path": "run_config.json",
+        "sha256": "8fb59f322e4c62d029ba0e9d2036a6787bad92799736a4262654a68a7dd1e405"
+      },
+      {
+        "bytes": 182,
+        "path": "run_state.json",
+        "sha256": "70a9a24e9daebb99da05329ad8f53f03f4ff19a9b4924b6b041857806fbdc31a"
+      },
+      {
+        "bytes": 4326,
+        "path": "smoke_receipt.json",
+        "sha256": "736ed44fc4300ca3b2a69fef526991660afa122d79b5c86a12fe0f33f8e6d96e"
+      }
+    ],
+    "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+    "run_name": "qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+    "scope": "JSON evidence only; binary weights stay on Drive"
+  },
+  "export_manifest_sha256": "21d458ec71d7e496943599bded07327481e5cb62af798dd1467c47932cce49cc",
+  "files_absent_from_compact_export": [
+    "checkpoints/checkpoint-1/adapter_model.safetensors",
+    "checkpoints/checkpoint-1/optimizer.pt",
+    "checkpoints/checkpoint-1/rng_state.pth",
+    "checkpoints/checkpoint-1/scaler.pt",
+    "checkpoints/checkpoint-1/scheduler.pt",
+    "checkpoints/checkpoint-1/training_args.bin",
+    "checkpoints/checkpoint-2/adapter_model.safetensors",
+    "checkpoints/checkpoint-2/optimizer.pt",
+    "checkpoints/checkpoint-2/rng_state.pth",
+    "checkpoints/checkpoint-2/scaler.pt",
+    "checkpoints/checkpoint-2/scheduler.pt",
+    "checkpoints/checkpoint-2/training_args.bin",
+    "run:adapter/adapter_model.safetensors",
+    "run:input/triviaqa_colab_bundle.zip"
+  ],
+  "final_checkpoint_step": 2,
+  "metrics": {
+    "adapted": {
+      "common": 5,
+      "denominator": 5,
+      "exact_match": 60.0,
+      "f1": 70.0,
+      "gold_len": 5,
+      "pred_len": 5
+    },
+    "base": {
+      "common": 5,
+      "denominator": 5,
+      "exact_match": 60.0,
+      "f1": 70.0,
+      "gold_len": 5,
+      "pred_len": 5
+    },
+    "changed_predictions": 1,
+    "delta": {
+      "exact_match": 0.0,
+      "f1": 0.0
+    },
+    "paired_transitions": {
+      "both_correct": 3,
+      "both_incorrect": 2,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "profile": "smoke",
+  "questions": 5,
+  "raw_files": [
+    "raw/RUN_COMPLETE.json",
+    "raw/adapter/adapter_config.json",
+    "raw/adapter_manifest.json",
+    "raw/checkpoint_recovery.json",
+    "raw/checkpoints/checkpoint-1/COMPLETE.json",
+    "raw/checkpoints/checkpoint-1/adapter_config.json",
+    "raw/checkpoints/checkpoint-1/amp_progress.json",
+    "raw/checkpoints/checkpoint-1/checkpoint_manifest.json",
+    "raw/checkpoints/checkpoint-1/trainer_state.json",
+    "raw/checkpoints/checkpoint-2/COMPLETE.json",
+    "raw/checkpoints/checkpoint-2/adapter_config.json",
+    "raw/checkpoints/checkpoint-2/amp_progress.json",
+    "raw/checkpoints/checkpoint-2/checkpoint_manifest.json",
+    "raw/checkpoints/checkpoint-2/trainer_state.json",
+    "raw/comparison.json",
+    "raw/export_manifest.json",
+    "raw/metrics/adapted.json",
+    "raw/metrics/base.json",
+    "raw/metrics/training.json",
+    "raw/predictions/adapted.jsonl",
+    "raw/predictions/base.jsonl",
+    "raw/receipts/smoke-first-process.json",
+    "raw/receipts/smoke-resume-process.json",
+    "raw/run_config.json",
+    "raw/run_state.json",
+    "raw/smoke_receipt.json"
+  ],
+  "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+  "run_name": "qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+  "runtime": {
+    "compute_capability": [
+      7,
+      5
+    ],
+    "cuda": "13.0",
+    "free_gib": 14.344,
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "total_gib": 14.563
+  },
+  "schema_version": 1,
+  "skipped_updates": 0,
+  "smoke_receipts": {
+    "aggregate": {
+      "artifacts_verified": [
+        "run_config.json",
+        "input/triviaqa_colab_bundle.zip",
+        "metrics/training.json",
+        "metrics/base.json",
+        "metrics/adapted.json",
+        "predictions/base.jsonl",
+        "predictions/adapted.jsonl",
+        "adapter/adapter_config.json",
+        "adapter/adapter_model.safetensors",
+        "adapter_manifest.json",
+        "comparison.json"
+      ],
+      "checkpoint_selection": {
+        "action": "completed_run",
+        "rejected": [],
+        "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-2",
+        "selected_step": 2
+      },
+      "comparison": {
+        "adapted": {
+          "exact_match": 60.0,
+          "f1": 70.0
+        },
+        "arm": "natural_noisy",
+        "base": {
+          "exact_match": 60.0,
+          "f1": 70.0
+        },
+        "changed_predictions": 1,
+        "completed_at_utc": "2026-11-08T00:45:32Z",
+        "delta": {
+          "exact_match": 0.0,
+          "f1": 0.0
+        },
+        "development_only": true,
+        "model": "Qwen/Qwen3-4B-Instruct-2507",
+        "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "profile": "smoke",
+        "questions": 5,
+        "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+        "status": "complete"
+      },
+      "first_process": {
+        "artifact_paths": [
+          "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1"
+        ],
+        "checkpoint_selection": {
+          "action": "new_checkpoint_verified",
+          "initial_recovery": {
+            "action": "start_step_0",
+            "rejected": [],
+            "selected_path": null,
+            "selected_step": null
+          },
+          "rejected": [],
+          "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+          "selected_step": 1
+        },
+        "end_step": 1,
+        "resumed_from": null,
+        "run_dir": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+        "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+        "skipped_updates": 0,
+        "start_step": 0,
+        "status": "checkpointed_stop",
+        "successful_updates": 1
+      },
+      "kind": "Colab T4 two-process checkpoint/evaluation smoke",
+      "receipt_revalidated_against_artifacts": true,
+      "resume_process": {
+        "artifact_paths": [
+          "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-2",
+          "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/predictions/base.jsonl",
+          "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/predictions/adapted.jsonl",
+          "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/metrics/base.json",
+          "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/metrics/adapted.json",
+          "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/comparison.json"
+        ],
+        "checkpoint_selection": {
+          "action": "new_checkpoint_verified",
+          "initial_recovery": {
+            "action": "resume_step_1",
+            "rejected": [],
+            "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+            "selected_step": 1
+          },
+          "rejected": [],
+          "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-2",
+          "selected_step": 2
+        },
+        "completed_at_utc": "2026-11-08T00:45:32Z",
+        "end_step": 2,
+        "resumed_from": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+        "run_dir": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+        "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+        "skipped_updates": 0,
+        "start_step": 1,
+        "status": "complete",
+        "successful_updates": 2
+      },
+      "run_dir": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+      "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+      "status": "complete",
+      "training_progress": {
+        "skipped_updates": 0,
+        "successful_updates": 2
+      }
+    },
+    "first": {
+      "artifact_paths": [
+        "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1"
+      ],
+      "checkpoint_selection": {
+        "action": "new_checkpoint_verified",
+        "initial_recovery": {
+          "action": "start_step_0",
+          "rejected": [],
+          "selected_path": null,
+          "selected_step": null
+        },
+        "rejected": [],
+        "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+        "selected_step": 1
+      },
+      "end_step": 1,
+      "resumed_from": null,
+      "run_dir": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+      "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+      "skipped_updates": 0,
+      "start_step": 0,
+      "status": "checkpointed_stop",
+      "successful_updates": 1
+    },
+    "resumed": {
+      "artifact_paths": [
+        "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-2",
+        "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/predictions/base.jsonl",
+        "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/predictions/adapted.jsonl",
+        "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/metrics/base.json",
+        "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/metrics/adapted.json",
+        "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/comparison.json"
+      ],
+      "checkpoint_selection": {
+        "action": "new_checkpoint_verified",
+        "initial_recovery": {
+          "action": "resume_step_1",
+          "rejected": [],
+          "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+          "selected_step": 1
+        },
+        "rejected": [],
+        "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-2",
+        "selected_step": 2
+      },
+      "completed_at_utc": "2026-11-08T00:45:32Z",
+      "end_step": 2,
+      "resumed_from": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+      "run_dir": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+      "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+      "skipped_updates": 0,
+      "start_step": 1,
+      "status": "complete",
+      "successful_updates": 2
+    }
+  },
+  "source_archive": {
+    "bytes": 15353,
+    "name": "qwen3-4b-instruct-2507-nf4-fp16-smoke-v1-results.zip",
+    "sha256": "58135cc33c8556fc27bb2c2fba05b54aa0bb42ecb2d4ade557972e11013f2de5"
+  },
+  "status": "passed",
+  "successful_updates": 2,
+  "warnings": []
+}

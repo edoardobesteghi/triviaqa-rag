@@ -38,6 +38,19 @@ validation[0:100]. Its
 Trainer checkpoints, mandatory Drive persistence, the first recovery test,
 separate smoke/pilot fingerprints, and current T4 validation limits.
 
+A real Tesla T4 smoke completed on 8 November 2026. The audited compact export
+contains the original step 0-to-1 and fresh-process step 1-to-2 receipts, two
+successful updates, zero skipped updates, and final checkpoint step 2. The
+five-question base/adapted EM/F1 was 60.0/70.0 in both conditions, with one
+changed prediction. This is software-integration evidence only. The
+[smoke audit](../results/colab-2026-11-08/smoke/audit.md) also records that
+checkpoint binaries stayed on Drive and were not independently rehashed.
+
+The existing shared CLI started the separate natural-noisy pilot: 1,000
+training rows, 125 attempted boundaries, accumulation 8, and the same 100
+development prompts for both base and adapted models. No pilot result is
+recorded until its compact export finishes and passes the same audit.
+
 The user reported an interrupted development pilot restored to a 20-step
 checkpoint. Its summary gives base EM/F1 57.0/66.4655 and adapted
 59.0/67.5714 on 100 exposed development questions, with 47 changed predictions.
@@ -47,9 +60,9 @@ or proof that the corrected notebook has completed end to end.
 
 ## Remaining work, in order
 
-1. Execute the first T4/Drive recovery smoke, then run or recover compatible
-   native pilot checkpoints and audit the complete export. Establish the exact
-   retained checkpoint, settings and matched before/after predictions.
+1. Retrieve the completed 1,000-row T4 pilot export and audit it,
+   including successful versus skipped attempts and matched before/after
+   predictions.
 2. Decide the final experimental comparison using development data. Audit the
    exposure of proposed confirmation IDs before calling any subset untouched.
 3. Align reproduction instructions and experiment versions, retaining historical

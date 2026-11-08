@@ -1,0 +1,25 @@
+{
+  "artifact_paths": [
+    "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1"
+  ],
+  "checkpoint_selection": {
+    "action": "new_checkpoint_verified",
+    "initial_recovery": {
+      "action": "start_step_0",
+      "rejected": [],
+      "selected_path": null,
+      "selected_step": null
+    },
+    "rejected": [],
+    "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+    "selected_step": 1
+  },
+  "end_step": 1,
+  "resumed_from": null,
+  "run_dir": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+  "run_fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+  "skipped_updates": 0,
+  "start_step": 0,
+  "status": "checkpointed_stop",
+  "successful_updates": 1
+}

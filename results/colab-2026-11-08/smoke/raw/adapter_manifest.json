@@ -1,0 +1,7 @@
+{
+  "adapter_config_sha256": "4d8fdb5eb75b4781eb81ca460009bb6d7a5e07ebd79e3580d1366cacc8b35a13",
+  "adapter_model_sha256": "7cbfdb146e472b722af168e1d2ad65ace9d27df4d87ba19666dbc67738db3919",
+  "fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+  "source_checkpoint": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-2",
+  "tensor_count": 504
+}

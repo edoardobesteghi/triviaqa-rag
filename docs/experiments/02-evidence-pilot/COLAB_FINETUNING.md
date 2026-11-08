@@ -13,12 +13,16 @@ An earlier custom `checkpoint.pt` is a different format and is not resumed by
 this workflow. Keep old runs for history; start the new smoke or pilot with its
 own run name.
 
-Status at the corrected implementation checkpoint: output-free notebook and
-portable runner complete; local CPU Trainer/PEFT stop/resume proof passed;
-static, completed-run inventory, checkpoint-corruption, fallback, retention,
-config-mismatch, stale-receipt, missing-receipt retry, notebook bootstrap,
-Drive-containment, bundle, tokenizer, masking and scorer checks pass. A real
-T4/Drive execution has not yet been performed and remains required.
+Status at the 8 November 2026 audit checkpoint: the real Tesla T4 two-process
+smoke completed and passed local import. The original receipts retain
+step 0-to-1 followed by fresh-process step 1-to-2, with two successful updates
+and zero skipped updates. The compact JSON export passed manifest, fingerprint,
+prediction, official-scorer and checkpoint-accounting checks. See the
+[audited smoke](../../../results/colab-2026-11-08/smoke/audit.md).
+
+The started natural-noisy pilot is separate: 1,000 rows, 125 attempted
+boundaries, accumulation 8, and 100 development prompts. No pilot result is
+recorded here until its export completes and passes the same audit.
 
 The user-reported earlier 20-step development result remains preliminary:
 base EM/F1 57.0/66.4655 and adapted 59.0/67.5714 on 100 already-exposed
@@ -223,7 +227,7 @@ Drive containment, exact run-dir routing, completed-run artifact reentry,
 stale-receipt rejection, stop-boundary retry, notebook syntax/output-free status,
 and portable bundle consistency.
 
-Not verified locally:
+Still not independently verified locally:
 
 - Qwen3-4B NF4 weights, T4 memory fit, and real forward/backward;
 - FP16 GradScaler creation and native scaler restoration on CUDA;
@@ -231,8 +235,11 @@ Not verified locally:
 - real five- or 100-question generation;
 - actual development EM/F1 for this workflow.
 
-Those checks must be reported from a completed Colab export. Do not describe a
-CPU test or smoke software test as T4 recovery or accuracy evidence.
+The compact T4 smoke verifies the real integration path and original two-process
+receipts. Its checkpoint binaries stayed on Drive, so their recorded hashes were
+not rehashed locally. It did not independently compare restored scaler values or
+delete and reconnect a VM. Do not describe the five-question smoke as accuracy
+evidence, and do not infer the pending 100-question pilot result.
 
 ## Verified references
 

@@ -1,0 +1,12 @@
+{
+  "action": "new_checkpoint_verified",
+  "initial_recovery": {
+    "action": "resume_step_1",
+    "rejected": [],
+    "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-1",
+    "selected_step": 1
+  },
+  "rejected": [],
+  "selected_path": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-smoke-v1/checkpoints/checkpoint-2",
+  "selected_step": 2
+}

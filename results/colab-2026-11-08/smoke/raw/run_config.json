@@ -1,0 +1,53 @@
+{
+  "created_at_utc": "2026-11-08T00:41:37Z",
+  "fingerprint": "65b8671278344ad64e28b8d41296467584a338f7b23fa9a004b509762d92eea0",
+  "fingerprint_inputs": {
+    "arm": "natural_noisy",
+    "bundle_sha256": "c0e58388878d3e846d23d554c25ddefadd33a8d54a9cb9171259e49c34b918e9",
+    "model_config_sha256": "424a2b44f02fd4e4c6b01ff44e33f6bab6957c7747da72241a6554b11c06a19e",
+    "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "package_versions": {
+      "accelerate": "1.15.0",
+      "bitsandbytes": "0.50.2",
+      "peft": "0.20.0",
+      "safetensors": "0.8.0",
+      "transformers": "5.22.1"
+    },
+    "prompt_set_sha256": "85e3118a3f1bade30a5b566e0d95651bd8f73ab77c4571c1c4258472dedc6111",
+    "protocol_sha256": "51dfefcc09060147f888fe453f05e5dcbc16781778e6cee9420d6e2308a5fe75",
+    "run_name": "qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+    "schema_version": 1,
+    "seed": 42,
+    "settings": {
+      "eval_questions": 5,
+      "fp16": true,
+      "gradient_accumulation": 1,
+      "greedy_decoding": true,
+      "ignore_data_skip": false,
+      "learning_rate": 0.0002,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "lora_rank": 16,
+      "max_new_tokens": 24,
+      "max_steps": 2,
+      "microbatch_size": 1,
+      "minimum_successful_updates": 2,
+      "native_save_total_limit": null,
+      "optimizer": "adamw_torch",
+      "profile": "smoke",
+      "quantization": "nf4_double_quant",
+      "run_name": "qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+      "save_every": 1,
+      "save_only_model": false,
+      "scheduler": "constant",
+      "selected_train_examples": 2,
+      "sequence_budget": 1536,
+      "train_examples": 2
+    },
+    "train_ids_sha256": "bfb6db57d3c5ba1965c3fba3baae1d148b84932576dab7c8a665b90dad5feddf"
+  },
+  "profile": "smoke",
+  "run_name": "qwen3-4b-instruct-2507-nf4-fp16-smoke-v1",
+  "schema_version": 1
+}

@@ -1,0 +1,39 @@
+{
+  "numeric_rows_checked": 15,
+  "poster": {
+    "height_mm": 841.0010555555556,
+    "height_points": 2383.94,
+    "pages": 1,
+    "previews": [
+      "/Users/edoardobesteghi/Desktop/NLP/triviaqa-rag/output/pdf/previews/poster-page-1.png"
+    ],
+    "sha256": "b5bc6bf505d834e9e30974cbf2949257b3cb165bc4b4e6ddbb7ebd091483df59",
+    "width_mm": 594.0001666666667,
+    "width_points": 1683.78
+  },
+  "report": {
+    "completed_analysis_sha256": "f8d8d3dfa6a847837233154f81f8a62c4b1e15fee2076232c1dbb38b6d31ae32",
+    "height_mm": 279.4,
+    "height_points": 792.0,
+    "pages": 6,
+    "previews": [
+      "/Users/edoardobesteghi/Desktop/NLP/triviaqa-rag/docs/agent-work/report-analysis-completion/qa-renders/report-page-1.png",
+      "/Users/edoardobesteghi/Desktop/NLP/triviaqa-rag/docs/agent-work/report-analysis-completion/qa-renders/report-page-2.png",
+      "/Users/edoardobesteghi/Desktop/NLP/triviaqa-rag/docs/agent-work/report-analysis-completion/qa-renders/report-page-3.png",
+      "/Users/edoardobesteghi/Desktop/NLP/triviaqa-rag/docs/agent-work/report-analysis-completion/qa-renders/report-page-4.png",
+      "/Users/edoardobesteghi/Desktop/NLP/triviaqa-rag/docs/agent-work/report-analysis-completion/qa-renders/report-page-5.png",
+      "/Users/edoardobesteghi/Desktop/NLP/triviaqa-rag/docs/agent-work/report-analysis-completion/qa-renders/report-page-6.png"
+    ],
+    "sha256": "d3ab7e2682de0fc220e5633f8c310fdddfab1c6addca66ecc03748fd866d7bf9",
+    "width_mm": 215.89999999999998,
+    "width_points": 612.0
+  },
+  "sources": {
+    "poster_sha256": "a4b5059f559b1aa3b147ab662f0ab8c5085b0900b22d54474ca7ab7c44e0fa73",
+    "presentation_notes_sha256": "882f4dc421217a5856f02db286fdf410f92dcc2b62912f9a7667359f4d653fb0",
+    "report_sha256": "5cc33b74100b7add88cd420dc150f727b0cfd01ab82ad57a21e71af304f9eb97",
+    "reproduction_guide_sha256": "bc6d67d6fb3d822cb2ea3c497d60de7ef79c7e14be00a074e0d02e32711c0827"
+  },
+  "status": "passed",
+  "visual_qa": "All report and poster pages were rendered to PNG and inspected. No clipping, overlap, blank page, or missing plot was observed in the final renders."
+}

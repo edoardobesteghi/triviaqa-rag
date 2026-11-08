@@ -47,9 +47,14 @@ comparable with the 318-question, different-model baseline above. The current
 native Transformers `Trainer` checkpoint workflow, mandatory Drive persistence,
 a two-process stop/resume smoke, and separate smoke/pilot run names. See the
 [run guide](docs/experiments/02-evidence-pilot/COLAB_FINETUNING.md).
-A fresh end-to-end run of this version remains pending.
+A real Tesla T4 two-process smoke now passes. The audit verifies step 0-to-1,
+fresh-process step 1-to-2, two successful updates, zero skipped updates and the
+saved JSON evidence. Its five-question base/adapted EM/F1 is 60.0/70.0 in both
+conditions, a software integration result reported for provenance rather than
+accuracy. See the [audited smoke](results/colab-2026-11-08/smoke/audit.md).
+The separate 1,000-row, 125-boundary pilot was started; its complete export and audit remain pending.
 
-**Next:** execute and audit the resumable T4/Drive run, then decide the final
+**Next:** retrieve and audit the complete 1,000-row pilot export, then decide the final
 Colab comparison and reorganize the final report
 around the verified experimental story. Decision-model/Kev work is deferred.
 The 318 test questions have already been evaluated; any later reuse must be
