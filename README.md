@@ -1,16 +1,33 @@
-# TriviaQA RAG — Experiment 1: local inference baseline
+# TriviaQA RAG
 
-This project provides a reproducible first experiment on TriviaQA:
-BM25 retrieval over each question's evidence documents, followed by a comparison
-of `closed_book`, `rag`, and `oracle` using the same local MLX generator.
-The notebook `notebooks/01_triviaqa_rag_it.ipynb` is the educational entry point;
-the `triviaqa_rag` package contains the executable implementation.
+An ATNLP project by Edoardo Besteghi and Luka Sagolj: BM25 retrieval over
+TriviaQA evidence documents, local generator baselines, and Qwen3 QLoRA
+fine-tuning on Colab. Each experiment preserves its data, settings and results.
 
-## Project stage
+## Current status — 8 November 2026
 
-**Experiment 1 is a completed local inference baseline, not the final optimized system.**
-All experiments in Experiment 1 ran on Apple Silicon using MLX and 4-bit models,
-without training. The separate Colab Qwen3 fine-tuning pilot is described below.
+**Latest completed experiment:** Qwen3-4B QLoRA on 1,000 training examples,
+with 125 successful updates and zero AMP skips. On 100 development questions,
+EM improved from **57.00 to 63.00** and F1 from **66.47 to 71.00**.
+These development questions were already exposed; this is not the final
+318-question evaluation of the adapted Qwen3 model.
+
+| Stage | Status | Evaluation |
+|---|---|---|
+| Experiment 1: local inference baseline | Completed | Two models, three conditions, all 318 course-test questions |
+| Experiment 2: Colab Qwen3 fine-tuning | Completed development run | Base versus adapted model on 100 development questions |
+| Larger training and final Qwen3 comparison | Training budget under discussion; not started | Planned matched base/adapted comparison; no results yet |
+
+Start with the [Colab notebook](notebooks/02_colab_qlora_resumable.ipynb),
+[run guide](docs/experiments/02-evidence-pilot/COLAB_FINETUNING.md),
+[verified Colab results](results/colab-2026-11-08/README.md), and
+[project status](docs/PROJECT_STATUS.md).
+
+## Experiment 1 — local inference baseline
+
+The local baseline compares `closed_book`, `rag`, and `oracle` on Apple Silicon
+using MLX and 4-bit models, without training. The educational entry point is
+`notebooks/01_triviaqa_rag_it.ipynb`; `triviaqa_rag` contains the implementation.
 
 Start with the [Experiment 1 record](docs/experiments/01-local-baseline.md),
 [full test analysis](docs/analysis/final-test-318.md), and
@@ -37,7 +54,9 @@ Recall@1/5/10 comparisons and QA accuracy/F1 conditional on alias occurrence in
 the supplied passages. See the [completed analyses](docs/analysis/report-analysis-completion.md).
 The six-page PDF remains an Experiment 1 draft; its ACL layout still needs review.
 
-**Experiment 2: Colab fine-tuning has one audited development result.** The
+## Experiment 2 — Colab Qwen3 fine-tuning
+
+The Colab fine-tuning workflow has one audited development result. The
 current Qwen3-4B workflow completed 125 attempted optimizer boundaries on 1,000
 original training rows with 125 successful updates and zero AMP skips. On the
 same 100 already-exposed development prompts, official TriviaQA EM/F1 changed
@@ -61,8 +80,9 @@ measured development result, full configuration and per-question transitions.
 An earlier interrupted 20-step run reported EM 57.0 to 59.0 and remains
 unaudited historical evidence; it is distinct from this completed run.
 
-**Next:** decide how the audited development result enters the final comparison
-and report. Decision-model/Kev work is deferred.
+**Next:** freeze the larger-training budget and final comparison before
+starting the new run, then integrate its verified findings into the report.
+Decision-model/Kev work is deferred.
 The 318 test questions have already been evaluated; any later reuse must be
 disclosed and must not guide method selection. See [project status](docs/PROJECT_STATUS.md).
 
