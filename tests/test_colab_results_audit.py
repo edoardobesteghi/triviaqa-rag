@@ -693,7 +693,13 @@ def test_persisted_smoke_audit_preserves_evidence_and_claim_boundaries() -> None
     assert audit["claims"]["independent_scaler_state_equality_verified"] is False
     assert audit["claims"]["vm_browser_drive_reconnection_exercised"] is False
     assert audit["binary_files_absent_from_compact_export"]
-    assert not (ROOT / "results/colab-2026-11-08/pilot/audit.json").exists()
+    pilot = json.loads(
+        (ROOT / "results/colab-2026-11-08/pilot/audit.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert pilot["profile"] == "pilot"
+    assert pilot["claims"]["hundred_question_pilot_development_evidence"] is True
 
 
 def test_persisted_smoke_receipts_are_original_and_hash_listed() -> None:

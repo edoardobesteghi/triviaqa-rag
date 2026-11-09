@@ -1,0 +1,101 @@
+{
+  "data_boundary": {
+    "course_test": "verified-wikipedia-dev, 318 questions in order",
+    "pretraining_contamination": "unknown",
+    "training": "original training split only",
+    "validation_reserve_accessed": false
+  },
+  "evaluation": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261108,
+    "comparison_confound": "pilot_1k uses natural top5 BM25 contexts while main_5k uses gold-support/distractor construction; the comparison does not isolate training-set size",
+    "conditions": [
+      "closed_book",
+      "rag",
+      "oracle"
+    ],
+    "course_test_status": "historically inspected and reused; not untouched confirmation",
+    "decoding": "greedy",
+    "maximum_new_tokens": 24,
+    "oracle": "explicitly gold-alias-guided context",
+    "questions": 318,
+    "rag": "query-only BM25 top5; aliases are not used to select passages",
+    "versions": [
+      "base",
+      "pilot_1k",
+      "main_5k"
+    ]
+  },
+  "historical_pilot": {
+    "adapter_config_sha256": "41579ad71d6a8f3e8084ca6147db14ee5294005802b665a33488b44dfe98d33b",
+    "adapter_model_sha256": "a78ea5a8eb1d67ca29df65fae0c41910c97e26212e45b79b72a5466ef7e4b503",
+    "run_fingerprint": "d8da302fe29fee5db17835dc4f68195662ca06960b51f16378e249af015bf17f",
+    "run_name": "qwen3-4b-instruct-2507-nf4-fp16-pilot-v1",
+    "training_context": "historical natural top5 BM25 contexts"
+  },
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "package_pins": {
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.20.0",
+    "safetensors": "0.8.0",
+    "transformers": "5.22.1"
+  },
+  "protocol_version": "triviaqa-qwen3-main-5000-v1",
+  "schema_version": 1,
+  "scorer": {
+    "file": "evaluation/triviaqa_evaluation.py",
+    "repo": "https://github.com/mandarjoshi90/triviaqa",
+    "revision": "51b53595131828a00a1fed09cca9c87f512090e2",
+    "sha256": "51785a3bc2e02a8f1ebf9db3aa18834c6a5daa5089ee5d435c99e0babf4be682"
+  },
+  "tokenizer": {
+    "files": {
+      "SOURCE.json": "90e0f5857fa5798965cb3faf91dc61b1e984de63d317189d7be16a7adff7a83f",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "repo_id": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554"
+  },
+  "training": {
+    "epochs": 1,
+    "fp16": true,
+    "gradient_accumulation": 8,
+    "learning_rate": 0.0002,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_rank": 16,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "max_steps": 625,
+    "microbatch_size": 1,
+    "optimizer": "adamw_torch",
+    "quantization": "nf4_double_quant",
+    "rows": 5000,
+    "save_every": 5,
+    "schedule": "constant",
+    "seed": 42,
+    "sequence_budget": 1536
+  },
+  "training_context": {
+    "distractor_policy": "highest-ranked distinct alias-negative BM25 chunks; drop lowest-priority distractors first for token fit",
+    "interpretation": "lexical alias presence is not human-verified sufficiency or irrelevance; this is not RAFT rationale training",
+    "max_distractors": 4,
+    "minimum_distractors": 1,
+    "minimum_support": 1,
+    "name": "gold_support_with_bm25_distractors",
+    "support_position": "deterministic from question ID and seed after token fitting",
+    "support_selection": "training-only highest-ranked normalized official-alias hit"
+  }
+}

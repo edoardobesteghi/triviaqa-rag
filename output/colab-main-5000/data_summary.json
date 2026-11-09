@@ -1,0 +1,34 @@
+{
+  "answer_label_tokens_max": 38,
+  "answer_label_tokens_min": 2,
+  "course_test_conditions": [
+    "closed_book",
+    "rag",
+    "oracle"
+  ],
+  "course_test_prompt_rows": 954,
+  "course_test_questions": 318,
+  "distractor_count_distribution": {
+    "1": 120,
+    "2": 109,
+    "3": 146,
+    "4": 4625
+  },
+  "evaluation_versions": [
+    "base",
+    "pilot_1k",
+    "main_5k"
+  ],
+  "expected_evaluation_rows": 2862,
+  "input_tokens_max": 1533,
+  "input_tokens_min": 398,
+  "support_position_distribution": {
+    "1": 1035,
+    "2": 1063,
+    "3": 1037,
+    "4": 978,
+    "5": 887
+  },
+  "training_questions": 5000,
+  "training_source_documents": 6091
+}

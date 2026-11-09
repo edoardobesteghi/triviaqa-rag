@@ -1,0 +1,9 @@
+{
+  "archive_bytes": 2665779500,
+  "archive_path_name": "triviaqa-rc.tar.gz",
+  "archive_sha256": "ef94fac6db0541e5bb5b27020d067a8b13b1c1ffc52717e836832e02aaed87b9",
+  "split_manifest_sha256": "55b3590b7dc616888445fb9f1cef6f2423ea02ed86f01e39de6704f8896de682",
+  "test_file_sha256": "d1dd9213a1f2713fba85a1e6ea949df6213e9ad7b56718decee27e4060ce9182",
+  "train_file_sha256": "a7fe9d61cb8787a7f89a3ba116c680c82be210e77ac35e2eb611d3e049ab5059",
+  "validation_file_sha256": "9d9e63242229c05ede0e9442f5abd63f14da43740eac4064ec2ebba8f35e4486"
+}

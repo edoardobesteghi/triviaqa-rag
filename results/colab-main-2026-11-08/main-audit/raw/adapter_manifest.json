@@ -1,0 +1,7 @@
+{
+  "adapter_config_sha256": "108f00c56c58e21675c22df1509af6fbbf09c9ef750e00d551510997b4c2ec64",
+  "adapter_model_sha256": "b0a9f0e4e473f7502e9f67d33297720459421db232f69bce1c08c17171137505",
+  "fingerprint": "d4340ea940683dcde8a39ae7492db3882c451aa6ec7b69f72a40db1c02b676c0",
+  "source_checkpoint": "/kaggle/working/triviaqa-kaggle/qwen3-4b-instruct-2507-nf4-fp16-main-5k-balanced-evidence-v1/checkpoints/checkpoint-625",
+  "tensor_count": 504
+}

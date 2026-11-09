@@ -724,6 +724,8 @@ def make_checkpoint_callback(
             self.successful_updates = int(progress.get("successful_updates", 0))
             self.skipped_updates = int(progress.get("skipped_updates", 0))
             self.saved_steps = list(progress.get("saved_steps", []))
+            self.initial_attempted = self.successful_updates + self.skipped_updates
+            self.started_monotonic = time.monotonic()
 
         def _progress(self) -> dict:
             return {
@@ -747,6 +749,25 @@ def make_checkpoint_callback(
                     )
             else:
                 self.successful_updates += 1
+            if run_dir is not None:
+                elapsed = max(time.monotonic() - self.started_monotonic, 1e-9)
+                completed_this_session = max(
+                    int(state.global_step) - self.initial_attempted,
+                    0,
+                )
+                rate = completed_this_session / elapsed
+                remaining = max(int(state.max_steps) - state.global_step, 0)
+                atomic_write_json(
+                    run_dir / "live_progress.json",
+                    {
+                        "attempted_boundaries": state.global_step,
+                        "successful_updates": self.successful_updates,
+                        "skipped_updates": self.skipped_updates,
+                        "steps_per_second": rate,
+                        "eta_seconds": remaining / rate if rate else None,
+                        "updated_at_utc": utc_now(),
+                    },
+                )
             control.should_save = (
                 state.global_step == 1 or state.global_step % save_every == 0
             )
@@ -1138,6 +1159,26 @@ def save_and_verify_adapter(model, checkpoint: dict, run_dir: Path, fingerprint:
     adapter_dir.mkdir(parents=True, exist_ok=True)
     for name in ("adapter_model.safetensors", "adapter_config.json"):
         copy_file_atomic(source / name, adapter_dir / name)
+    adapter_config = json.loads(
+        (adapter_dir / "adapter_config.json").read_text(encoding="utf-8")
+    )
+    expected_targets = {
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj",
+    }
+    if (
+        adapter_config.get("base_model_name_or_path") != MODEL_ID
+        or adapter_config.get("r") != LORA_RANK
+        or adapter_config.get("lora_alpha") != LORA_ALPHA
+        or adapter_config.get("lora_dropout") != LORA_DROPOUT
+        or set(adapter_config.get("target_modules") or []) != expected_targets
+    ):
+        raise CheckpointFormatError("saved adapter config differs from the fixed recipe")
     loaded = load_file(adapter_dir / "adapter_model.safetensors")
     current = get_peft_model_state_dict(model)
     if not current or any(".default" in key for key in current):

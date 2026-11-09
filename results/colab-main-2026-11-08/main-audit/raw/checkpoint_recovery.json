@@ -1,0 +1,6 @@
+{
+  "action": "resume_main_training",
+  "rejected": [],
+  "selected_path": "/kaggle/working/triviaqa-kaggle/qwen3-4b-instruct-2507-nf4-fp16-main-5k-balanced-evidence-v1/checkpoints/checkpoint-590",
+  "selected_step": 590
+}

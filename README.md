@@ -2,25 +2,41 @@
 
 An ATNLP project by Edoardo Besteghi and Luka Sagolj: BM25 retrieval over
 TriviaQA evidence documents, local generator baselines, and Qwen3 QLoRA
-fine-tuning on Colab. Each experiment preserves its data, settings and results.
+fine-tuning on Colab and Kaggle. Each experiment preserves its data, settings and results.
 
-## Current status — 8 November 2026
+## Current status — 9 November 2026
 
-**Latest completed experiment:** Qwen3-4B QLoRA on 1,000 training examples,
-with 125 successful updates and zero AMP skips. On 100 development questions,
-EM improved from **57.00 to 63.00** and F1 from **66.47 to 71.00**.
-These development questions were already exposed; this is not the final
-318-question evaluation of the adapted Qwen3 model.
+**Main experiment completed and independently audited:** Qwen3-4B QLoRA on
+5,000 training examples, 625 successful updates and zero skipped updates.
+The matched base / 1k / 5k comparison covers all 318 course-test questions in
+three conditions, with 2,862 predictions.
+
+| Qwen3 version | RAG EM (%) | RAG F1 (%) |
+|---|---:|---:|
+| Base | 78.93 | 84.92 |
+| Historical 1k adapter | 84.91 | 88.27 |
+| Main 5k adapter | 84.91 | 88.00 |
+
+The 5k adapter improves RAG EM over base by **5.97 percentage points**
+(paired 95% question-bootstrap CI: **+1.57 to +10.39**). It provides no measured
+RAG advantage over the 1k adapter. The recipes differ in context construction,
+and the 318-question test was historically inspected and reused. These are
+one-seed course-project results, not untouched confirmation or a SOTA claim.
 
 | Stage | Status | Evaluation |
 |---|---|---|
 | Experiment 1: local inference baseline | Completed | Two models, three conditions, all 318 course-test questions |
 | Experiment 2: Colab Qwen3 fine-tuning | Completed development run | Base versus adapted model on 100 development questions |
-| Larger training and final Qwen3 comparison | Training budget under discussion; not started | Planned matched base/adapted comparison; no results yet |
+| Main 5k Qwen3 run | Completed and audited | Base / 1k / 5k, three conditions, all 318 course-test questions |
 
-Start with the [Colab notebook](notebooks/02_colab_qlora_resumable.ipynb),
-[run guide](docs/experiments/02-evidence-pilot/COLAB_FINETUNING.md),
-[verified Colab results](results/colab-2026-11-08/README.md), and
+Start with the [complete main results](docs/experiments/03-main-5000/COLAB_MAIN_RESULTS.md),
+[Kaggle continuation notebook](notebooks/04_kaggle_qlora_resume_590.ipynb),
+[main Colab notebook](notebooks/03_colab_qlora_main.ipynb),
+[main run guide](docs/experiments/03-main-5000/COLAB_MAIN_5K.md),
+[historical pilot notebook](notebooks/02_colab_qlora_resumable.ipynb),
+[historical pilot guide](docs/experiments/02-evidence-pilot/COLAB_FINETUNING.md),
+[verified pilot results](results/colab-2026-11-08/README.md),
+[audited main artifacts](results/colab-main-2026-11-08/README.md), and
 [project status](docs/PROJECT_STATUS.md).
 
 ## Experiment 1 — local inference baseline
@@ -80,8 +96,34 @@ measured development result, full configuration and per-question transitions.
 An earlier interrupted 20-step run reported EM 57.0 to 59.0 and remains
 unaudited historical evidence; it is distinct from this completed run.
 
-**Next:** freeze the larger-training budget and final comparison before
-starting the new run, then integrate its verified findings into the report.
+## Main 5k experiment — completed comparison on all 318 questions
+
+The approved workflow trains a fresh adapter on 5,000 unique original-training
+questions for 625 accumulation-8 boundaries. Each fitted training prompt keeps
+one highest-ranked lexical-alias support passage and one to four distinct
+alias-negative BM25 distractors selected from the question's original supplied
+documents. The system then evaluates the frozen base, historical 1k adapter and
+new 5k adapter on all 318 course-test questions under closed-book, query-only
+BM25 RAG and explicitly gold-guided oracle conditions.
+
+Use the [output-free main notebook](notebooks/03_colab_qlora_main.ipynb) and
+[exact run guide](docs/experiments/03-main-5000/COLAB_MAIN_5K.md). The portable
+bundle is `output/colab-main-5000/triviaqa_colab_main_5000_bundle.zip`.
+Colab produced checkpoint 590; the [Kaggle workflow](docs/experiments/03-main-5000/KAGGLE_RESUME_590.md)
+finished the remaining 35 updates and all three evaluation versions on a T4.
+The compact export passed independent official rescoring and paired-analysis
+replay. The separate native backup retains checkpoints 620 and 625; all 62
+manifest files were rehashed locally. See the [audit](results/colab-main-2026-11-08/main-audit/audit.md)
+and [native verification](results/colab-main-2026-11-08/native-recovery-verification.json).
+
+The full results also show lower closed-book scores for the 5k adapter than
+both comparison versions. The 5k recipe does not outperform the historical 1k
+checkpoint on this evaluation. Their different context construction prevents
+a controlled training-set-size conclusion.
+
+**Next:** integrate the measured comparison into the ACL report, update the
+poster and prepare the presentation. The complete nine-row table, uncertainty,
+retrieval and cost analysis are in the [result note](docs/experiments/03-main-5000/COLAB_MAIN_RESULTS.md).
 Decision-model/Kev work is deferred.
 The 318 test questions have already been evaluated; any later reuse must be
 disclosed and must not guide method selection. See [project status](docs/PROJECT_STATUS.md).
@@ -249,7 +291,7 @@ small quantized models and a lexical oracle. It includes bounded validation
 prompt/retrieval studies and a frozen test, not a full 7,900-question validation
 sweep. Results and drafts are preserved as the starting point for improvement.
 
-The next phase closes the separate Colab Qwen3 pilot and its before/after
-evaluation. The current MLX backend remains the Apple Silicon baseline; the
-Colab notebook uses a separate CUDA stack. Final results, the corrected-notebook
-rerun, ACL formatting and poster updates remain pending as recorded above.
+The Qwen3 pilot and the main 5k comparison are now complete. Their separate CUDA
+stack and larger model prevent interpreting differences from the MLX baseline
+as an isolated training effect. Final report integration, ACL formatting,
+poster updates and the presentation remain pending as recorded above.

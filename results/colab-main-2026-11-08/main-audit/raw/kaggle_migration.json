@@ -1,0 +1,48 @@
+{
+  "actual_runtime": {
+    "compute_capability": [
+      7,
+      5
+    ],
+    "cuda": "13.0",
+    "device_count": 1,
+    "free_gib": 14.46,
+    "gpu": "Tesla T4",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "total_gib": 14.562
+  },
+  "bitwise_equivalence_claimed": false,
+  "cross_environment_continuation": true,
+  "input_bundle_sha256": "aa968a7adabe9f60e0d26aa14a92e096eabc23a4001536bdade2351ca6d1716b",
+  "mode": "kaggle_native_checkpoint_continuation",
+  "native_recovery_manifest_sha256": "c837d375d52702b0273e5f06aac030059741c971fec25b9b4defd1ae5b1ed03b",
+  "native_recovery_source_kind": "zip",
+  "native_recovery_zip_sha256": "5fb1612bf40062634a3564519b99c1ca351141a3f4215e3e13c7ed887150ef7b",
+  "original_runtime": {
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130"
+  },
+  "package_pins": {
+    "accelerate": "1.15.0",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.20.0",
+    "safetensors": "0.8.0",
+    "transformers": "5.22.1"
+  },
+  "pilot_adapter_config_sha256": "41579ad71d6a8f3e8084ca6147db14ee5294005802b665a33488b44dfe98d33b",
+  "pilot_adapter_model_sha256": "a78ea5a8eb1d67ca29df65fae0c41910c97e26212e45b79b72a5466ef7e4b503",
+  "recovery_checkpoint_manifest_sha256": "16f4b61a17e576a6708bb9852702584645f050027e5db92be1dcb6c87c665874",
+  "recovery_checkpoint_step": 590,
+  "run_fingerprint": "d4340ea940683dcde8a39ae7492db3882c451aa6ec7b69f72a40db1c02b676c0",
+  "run_name": "qwen3-4b-instruct-2507-nf4-fp16-main-5k-balanced-evidence-v1",
+  "schema_version": 1,
+  "single_visible_gpu": true,
+  "source_checkpoint_manifest_sha256": "16f4b61a17e576a6708bb9852702584645f050027e5db92be1dcb6c87c665874",
+  "source_checkpoint_skipped_updates": 0,
+  "source_checkpoint_step": 590,
+  "source_checkpoint_successful_updates": 590,
+  "source_platform": "Colab",
+  "target_platform": "Kaggle"
+}

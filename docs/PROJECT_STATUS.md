@@ -1,8 +1,18 @@
-# Project status: baseline complete, Colab comparison still exploratory
+# Project status: main Qwen3 comparison completed and audited
 
-Updated 8 November 2026. Authors: Edoardo Besteghi and Luka Sagolj. Course:
+Updated 9 November 2026. Authors: Edoardo Besteghi and Luka Sagolj. Course:
 ATNLP. The user confirms that the professor approved the two-person team.
 Affiliation remains unspecified.
+
+The 5k run completed 625 successful updates with zero skips, and the matched
+base / 1k / 5k evaluation produced all 2,862 predictions on 318 course-test
+questions. RAG EM/F1 is **78.93/84.92** for base, **84.91/88.27** for the 1k
+adapter and **84.91/88.00** for the 5k adapter. The larger recipe provides no
+measured RAG advantage over the 1k checkpoint. The 318 questions were previously
+inspected; this is a reused one-seed evaluation.
+
+Read the [full result note](experiments/03-main-5000/COLAB_MAIN_RESULTS.md) and
+[audited artifacts](../results/colab-main-2026-11-08/README.md).
 
 ## Experiment 1: local baseline and completed analyses
 
@@ -15,8 +25,10 @@ The 7 November [analysis completion](analysis/report-analysis-completion.md)
 adds Recall@1/5/10 for all recorded retrieval comparisons and QA counts,
 conditional EM/F1 and error rates by alias occurrence in actually supplied RAG
 context. Development and holdout remain separate. All six historical score
-groups and raw results are unchanged. The current full regression suite passed
-99 tests; the analysis replay and PDF checks also passed.
+groups and raw results are unchanged. The accepted main/Kaggle implementation
+passed 212 regression tests. After a mode-specific export-label correction,
+all 23 main-auditor tests and the genuine compact-export audit passed. Historical
+smoke/pilot audit and PDF checks remain recorded with their own artifacts.
 
 The [six-page report](../output/pdf/triviaqa-two-model-final-report.pdf) is an
 Experiment 1 draft, not the final project report. The
@@ -68,16 +80,61 @@ The full training export, predictions and checkpoint have not been independently
 audited. These are preliminary user-reported results, not held-out confirmation
 or proof that the corrected notebook has completed end to end.
 
+## Experiment 3: completed main 5k run and matched comparison
+
+The current main experiment uses 5,000 unique original-training questions,
+stable seed-42 ordering, one epoch, accumulation 8 and 625 optimizer-step
+boundaries. Within each fitted training prompt it retains one highest-ranked
+lexical-alias support passage and one to four distinct BM25 alias-negative
+distractors from the question's original supplied documents. Support position
+is deterministic after token fitting. This training-only construction is a
+lexical proxy, not human evidence judgment or RAFT rationale training.
+
+The [main notebook](../notebooks/03_colab_qlora_main.ipynb),
+[run guide](experiments/03-main-5000/COLAB_MAIN_5K.md) and actual
+[5k input bundle](../output/colab-main-5000/triviaqa_colab_main_5000_bundle.zip)
+are available. The notebook mounts Drive, verifies the historical 1k adapter
+hashes before writing, trains through native Trainer checkpoints, resumes from
+the latest complete checkpoint and retains full optimizer/scaler/RNG state. The
+final frozen comparison covers all 318 course-test questions under three
+conditions and three versions: base, historical 1k adapter, main 5k adapter.
+The completed output is 2,862 predictions.
+
+The completed T4 main run has fingerprint
+`d4340ea940683dcde8a39ae7492db3882c451aa6ec7b69f72a40db1c02b676c0`.
+Colab produced checkpoint 590; the
+[Kaggle continuation](../notebooks/04_kaggle_qlora_resume_590.ipynb) completed the
+remaining 35 updates and all three evaluation versions. All 625 updates
+succeeded and zero were skipped. The original compact ZIP passed independent
+official-score, coverage, paired-bootstrap, retrieval and cost validation. The
+[results directory](../results/colab-main-2026-11-08/README.md) and
+[result note](experiments/03-main-5000/COLAB_MAIN_RESULTS.md) are
+complete. The 318 questions were inspected in earlier work and remain a reused
+evaluation set. The historical 1k adapter used natural top-five BM25 contexts,
+while the 5k adapter uses support-plus-distractor construction; their comparison
+does not isolate training-set size. Bootstrap intervals describe evaluation
+uncertainty for one saved model per version, not training-seed variability.
+
+The 5k-versus-base RAG EM difference is +5.97pp, paired 95% CI [+1.57,+10.39].
+The 5k-versus-1k EM difference is 0.00pp, CI [-3.14,+3.14], with F1 -0.27pp.
+Closed-book scores fall from base 41.51/47.86 to 5k 39.31/44.22. The larger
+recipe therefore does not improve the existing 1k result. These observations
+should be reported rather than used to tune another method on the same test.
+
+The native backup was independently downloaded and all 62 manifest files were
+rehashed, including checkpoints 620 and 625. All 43 shared compact files match.
+The [verification record](../results/colab-main-2026-11-08/native-recovery-verification.json)
+describes stored-byte verification; no local tensor-state equality, fresh-VM
+resume from the final archive or cross-environment bitwise equivalence is claimed.
+
 ## Remaining work, in order
 
-1. Decide the final experimental comparison using the audited development
-   result. Audit the
-   exposure of proposed confirmation IDs before calling any subset untouched.
-2. Align reproduction instructions and experiment versions, retaining historical
-   runs rather than weakening fingerprint checks or overwriting their files.
-3. Condense the baseline and integrate verified Colab findings into the final
-   4-6-page ACL report. Correct the existing layout. Update the poster, including
-   the oracle diagram, and prepare the two-person presentation.
+1. Integrate the completed base/1k/5k comparison and its limitations into the
+   4–6-page ACL report; condense the historical baseline and correct the layout.
+2. Update the poster, including the oracle diagram, and prepare the two-person
+   presentation using the measured findings.
+3. Confirm the affiliation, review reproducibility and prepare the final
+   submission package. The current experiment needs no further training.
 
 The earlier [Experiment 2 plan](experiments/02-evidence-pilot/PLAN.md) and
 24-case evidence-review queue are design/diagnostic records; they do not establish
@@ -94,5 +151,5 @@ evidence sufficiency. Backend/model/data differences prevent direct comparison
 of the Colab pilot with the local baseline as a training effect.
 
 The assignment lists the poster session on 10 December 2026 and code/report
-submission on 18 December 2026. Final submission and publication require their
-own explicit user instruction.
+submission on 18 December 2026. GitHub result publication is authorized in the
+current task; academic submission still requires its own explicit instruction.

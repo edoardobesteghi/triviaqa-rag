@@ -1,0 +1,79 @@
+{
+  "attempted_boundaries": 625,
+  "completed_at_utc": "2026-11-09T15:14:48Z",
+  "conditions": [
+    "closed_book",
+    "rag",
+    "oracle"
+  ],
+  "final_checkpoint": "/kaggle/working/triviaqa-kaggle/qwen3-4b-instruct-2507-nf4-fp16-main-5k-balanced-evidence-v1/checkpoints/checkpoint-625",
+  "pairwise_rag_deltas": {
+    "base_vs_main_5k": {
+      "condition": "rag",
+      "exact_match_ci95": {
+        "ci95_high": 10.385220125786121,
+        "ci95_low": 1.5723270440251573,
+        "delta": 5.9748427672955975,
+        "questions": 318,
+        "resamples": 2000,
+        "seed": 20261108
+      },
+      "exact_match_delta": 5.974842767295598
+    },
+    "base_vs_pilot_1k": {
+      "condition": "rag",
+      "exact_match_ci95": {
+        "ci95_high": 10.062893081761008,
+        "ci95_low": 2.20125786163522,
+        "delta": 5.9748427672955975,
+        "questions": 318,
+        "resamples": 2000,
+        "seed": 20261108
+      },
+      "exact_match_delta": 5.974842767295598
+    },
+    "pilot_vs_main_5k": {
+      "condition": "rag",
+      "exact_match_ci95": {
+        "ci95_high": 3.1446540880503147,
+        "ci95_low": -3.1446540880503147,
+        "delta": 0.0,
+        "questions": 318,
+        "resamples": 2000,
+        "seed": 20261108
+      },
+      "exact_match_delta": 0.0
+    }
+  },
+  "pilot_adapter": {
+    "adapter_config_sha256": "41579ad71d6a8f3e8084ca6147db14ee5294005802b665a33488b44dfe98d33b",
+    "adapter_model_sha256": "a78ea5a8eb1d67ca29df65fae0c41910c97e26212e45b79b72a5466ef7e4b503",
+    "final_checkpoint": "/content/drive/MyDrive/ATNLP/triviaqa-rag/qwen3-4b-instruct-2507-nf4-fp16-pilot-v1/checkpoints/checkpoint-125",
+    "run_fingerprint": "d8da302fe29fee5db17835dc4f68195662ca06960b51f16378e249af015bf17f"
+  },
+  "questions": 318,
+  "run_dir": "/kaggle/working/triviaqa-kaggle/qwen3-4b-instruct-2507-nf4-fp16-main-5k-balanced-evidence-v1",
+  "run_fingerprint": "d4340ea940683dcde8a39ae7492db3882c451aa6ec7b69f72a40db1c02b676c0",
+  "skipped_updates": 0,
+  "status": "complete",
+  "successful_updates": 625,
+  "verification": {
+    "checkpoint_selection": {
+      "action": "completed_main_5k",
+      "rejected": [],
+      "selected_path": "/kaggle/working/triviaqa-kaggle/qwen3-4b-instruct-2507-nf4-fp16-main-5k-balanced-evidence-v1/checkpoints/checkpoint-625",
+      "selected_step": 625
+    },
+    "completed_at_utc": "2026-11-09T15:14:48Z",
+    "final_checkpoint": "/kaggle/working/triviaqa-kaggle/qwen3-4b-instruct-2507-nf4-fp16-main-5k-balanced-evidence-v1/checkpoints/checkpoint-625",
+    "run_fingerprint": "d4340ea940683dcde8a39ae7492db3882c451aa6ec7b69f72a40db1c02b676c0",
+    "skipped_updates": 0,
+    "status": "already_complete",
+    "successful_updates": 625
+  },
+  "versions": [
+    "base",
+    "pilot_1k",
+    "main_5k"
+  ]
+}

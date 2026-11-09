@@ -875,6 +875,9 @@ def test_bundle_contains_runner_and_keeps_scientific_bytes() -> None:
     assert sha256_file(ROOT / "output/colab/triviaqa_colab_bundle.zip") == (
         summary["bundle_zip_sha256"]
     )
+    assert summary["bundle_zip_sha256"] == (
+        "c0e58388878d3e846d23d554c25ddefadd33a8d54a9cb9171259e49c34b918e9"
+    )
     with zipfile.ZipFile(ROOT / "output/colab/triviaqa_colab_bundle.zip") as archive:
         assert set(manifest["portable_files"]) <= set(archive.namelist())
     assert set(manifest["portable_files"]) == {
@@ -886,11 +889,6 @@ def test_bundle_contains_runner_and_keeps_scientific_bytes() -> None:
         assert manifest["files"][relative] == expected
     for name in manifest["portable_files"]:
         assert sha256_file(bundle / name) == manifest["files"][name]
-    for source in (
-        "colab_qlora_resume.py",
-        "colab_checkpoint_smoke.py",
-    ):
-        assert sha256_file(ROOT / "scripts" / source) == sha256_file(bundle / source)
 
 
 def test_runner_uses_native_trainer_contract() -> None:

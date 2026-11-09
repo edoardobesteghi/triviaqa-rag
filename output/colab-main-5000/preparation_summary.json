@@ -1,0 +1,27 @@
+{
+  "bundle_directory": "/Users/edoardobesteghi/Desktop/NLP/triviaqa-rag/output/colab-main-5000/triviaqa_colab_main_5000_bundle",
+  "bundle_zip": "/Users/edoardobesteghi/Desktop/NLP/triviaqa-rag/output/colab-main-5000/triviaqa_colab_main_5000_bundle.zip",
+  "bundle_zip_bytes": 17623782,
+  "bundle_zip_sha256": "aa968a7adabe9f60e0d26aa14a92e096eabc23a4001536bdade2351ca6d1716b",
+  "candidate_counts": {
+    "course_test_questions": 318,
+    "preliminary_accepted": 53988,
+    "preliminary_rejected": 0,
+    "preliminary_rejection_counts": {},
+    "training_candidates": 53988
+  },
+  "construction_stats": {
+    "candidates_examined": 5191,
+    "evidence_rejected": 191,
+    "evidence_rejection_counts": {
+      "evidence_construction:no distinct alias-negative distractor": 154,
+      "evidence_construction:no lexical-alias support passage": 37
+    },
+    "loaded_candidate_pool": 6500
+  },
+  "course_test_ids_sha256": "dc1a0d91647f4004cf7796cbd2cfc3c69c2e5a2eb9f07a86ed3d32a230dd71da",
+  "course_test_questions": 318,
+  "status": "complete",
+  "training_ids_sha256": "056d753ca1ba6bb9ca175abd42e648da49f3e852f376ccbd7d550f9019188e45",
+  "training_questions": 5000
+}

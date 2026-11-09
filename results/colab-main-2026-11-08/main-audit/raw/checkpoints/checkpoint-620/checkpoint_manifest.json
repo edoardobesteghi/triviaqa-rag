@@ -1,0 +1,17 @@
+{
+  "completed_at_utc": "2026-11-09T14:10:27Z",
+  "files": {
+    "README.md": "833350230a1599060ba1d87743ea747d06f1db5f36ee7827c6bd26182e65672a",
+    "adapter_config.json": "108f00c56c58e21675c22df1509af6fbbf09c9ef750e00d551510997b4c2ec64",
+    "adapter_model.safetensors": "6110b3c5afcc5910adc77f38a14b83e81925c8ea33d5267f5170c47b7b7d67dc",
+    "amp_progress.json": "42acb73faee9ee2f3a7655f3a5495b39579e8b79a3b242b79bbed099554bf52f",
+    "optimizer.pt": "c2c1cd614c86da00c4a2e93321b5b9bf1036d67bda26eeafc0836494af071c81",
+    "rng_state.pth": "1af72a60ff1ab135e2aebe56514730ee47d37cd02d48b18e3e3d53d343d8ab4e",
+    "scaler.pt": "37aa9b5023737f5966c8cc871543b49cc446bf01cb9b84b00307ee5355067269",
+    "scheduler.pt": "e372f1c392adf0e0957e47cff443b747af853ab842c54d733edd4d9437511dc4",
+    "trainer_state.json": "251d3e1284d8927b442bc8b49826b1cfe9a2d59aee4f32fc5cd8542e16ee76d6",
+    "training_args.bin": "98356ad8043e0df9db0bc103860f6eba51b6e30fa8a6ace1d9525f40e19d65e6"
+  },
+  "fingerprint": "d4340ea940683dcde8a39ae7492db3882c451aa6ec7b69f72a40db1c02b676c0",
+  "step": 620
+}
