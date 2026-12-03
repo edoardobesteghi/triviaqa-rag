@@ -1,0 +1,287 @@
+{
+  "artifact_sha256": {
+    "diagnostics.jsonl": "c726d99011d9442701ebfab1c092566af4ae71cb6883b1cfc8140301d427a21e",
+    "predictions.jsonl": "11fd6095f74bcaca857de848e3f227cbf4f680ef5563a362c975fd5f2ec51931",
+    "protocol.json": "a14327d09a18c66eab6579ca123999e2b1a68ed956970a9657b0bb0768bbd0d8",
+    "summary.json": "03c691934e7694099fe62c529dcd432fc3f828b226dbdb36a1aa50a52e04ffec"
+  },
+  "budgets_and_selection_verified": true,
+  "cases_vs_fixed_top5": [
+    {
+      "arm": "binary_sufficiency",
+      "dataset_gold": "Portugal",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "Portugal",
+      "prediction": "Cuba",
+      "question": "From which country did Angola achieve independence in 1975?",
+      "question_id": "tc_8"
+    },
+    {
+      "arm": "candidate_verifier",
+      "dataset_gold": "Chicago",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "Chicago",
+      "prediction": "Minneapolis",
+      "question": "Which city does David Soul come from?",
+      "question_id": "tc_9"
+    },
+    {
+      "arm": "binary_sufficiency",
+      "dataset_gold": "Japan",
+      "em": 1.0,
+      "fixed_top5_em": 0.0,
+      "fixed_top5_prediction": "France",
+      "prediction": "Japan",
+      "question": "In which country did he widespread use of ISDN begin in 1988?",
+      "question_id": "tc_15"
+    },
+    {
+      "arm": "candidate_verifier",
+      "dataset_gold": "Japan",
+      "em": 1.0,
+      "fixed_top5_em": 0.0,
+      "fixed_top5_prediction": "France",
+      "prediction": "Japan",
+      "question": "In which country did he widespread use of ISDN begin in 1988?",
+      "question_id": "tc_15"
+    },
+    {
+      "arm": "passage_rerank_top2",
+      "dataset_gold": "Japan",
+      "em": 1.0,
+      "fixed_top5_em": 0.0,
+      "fixed_top5_prediction": "France",
+      "prediction": "Japan",
+      "question": "In which country did he widespread use of ISDN begin in 1988?",
+      "question_id": "tc_15"
+    },
+    {
+      "arm": "binary_sufficiency",
+      "dataset_gold": "Walter",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "Walter",
+      "prediction": "Bruce",
+      "question": "What is Bruce Willis' real first name?",
+      "question_id": "tc_16"
+    },
+    {
+      "arm": "candidate_verifier",
+      "dataset_gold": "Walter",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "Walter",
+      "prediction": "Bruce",
+      "question": "What is Bruce Willis' real first name?",
+      "question_id": "tc_16"
+    },
+    {
+      "arm": "passage_rerank_top2",
+      "dataset_gold": "Walter",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "Walter",
+      "prediction": "Bruce",
+      "question": "What is Bruce Willis' real first name?",
+      "question_id": "tc_16"
+    },
+    {
+      "arm": "binary_sufficiency",
+      "dataset_gold": "Helicopter accident",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "helicopter accident",
+      "prediction": "",
+      "question": "How did Jock die in Dallas?",
+      "question_id": "tc_32"
+    },
+    {
+      "arm": "candidate_verifier",
+      "dataset_gold": "Helicopter accident",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "helicopter accident",
+      "prediction": "1930",
+      "question": "How did Jock die in Dallas?",
+      "question_id": "tc_32"
+    },
+    {
+      "arm": "passage_rerank_top2",
+      "dataset_gold": "Helicopter accident",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "helicopter accident",
+      "prediction": "1930",
+      "question": "How did Jock die in Dallas?",
+      "question_id": "tc_32"
+    },
+    {
+      "arm": "binary_sufficiency",
+      "dataset_gold": "Ballet",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "Ballet",
+      "prediction": "",
+      "question": "In which branch of the arts does Allegra Kent work?",
+      "question_id": "tc_41"
+    },
+    {
+      "arm": "binary_sufficiency",
+      "dataset_gold": "Bo Donaldson & The Heywoods",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "Bo Donaldson & The Heywoods",
+      "prediction": "",
+      "question": "Who had a 70s No 1 hit with Billy, Don't Be A Hero?",
+      "question_id": "tc_43"
+    },
+    {
+      "arm": "binary_sufficiency",
+      "dataset_gold": "Stanley Kubrick",
+      "em": 1.0,
+      "fixed_top5_em": 0.0,
+      "fixed_top5_prediction": "Martin Scorsese",
+      "prediction": "Stanley Kubrick",
+      "question": "Who directed 2001: A Space Odyssey?",
+      "question_id": "tc_47"
+    },
+    {
+      "arm": "candidate_verifier",
+      "dataset_gold": "Stanley Kubrick",
+      "em": 1.0,
+      "fixed_top5_em": 0.0,
+      "fixed_top5_prediction": "Martin Scorsese",
+      "prediction": "Stanley Kubrick",
+      "question": "Who directed 2001: A Space Odyssey?",
+      "question_id": "tc_47"
+    },
+    {
+      "arm": "passage_rerank_top2",
+      "dataset_gold": "Stanley Kubrick",
+      "em": 1.0,
+      "fixed_top5_em": 0.0,
+      "fixed_top5_prediction": "Martin Scorsese",
+      "prediction": "Stanley Kubrick",
+      "question": "Who directed 2001: A Space Odyssey?",
+      "question_id": "tc_47"
+    },
+    {
+      "arm": "binary_sufficiency",
+      "dataset_gold": "Seattle",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "Seattle",
+      "prediction": "",
+      "question": "Which port lies between Puget Sound and Lake Washington?",
+      "question_id": "tc_53"
+    },
+    {
+      "arm": "candidate_verifier",
+      "dataset_gold": "Seattle",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "Seattle",
+      "prediction": "Port Townsend",
+      "question": "Which port lies between Puget Sound and Lake Washington?",
+      "question_id": "tc_53"
+    },
+    {
+      "arm": "binary_sufficiency",
+      "dataset_gold": "Gerald Ford",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "Gerald Ford",
+      "prediction": "Nixon",
+      "question": "Who became US Vice President when Spiro Agnew resigned?",
+      "question_id": "tc_55"
+    },
+    {
+      "arm": "candidate_verifier",
+      "dataset_gold": "Gerald Ford",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "Gerald Ford",
+      "prediction": "Nixon",
+      "question": "Who became US Vice President when Spiro Agnew resigned?",
+      "question_id": "tc_55"
+    },
+    {
+      "arm": "passage_rerank_top2",
+      "dataset_gold": "Gerald Ford",
+      "em": 0.0,
+      "fixed_top5_em": 1.0,
+      "fixed_top5_prediction": "Gerald Ford",
+      "prediction": "Nelson Rockefeller",
+      "question": "Who became US Vice President when Spiro Agnew resigned?",
+      "question_id": "tc_55"
+    }
+  ],
+  "control_replication_changed_ids": {
+    "fixed_top2": [],
+    "fixed_top5": []
+  },
+  "inference_payloads_verified": true,
+  "limitations": "Small already exposed development set; multiple predeclared explorations, no independent confirmation or calibrated RAG probability claim.",
+  "official_metrics_recomputed": true,
+  "paired_vs_controls": {
+    "binary_sufficiency": {
+      "fixed_top2": {
+        "abstained_on_control_correct": 2,
+        "abstained_on_control_wrong": 7,
+        "gained_correct": 1,
+        "lost_correct": 2
+      },
+      "fixed_top5": {
+        "abstained_on_control_correct": 4,
+        "abstained_on_control_wrong": 5,
+        "gained_correct": 2,
+        "lost_correct": 7
+      }
+    },
+    "candidate_verifier": {
+      "fixed_top2": {
+        "abstained_on_control_correct": 0,
+        "abstained_on_control_wrong": 4,
+        "gained_correct": 1,
+        "lost_correct": 0
+      },
+      "fixed_top5": {
+        "abstained_on_control_correct": 0,
+        "abstained_on_control_wrong": 4,
+        "gained_correct": 2,
+        "lost_correct": 5
+      }
+    },
+    "passage_rerank_top2": {
+      "fixed_top2": {
+        "abstained_on_control_correct": 0,
+        "abstained_on_control_wrong": 0,
+        "gained_correct": 3,
+        "lost_correct": 0
+      },
+      "fixed_top5": {
+        "abstained_on_control_correct": 0,
+        "abstained_on_control_wrong": 0,
+        "gained_correct": 2,
+        "lost_correct": 3
+      }
+    }
+  },
+  "qa_rows": 150,
+  "status": "verified",
+  "synthetic_diagnostic": {
+    "confusion": {
+      "false_negative": 0,
+      "false_positive": 0,
+      "true_negative": 6,
+      "true_positive": 6
+    },
+    "correct": 12,
+    "note": "Hand-authored fictional support/missing-fact checks, not TriviaQA test accuracy.",
+    "total": 12
+  },
+  "synthetic_records": 12,
+  "unique_qa_questions": 30
+}

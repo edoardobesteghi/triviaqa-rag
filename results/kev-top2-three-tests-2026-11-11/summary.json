@@ -1,0 +1,167 @@
+{
+  "cost_note": "Independent generation for each trial/arm, no cross-arm result cache. Latencies exclude startup and frozen shared pool preparation. Counterbalanced traversal/order is diagnostic, not a throughput benchmark. Controller and generator tokenizers differ.",
+  "development_only": true,
+  "fingerprint": "355182d36c13a15607fae298ca050b62ecf4a26197708d8e1a055ae8728dfbe7",
+  "interpretation": "Three option-order tests on the same 30 questions; not 90 independent questions, not training seeds or new held-out evidence. All questions including abstentions are scored. Partial metrics use empty predictions for unfinished rows.",
+  "mean_across_tests": {
+    "fixed_top2": {
+      "exact_match": 36.666666666666664,
+      "f1": 46.66666666666666
+    },
+    "kev": {
+      "exact_match": 36.666666666666664,
+      "f1": 46.66666666666666
+    }
+  },
+  "status": "complete",
+  "tests": {
+    "test_1_original": {
+      "arms": {
+        "fixed_top2": {
+          "abstentions": 0,
+          "answer_rate": 1.0,
+          "completed": 30,
+          "errors": 0,
+          "exact_match": 36.666666666666664,
+          "f1": 46.66666666666666,
+          "mean_chunks_inspected": 2,
+          "mean_chunks_used": 2,
+          "mean_controller_input_tokens": 0,
+          "mean_controller_seconds": 0.0,
+          "mean_expansions": 0,
+          "mean_generation_seconds": 0.3358753722704326,
+          "mean_generator_input_tokens": 550.3666666666667,
+          "mean_seconds": 0.3371785626281053,
+          "pending": 0,
+          "retrieval_expansions": 0
+        },
+        "kev": {
+          "abstentions": 3,
+          "answer_rate": 0.9,
+          "completed": 30,
+          "errors": 0,
+          "exact_match": 36.666666666666664,
+          "f1": 46.66666666666666,
+          "mean_chunks_inspected": 2,
+          "mean_chunks_used": 1.8,
+          "mean_controller_input_tokens": 677.5,
+          "mean_controller_seconds": 0.18804237070338178,
+          "mean_expansions": 0,
+          "mean_generation_seconds": 0.30076392512613287,
+          "mean_generator_input_tokens": 495.8666666666667,
+          "mean_seconds": 0.48974268056917936,
+          "pending": 0,
+          "retrieval_expansions": 0
+        }
+      },
+      "delta_kev_minus_fixed_top2": {
+        "exact_match": 0.0,
+        "f1": 0.0
+      },
+      "option_order": [
+        "answer",
+        "retrieve_more",
+        "abstain"
+      ]
+    },
+    "test_2_retrieve_first": {
+      "arms": {
+        "fixed_top2": {
+          "abstentions": 0,
+          "answer_rate": 1.0,
+          "completed": 30,
+          "errors": 0,
+          "exact_match": 36.666666666666664,
+          "f1": 46.66666666666666,
+          "mean_chunks_inspected": 2,
+          "mean_chunks_used": 2,
+          "mean_controller_input_tokens": 0,
+          "mean_controller_seconds": 0.0,
+          "mean_expansions": 0,
+          "mean_generation_seconds": 0.3322199817902098,
+          "mean_generator_input_tokens": 550.3666666666667,
+          "mean_seconds": 0.33314350417349486,
+          "pending": 0,
+          "retrieval_expansions": 0
+        },
+        "kev": {
+          "abstentions": 4,
+          "answer_rate": 0.8666666666666667,
+          "completed": 30,
+          "errors": 0,
+          "exact_match": 36.666666666666664,
+          "f1": 46.66666666666666,
+          "mean_chunks_inspected": 2,
+          "mean_chunks_used": 1.7333333333333334,
+          "mean_controller_input_tokens": 677.5,
+          "mean_controller_seconds": 0.1798247611693417,
+          "mean_expansions": 0,
+          "mean_generation_seconds": 0.2885608263934652,
+          "mean_generator_input_tokens": 477.6,
+          "mean_seconds": 0.4693523056572303,
+          "pending": 0,
+          "retrieval_expansions": 0
+        }
+      },
+      "delta_kev_minus_fixed_top2": {
+        "exact_match": 0.0,
+        "f1": 0.0
+      },
+      "option_order": [
+        "retrieve_more",
+        "abstain",
+        "answer"
+      ]
+    },
+    "test_3_abstain_first": {
+      "arms": {
+        "fixed_top2": {
+          "abstentions": 0,
+          "answer_rate": 1.0,
+          "completed": 30,
+          "errors": 0,
+          "exact_match": 36.666666666666664,
+          "f1": 46.66666666666666,
+          "mean_chunks_inspected": 2,
+          "mean_chunks_used": 2,
+          "mean_controller_input_tokens": 0,
+          "mean_controller_seconds": 0.0,
+          "mean_expansions": 0,
+          "mean_generation_seconds": 0.3356234514620155,
+          "mean_generator_input_tokens": 550.3666666666667,
+          "mean_seconds": 0.336571416646863,
+          "pending": 0,
+          "retrieval_expansions": 0
+        },
+        "kev": {
+          "abstentions": 4,
+          "answer_rate": 0.8666666666666667,
+          "completed": 30,
+          "errors": 0,
+          "exact_match": 36.666666666666664,
+          "f1": 46.66666666666666,
+          "mean_chunks_inspected": 2,
+          "mean_chunks_used": 1.7333333333333334,
+          "mean_controller_input_tokens": 677.5,
+          "mean_controller_seconds": 0.18170178056849787,
+          "mean_expansions": 0,
+          "mean_generation_seconds": 0.29311428749157736,
+          "mean_generator_input_tokens": 477.6,
+          "mean_seconds": 0.47581432221923026,
+          "pending": 0,
+          "retrieval_expansions": 0
+        }
+      },
+      "delta_kev_minus_fixed_top2": {
+        "exact_match": 0.0,
+        "f1": 0.0
+      },
+      "option_order": [
+        "abstain",
+        "answer",
+        "retrieve_more"
+      ]
+    }
+  },
+  "unique_questions": 30
+}

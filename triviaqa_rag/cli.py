@@ -491,6 +491,24 @@ def command_final_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def command_decision_study(args: argparse.Namespace) -> int:
+    from .decision_pipeline import DecisionBudget
+    from .decision_study import run_development
+
+    generation = GenerationConfig(max_new_tokens=args.max_new_tokens,
+                                  max_input_tokens=args.max_input_tokens)
+    summary = run_development(
+        split_dir=SPLIT_DIR, evidence_dir=Path(args.evidence_dir),
+        model_path=Path(args.model_path), runtime_dir=Path(args.kev_runtime),
+        run_dir=Path(args.run_dir), limit=args.limit,
+        budget=DecisionBudget(args.initial_k, args.max_k, args.increment, args.max_decisions),
+        generation=generation, kev_url=args.kev_url, timeout=args.kev_timeout,
+        generator_factory=lambda: MLXGenerator(Path(args.model_path), generation),
+    )
+    print(json.dumps(summary, indent=2))
+    return 0 if summary["status"] == "complete" else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="triviaqa-rag",
@@ -724,6 +742,22 @@ def build_parser() -> argparse.ArgumentParser:
     )
     final_audit.add_argument("--run-dir", required=True)
     final_audit.set_defaults(func=command_final_audit)
+
+    decision = subparsers.add_parser("decision-study", help="compare fixed/rule/Kev on exposed validation only")
+    decision.add_argument("--limit", type=int, default=30)
+    decision.add_argument("--initial-k", type=int, default=2)
+    decision.add_argument("--max-k", type=int, default=5)
+    decision.add_argument("--increment", type=int, default=3)
+    decision.add_argument("--max-decisions", type=int, default=2)
+    decision.add_argument("--max-new-tokens", type=int, default=24)
+    decision.add_argument("--max-input-tokens", type=int, default=3072)
+    decision.add_argument("--model-path", default=str(MODEL_DIR))
+    decision.add_argument("--evidence-dir", default=str(EVIDENCE_DIR))
+    decision.add_argument("--kev-runtime", default="output/kev-runtime")
+    decision.add_argument("--kev-url", default="http://127.0.0.1:8009")
+    decision.add_argument("--kev-timeout", type=float, default=60.0)
+    decision.add_argument("--run-dir", default="results/kev-development-2026-11-11")
+    decision.set_defaults(func=command_decision_study)
 
     check = subparsers.add_parser("check", help="check environment and completed run")
     check.add_argument(

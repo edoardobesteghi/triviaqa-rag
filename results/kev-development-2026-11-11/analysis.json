@@ -1,0 +1,138 @@
+{
+  "artifact_sha256": {
+    "evidence_pool.json": "621458d49f9bb265cae006cc32007fe018798a41f91b230967f1bac9cba8ee78",
+    "predictions.jsonl": "8c1f2711f87a19c244f2be5e68f5f31392fd6c1218c7f625b5a25cdf79582c48",
+    "protocol.json": "3b8bee1ba7c96298f802300f174be7d59fde701329262cb79dd7e1dfc72b9ec0",
+    "summary.json": "c22cde7501bbb12aeec18958b82b3a2ba37c70cbee54840fb66fa4f2d722c9ba"
+  },
+  "budget_and_ids_verified": true,
+  "cases": [
+    {
+      "fixed": "Portugal",
+      "fixed_em": 1.0,
+      "gold": "Portugal",
+      "kev": "Cuba",
+      "kev_em": 0.0,
+      "kev_status": "ok",
+      "question": "From which country did Angola achieve independence in 1975?",
+      "question_id": "tc_8"
+    },
+    {
+      "fixed": "Chicago",
+      "fixed_em": 1.0,
+      "gold": "Chicago",
+      "kev": "Minneapolis",
+      "kev_em": 0.0,
+      "kev_status": "ok",
+      "question": "Which city does David Soul come from?",
+      "question_id": "tc_9"
+    },
+    {
+      "fixed": "Belarus",
+      "fixed_em": 0.0,
+      "gold": "Norway",
+      "kev": "",
+      "kev_em": 0.0,
+      "kev_status": "abstained",
+      "question": "Which was the first European country to abolish capital punishment?",
+      "question_id": "tc_11"
+    },
+    {
+      "fixed": "France",
+      "fixed_em": 0.0,
+      "gold": "Japan",
+      "kev": "Japan",
+      "kev_em": 1.0,
+      "kev_status": "ok",
+      "question": "In which country did he widespread use of ISDN begin in 1988?",
+      "question_id": "tc_15"
+    },
+    {
+      "fixed": "Walter",
+      "fixed_em": 1.0,
+      "gold": "Walter",
+      "kev": "Bruce",
+      "kev_em": 0.0,
+      "kev_status": "ok",
+      "question": "What is Bruce Willis' real first name?",
+      "question_id": "tc_16"
+    },
+    {
+      "fixed": "1975",
+      "fixed_em": 0.0,
+      "gold": "1914",
+      "kev": "",
+      "kev_em": 0.0,
+      "kev_status": "abstained",
+      "question": "When did the founder of Jehovah's Witnesses say the world would end?",
+      "question_id": "tc_27"
+    },
+    {
+      "fixed": "AF",
+      "fixed_em": 0.0,
+      "gold": "DZ",
+      "kev": "",
+      "kev_em": 0.0,
+      "kev_status": "abstained",
+      "question": "What are the international registration letters of a vehicle from Algeria?",
+      "question_id": "tc_31"
+    },
+    {
+      "fixed": "helicopter accident",
+      "fixed_em": 1.0,
+      "gold": "Helicopter accident",
+      "kev": "1930",
+      "kev_em": 0.0,
+      "kev_status": "ok",
+      "question": "How did Jock die in Dallas?",
+      "question_id": "tc_32"
+    },
+    {
+      "fixed": "Martin Scorsese",
+      "fixed_em": 0.0,
+      "gold": "Stanley Kubrick",
+      "kev": "Stanley Kubrick",
+      "kev_em": 1.0,
+      "kev_status": "ok",
+      "question": "Who directed 2001: A Space Odyssey?",
+      "question_id": "tc_47"
+    },
+    {
+      "fixed": "Seattle",
+      "fixed_em": 1.0,
+      "gold": "Seattle",
+      "kev": "Port Townsend",
+      "kev_em": 0.0,
+      "kev_status": "ok",
+      "question": "Which port lies between Puget Sound and Lake Washington?",
+      "question_id": "tc_53"
+    },
+    {
+      "fixed": "Gerald Ford",
+      "fixed_em": 1.0,
+      "gold": "Gerald Ford",
+      "kev": "Nixon",
+      "kev_em": 0.0,
+      "kev_status": "ok",
+      "question": "Who became US Vice President when Spiro Agnew resigned?",
+      "question_id": "tc_55"
+    }
+  ],
+  "controller_state_schema_verified": true,
+  "fingerprint_verified": true,
+  "kev_actions": {
+    "abstain": 3,
+    "answer": 27
+  },
+  "official_scores_recomputed": true,
+  "questions": 30,
+  "rows": 90,
+  "scope_note": "Offline artifact/metric checks; not a fresh inference replication or proof of calibrated sufficiency.",
+  "status": "verified",
+  "transitions": {
+    "fixed_0_kev_0": 13,
+    "fixed_0_kev_1": 2,
+    "fixed_1_kev_0": 6,
+    "fixed_1_kev_1": 9
+  }
+}

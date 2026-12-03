@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper]{geometry}
+\usepackage{acl2023}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{hyperref}
+
+\input{generated/report-analysis-values.tex}
+
+\title{Retrieval-Augmented Trivia Question Answering with Compact Generators: Evidence and Noisy-Context Fine-Tuning}
+\author{Edoardo Besteghi \and Luka Sagolj}
+\hypersetup{
+  pdftitle={Retrieval-Augmented Trivia Question Answering with Compact Generators: Evidence and Noisy-Context Fine-Tuning},
+  pdfauthor={Edoardo Besteghi and Luka Sagolj},
+  pdfsubject={ATNLP course project}
+}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\textsc{ATNLP Course Project}\\
+\small Draft for course review -- 3 December 2026
+\end{center}
+
+\begin{abstract}
+We evaluate compact generators on the 318 TriviaQA verified-Wikipedia-dev questions using closed-book, question-associated BM25 RAG, and lexical-oracle conditions. In a local 4-bit baseline, Qwen2.5-1.5B-Instruct improves from 22.96 exact match (EM) to 57.23 with RAG and 65.72 with oracle evidence. SmolLM2-1.7B-Instruct improves from 28.30 to 51.26 with RAG, but scores 27.67 with oracle evidence. We also adapt Qwen3-4B-Instruct-2507 using QLoRA on noisy retrieved context. The 5k training recipe improves RAG EM from 78.93 to 84.91 and F1 from 84.92 to 88.00. A historical 1k adapter matches its RAG EM. Exploratory Kev-based evidence selection on 30 development questions falls short of fixed top-five RAG. These results demonstrate the value of retrieved evidence and context adaptation in this question-scoped setting, subject to lexical evidence proxies, one training seed, and reuse of the course test in the extension.
+\end{abstract}
+
+\section{Introduction}
+Knowledge-intensive question answering requires both access to evidence and reliable use of that evidence. Retrieval-augmented generation (RAG) combines a parametric generator with retrieved non-parametric text \citep{lewis2020rag}. TriviaQA provides factoid questions, supporting documents, and aliases for official evaluation \citep{joshi2017triviaqa}. We study whether a compact local generator can exploit question-associated Wikipedia evidence, and whether that benefit persists when the supplied context is explicitly constructed as an oracle.
+
+We first compare two small instruction models under a frozen inference-only protocol, reporting official EM and F1, retrieval coverage, lexical context coverage, and paired transitions. We then investigate adaptation to noisy context with 1k and 5k QLoRA recipes for a larger compact generator, using matched prompts across versions. We explore decision-model control on a small development subset.
+
+\section{Related Work}
+Our sparse retriever uses BM25 \citep{robertson2009bm25}. The initial readers belong to the Qwen2.5 and SmolLM2 model families \citep{qwen2025report,benallal2025smollm2}. QLoRA \citep{dettmers2023qlora} enables memory-efficient adaptation. Inspired by RAFT \citep{zhang2024raft}, our noisy-context recipe pairs lexical support with distractors and uses short-answer supervision.
+
+\section{Study Design}
+\subsection{Validation-only design choices}
+Validation guided baseline prompt and retrieval choices. Prompt development [0:100] improved RAG EM from 38 to 50, while holdout [100:200] moved EM from 50 to 52 and F1 from 58.55 to 58.50. We retained the legacy prompt. Table~\ref{tab:retrieval-complete} shows modest TF-IDF Recall@5 gains over BM25, alongside unchanged holdout EM and slightly lower F1. We retained BM25 for the frozen test.
+
+\input{generated/validation-analysis.tex}
+
+\subsection{Data and protocol}
+\paragraph{Splits.}
+The official TriviaQA archive is split deterministically. The first 7,900 Wikipedia-train questions form validation, the remaining 53,988 questions form training, and all 318 verified-Wikipedia-dev questions form the frozen test. The initial comparison uses inference only. Validation supported prompt and retriever exploration, and test outputs were inspected after the initial protocol was frozen. The fine-tuning extension uses original-training questions and the same course test.
+
+\paragraph{Corpus.}
+For each question, the candidate corpus is restricted to that question's supplied EntityPages and SearchResults. Text is divided into 140-word chunks with 40-word overlap. BM25 uses $k_1=1.5$, $b=0.75$, and retrieves the top 10 chunks. RAG supplies the top 5. This is a question-associated reading-comprehension setting, not open-domain search over all Wikipedia.
+
+\paragraph{Conditions.}
+Closed book supplies no evidence. RAG supplies the BM25 prefix. Oracle candidates are chunks in document order that contain an official normalized answer alias or normalized human answer. Oracle is lexical supporting evidence, not a strict upper bound. A shared selected-evidence prefix is used for both models so that tokenizer or template differences do not independently change returned context.
+
+\paragraph{Models.}
+Qwen2.5-1.5B-Instruct is evaluated from the pinned MLX 4-bit artifact. SmolLM2-1.7B-Instruct is downloaded from publisher revision \texttt{31b70e2e...d38674} and converted locally to MLX affine 4-bit with group size 64 using \texttt{mlx-lm} 0.32.2. Both use native chat templates and the legacy system instruction: answer concisely, return only the answer, and rely on provided evidence when it answers the question. Native templates differ, but the system and user message contents are identical across model pairs.
+
+\paragraph{Budget and generation.}
+For every question and condition, the longest candidate-chunk prefix that fits both tokenizers and templates within 3,072 input tokens is fixed before inference. Greedy decoding uses at most 24 new tokens. Raw model text and an answer-independent cleaned first-line prediction are retained. Official TriviaQA EM and F1 are computed with the unmodified scorer.
+
+\paragraph{Frozen test.}
+The initial evaluation covers 318 questions $\times$ 2 models $\times$ 3 conditions $=$ 1,908 outputs. There were zero missing evidence files and generation errors. Maximum planned input was 3,071 tokens.
+
+\section{Results and Discussion}
+Table~\ref{tab:scores} reports the six frozen score groups. Qwen has the strongest result in the oracle condition at 65.72 EM and 75.74 F1. SmolLM2 has slightly higher closed-book EM than Qwen, but Qwen has higher RAG F1 and a much larger oracle advantage.
+
+\begin{table*}[t]
+\centering
+\small
+\caption{Frozen test scores over all 318 verified-Wikipedia-dev questions. Values are official TriviaQA percentages.}
+\label{tab:scores}
+\begin{tabular}{llrrrr}
+\toprule
+Model & Condition & EM & F1 & Mean input tokens & Errors \\
+\midrule
+Qwen2.5 1.5B 4-bit & Closed book & 22.96 & 34.82 & 67.7 & 0 \\
+Qwen2.5 1.5B 4-bit & BM25 RAG & 57.23 & 68.13 & 1,103.8 & 0 \\
+Qwen2.5 1.5B 4-bit & Oracle & 65.72 & 75.74 & 1,940.0 & 0 \\
+SmolLM2 1.7B 4-bit & Closed book & 28.30 & 35.20 & 69.9 & 0 \\
+SmolLM2 1.7B 4-bit & BM25 RAG & 51.26 & 59.56 & 1,150.9 & 0 \\
+SmolLM2 1.7B 4-bit & Oracle & 27.67 & 44.55 & 2,012.4 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Retrieval.}
+Independent alias coverage on the test set is 67.92\% at rank 1, 91.19\% at rank 5, and 94.03\% at rank 10. RAG's actually supplied context retains 91.19\% coverage because no RAG prefix was truncated by the token budget. Oracle candidate coverage is 100\%, and oracle supplied-context alias coverage is 99.69\%. For one question, the official ground-truth rule selected a candidate that did not match the narrower normalized-alias replay; that distinction is retained.
+
+\input{generated/qa-alias-conditional.tex}
+
+\paragraph{Correctness and alias coverage.}
+Table~\ref{tab:alias-conditional} summarizes quality conditional on a normalized official alias in the supplied chunks. Both models have 290 alias-present and 28 alias-absent questions. Qwen's error rate with an alias is \QwenAliasPresentError\%; SmolLM2's is \SmolAliasPresentError\%. These are post-hoc lexical conditionals. Alias presence does not verify semantic sufficiency, and no-alias success can reflect several sources of knowledge.
+
+\paragraph{Closed book to RAG.}
+Table~\ref{tab:transitions} shows paired exact-match transitions. Qwen changes from closed-book correct to RAG incorrect on 24 questions and from incorrect to correct on 133. SmolLM2 has 30 hurts and 103 helps. Parentheses give mean question-level F1 deltas. Within unchanged EM categories, \QwenSameEMDifferentPredictions/\QwenSameEM\ Qwen pairs and \SmolSameEMDifferentPredictions/\SmolSameEM\ SmolLM2 pairs have different cleaned predictions.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Closed-book to RAG exact-match transitions. Parentheses report mean F1 delta within the cell.}
+\label{tab:transitions}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Model & Closed book & RAG correct & RAG incorrect \\
+\midrule
+Qwen & Correct & 49 & 24 (-75.67 pp) \\
+Qwen & Incorrect & 133 (+85.44 pp) & 112 \\
+Smol & Correct & 60 & 30 (-73.65 pp) \\
+Smol & Incorrect & 103 (+90.78 pp) & 125 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Examples.}
+Both models improve on the Habsburg-name question (accepted answer \emph{Switzerland}). Qwen's mechanical-shark answer changes from correct \emph{Bruce} to \emph{Baxter}. SmolLM2 changes its correct Spitfire-producer answer \emph{Supermarine} to \emph{Vickers-Armstrongs}.
+
+\paragraph{Model comparison.}
+Paired Qwen-minus-Smol differences use 5,000 bootstrap resamples of the 318 paired questions, sampled with replacement, and receive no causal interpretation. Closed book gives $-5.35$ EM points (95\% CI $[-11.32, 0.63]$) and $-0.38$ F1 points (95\% CI $[-5.76, 4.69]$). RAG gives $+5.97$ EM points (95\% CI $[-0.31, 12.26]$) and $+8.57$ F1 points (95\% CI $[3.34, 13.79]$). Oracle gives $+38.05$ EM points (95\% CI $[31.45, 44.65]$) and $+31.19$ F1 points (95\% CI $[26.08, 36.35]$). Intervals are descriptive for this fixed test set and do not guarantee population performance.
+
+\paragraph{Context and Smol oracle degradation.}
+RAG introduces no token-budget truncation. Oracle context is truncated for 128 of 318 questions, with 3,466 candidate chunks omitted in total and at most 183 omitted for a question. SmolLM2's oracle performance is lower than its RAG result despite higher lexical coverage. The mean oracle input is 2,012.4 tokens versus 1,150.9 for RAG, and SmolLM2's native rendered prompts also differ from Qwen's. We report an oracle-condition difference in which input length is a possible confound; the experiment does not isolate a cause.
+
+\section{Fine-Tuning with Noisy Context}
+We adapt Qwen3-4B-Instruct-2507 under NF4 double quantization and FP16 compute. QLoRA applies rank 16, alpha 32, and dropout 0.05 to attention and MLP projection layers. The main recipe uses 5,000 unique original-training questions, seed 42, one epoch, microbatch 1, and accumulation 8. All 625 optimizer updates succeed. Each context contains one lexical alias-bearing support passage and one to four distinct alias-negative BM25 distractors. Support position is determined after tokenizer fitting. The historical 1k recipe uses natural BM25 top-five contexts. Lexical alias occurrence approximates evidence relevance without human annotation.
+
+All three versions use identical frozen questions and prompts across versions, with greedy decoding up to 24 new tokens. The matrix contains 2,862 unique predictions with zero recorded evaluation errors. Table~\ref{tab:adaptation} shows the official scores. In RAG, 5k improves over base by 5.97 EM points (paired 95\% CI [1.57, 10.39]) and 3.08 F1 points ([0.04, 6.43]). There are 35 gains and 16 losses in exact-match correctness. For 1k, the improvements are 5.97 EM and 3.35 F1 points. The 5k--1k difference is 0 EM points (CI [$-3.14$, 3.14]) and $-0.27$ F1 points (CI [$-2.82$, 2.17]). The intervals use 2,000 paired question bootstrap resamples. The recipes differ in context construction and size, confounding a training-size interpretation.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Qwen3-4B official test EM/F1 (\%) for each version, on 318 questions per condition.}
+\label{tab:adaptation}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Version & Closed book & RAG & Oracle \\
+\midrule
+Base & 41.51/47.86 & 78.93/84.92 & 83.96/89.58 \\
+1k & 44.34/49.43 & 84.91/88.27 & 88.68/91.73 \\
+5k & 39.31/44.22 & 84.91/88.00 & 87.11/91.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The frozen retrieval has Recall@1/5/10 of 68.87/91.51/94.34\%. On the 291 alias-present and 27 alias-absent RAG contexts, base achieves respective EM of 83.85 and 25.93, while 5k achieves 90.03 and 29.63. The 1k adapter scores 89.00 and 40.74. The main adapter's closed-book performance decreases, which motivates keeping evaluation across all three conditions. The course test was historically inspected and reused for this extension, so the intervals measure paired question-level uncertainty for these saved versions alone.
+
+Training resumed from checkpoint 590 on Kaggle after interruption on Colab. The final 35 updates required approximately 1,272 seconds on a Tesla T4. Total training cost across sessions is unavailable. Recorded inference totals for the 954 predictions per version were 1,091, 1,268, and 1,272 seconds, respectively. All versions processed the same 748,771 input tokens and had 4.76 GiB maximum recorded evaluation allocation. The times cover generation calls and exclude startup. The audit verifies complete prediction coverage, scores, training-completion metadata, paired deltas and cost fields. The repository records the precise model revision, migration environment, checkpoint verification, and scorer hash.
+
+\section{Exploratory Decision-Model Control}
+We also study zero-shot Kev-0.8B with the local Qwen2.5 generator on the same 30 previously exposed validation questions. The initial controller starts with two passages and chooses answer, expand to five, or abstain. It answers 27 questions, abstains three times, and never expands. In three option-order ablations, fixed top-two and Kev both reach 36.67 EM / 46.67 F1 with the same 11 correct questions every time. Kev has three to four abstentions and averages 0.478 seconds per question versus 0.336 for fixed top-two. Fixed top-five reaches 50.00 EM / 59.44 F1.
+
+Further variants use binary sufficiency, candidate verification, or pointwise Kev reranking of the frozen top-five pool. They obtain respectively 10, 12, and 14 exact matches, compared with 11 for fixed top-two and 15 for top-five. Binary sufficiency and candidate verification request three additional pre-ranked passages for 13 and 8 questions. The reranker uses a mean 4.83 controller calls and one generation call per question, takes 0.797 seconds per question, and scores 46.67 EM / 54.44 F1. Fixed top-five takes 0.630 seconds per question in that experiment. These development results show limited adaptive behavior and a preliminary ranking signal. Expansion reveals pre-ranked passages, so ranking computation is shared, and the reranker examines all available top-five passages. The small repeated sample and absence of calibration or fresh confirmation limit these findings.
+
+\section{Limitations and Conclusion}
+The corpus consists of supplied question-associated documents. Lexical oracle matching gives access to annotated answer strings, but evidence usability remains model-dependent. All comparisons use particular compact quantized models. Possible pretraining contamination, limited test size, one training seed, and the context-recipe confound constrain interpretation. The initial local comparison used a frozen test run, while the additional adapter comparison reused the historically inspected test. The Kev results describe a separate development experiment using a different reader/prompt. No comparison establishes a general end-to-end throughput gain.
+
+BM25 evidence improves both local readers. Qwen uses lexical oracle evidence more successfully than SmolLM2, whose performance decreases with that condition. QLoRA adaptation to noisy contexts increases the Qwen3 RAG accuracy under matched retrieval, and the larger training recipe ties the historical 1k adapter in EM. Kev's development results favor retaining fixed top-five RAG as the standard pipeline.
+
+\subsection*{Reproducibility and Artifact Provenance}
+The initial audit replays 1,908 scores, 9,222 BM25 ranks and 4,396 supplied chunks, and checks prompt hashes/counts against model-specific plans. Inference checks actual rendered prompts against those plans. The post-hoc analysis independently reconstructs \RetrievalRankEntries\ validation rank entries across \RetrievalRankingSets\ question-method rankings, verifies supplied-context alias flags and corrects holdout indices by question ID. It does not load tokenizers. Local inference required 1,452.38 seconds and peaked at 2.16 GiB of MLX allocation. The code, frozen protocols, model identities, scorer hash, per-question outputs, audits, and reproduction commands are available in the \href{https://github.com/edoardobesteghi/triviaqa-rag}{project repository}. The full fine-tuning and Kev records include training and controller configuration, evaluation costs, and development traces.
+
+\begingroup
+\footnotesize
+\setlength{\bibsep}{0.15em}
+\bibliographystyle{acl_natbib}
+\bibliography{references,project-references}
+\endgroup
+
+\end{document}

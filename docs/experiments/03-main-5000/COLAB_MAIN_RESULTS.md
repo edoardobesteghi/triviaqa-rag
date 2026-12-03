@@ -147,8 +147,4 @@ confirmation. The pilot/main context-recipe confound, one training seed,
 question-associated corpus and lexical evidence proxy limit generalization.
 No SOTA claim or test-driven retuning follows from these results.
 
-Training and the frozen comparison are complete. The next project work is to
-integrate these measured findings into the 4–6-page ACL report, correct its
-layout, update the poster and prepare the two-person presentation. The existing
-PDFs remain historical Experiment 1 drafts. Kev/decision-model experiments stay
-deferred; no further training is required to report this completed comparison.
+The [project report](../../report/project-report.pdf) presents the matched comparison alongside the historical local baseline. The [Kev study](../04-kev-development/README.md) uses a different reader and 30 development questions and has its own accuracy and cost comparisons.

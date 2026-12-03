@@ -1,6 +1,6 @@
 # Project status: main Qwen3 comparison completed and audited
 
-Updated 9 November 2026. Authors: Edoardo Besteghi and Luka Sagolj. Course:
+Updated 3 December 2026. Authors: Edoardo Besteghi and Luka Sagolj. Course:
 ATNLP. The user confirms that the professor approved the two-person team.
 Affiliation remains unspecified.
 
@@ -10,6 +10,8 @@ questions. RAG EM/F1 is **78.93/84.92** for base, **84.91/88.27** for the 1k
 adapter and **84.91/88.00** for the 5k adapter. The larger recipe provides no
 measured RAG advantage over the 1k checkpoint. The 318 questions were previously
 inspected; this is a reused one-seed evaluation.
+
+The [project report](report/project-report.pdf) covers the local baselines, the matched Qwen3 comparison and the exploratory Kev results. Its [LaTeX source](report/project-report.tex) is available for editing.
 
 Read the [full result note](experiments/03-main-5000/COLAB_MAIN_RESULTS.md) and
 [audited artifacts](../results/colab-main-2026-11-08/README.md).
@@ -33,7 +35,7 @@ smoke/pilot audit and PDF checks remain recorded with their own artifacts.
 The [six-page report](../output/pdf/triviaqa-two-model-final-report.pdf) is an
 Experiment 1 draft, not the final project report. The
 [poster](../output/pdf/triviaqa-two-model-final-poster-A1.pdf) remains the earlier
-baseline snapshot. The known ACL-layout issue still needs correction.
+baseline snapshot.
 
 ## Experiment 2: Colab Qwen3 QLoRA pilot
 
@@ -129,17 +131,19 @@ resume from the final archive or cross-environment bitwise equivalence is claime
 
 ## Remaining work, in order
 
-1. Integrate the completed base/1k/5k comparison and its limitations into the
-   4–6-page ACL report; condense the historical baseline and correct the layout.
-2. Update the poster, including the oracle diagram, and prepare the two-person
-   presentation using the measured findings.
-3. Confirm the affiliation, review reproducibility and prepare the final
-   submission package. The current experiment needs no further training.
+1. Review the integrated report and confirm the authors' affiliation.
+2. Update the poster and its oracle diagram, then rehearse the two-person presentation.
+3. Check the submission package against the course requirements.
 
 The earlier [Experiment 2 plan](experiments/02-evidence-pilot/PLAN.md) and
 24-case evidence-review queue are design/diagnostic records; they do not establish
-a completed paired-training method. Decision-model/Kev work is deferred until
-the core project is ready. No automation is created by this status document.
+a completed paired-training method.
+
+## Kev controller and reranking studies
+
+The local Qwen2.5 reader answered the same 30 previously inspected validation questions in all three studies. The initial controller scored 11/30 exact versus 15/30 for fixed top-5. In three option-order tests, Kev matched fixed top-2 on the same 11 questions, abstained three or four times and never expanded the evidence. In the semantic tests, binary sufficiency scored 10/30, candidate verification 12/30 and passage ranking 14/30. Ranking recovered three answers over fixed top-2. It also took 0.797 seconds per question on this Mac, versus 0.335 for top-2 and 0.630 for top-5. These comparisons share one BM25 search per question and use the same local reader throughout.
+
+Read the [initial comparison](experiments/04-kev-development/README.md), [three option-order tests](experiments/04-kev-development/TOP2_THREE_TESTS.md) and [semantic tests with call counts](experiments/04-kev-development/SEMANTIC_TESTS.md).
 
 ## Evaluation and delivery boundaries
 

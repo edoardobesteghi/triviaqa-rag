@@ -1,0 +1,67 @@
+{
+  "across_test_changes": [
+    {
+      "fixed_predictions": [
+        "Port Townsend",
+        "Port Townsend",
+        "Port Townsend"
+      ],
+      "kev_action_sequences": [
+        [
+          "answer"
+        ],
+        [
+          "abstain"
+        ],
+        [
+          "abstain"
+        ]
+      ],
+      "kev_predictions": [
+        "Port Townsend",
+        "",
+        ""
+      ],
+      "question_id": "tc_53"
+    }
+  ],
+  "artifact_sha256": {
+    "predictions.jsonl": "5e3f600bf06613c32058aedfc244687045f0b0eb2dd60d793bd7ecb62e924eeb",
+    "protocol.json": "774b7e7632d7a3d47dc1edb8a7d1bb1157d2ec292e3b2e14461e21b8f21925db",
+    "summary.json": "9d9ff1d2a7602cac9073b51f263d0b260e2237c9e1082662b1a035783aa29228"
+  },
+  "fixed_changed_questions": 0,
+  "kev_action_changed_questions": 1,
+  "kev_prediction_changed_questions": 1,
+  "limitations": "30 repeated development questions, not independent test samples. Option order and traversal/order vary; no best-permutation selection or generalization claim.",
+  "official_scores_recomputed": true,
+  "original_kev_replication_changed_ids": [],
+  "paired_transitions": {
+    "test_1_original": {
+      "both_correct": 11,
+      "both_wrong": 19,
+      "fixed_only_correct": 0,
+      "kev_only_correct": 0,
+      "same_two_chunk_answer_prompts": 27
+    },
+    "test_2_retrieve_first": {
+      "both_correct": 11,
+      "both_wrong": 19,
+      "fixed_only_correct": 0,
+      "kev_only_correct": 0,
+      "same_two_chunk_answer_prompts": 26
+    },
+    "test_3_abstain_first": {
+      "both_correct": 11,
+      "both_wrong": 19,
+      "fixed_only_correct": 0,
+      "kev_only_correct": 0,
+      "same_two_chunk_answer_prompts": 26
+    }
+  },
+  "protocol_and_source_verified": true,
+  "rows": 180,
+  "status": "verified",
+  "tests": 3,
+  "unique_questions": 30
+}

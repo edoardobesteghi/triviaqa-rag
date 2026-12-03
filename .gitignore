@@ -19,3 +19,7 @@ outputs/runs/
 
 # Local agent planning and execution records
 docs/agent-work/
+
+# Local model cache for the optional Kev experiments
+output/kev-runtime/
+output/kev-reproduction/

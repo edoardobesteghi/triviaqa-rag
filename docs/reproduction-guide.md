@@ -12,10 +12,16 @@ preparation, analysis, and LaTeX builds do not require model inference.
 
 ## Fresh checkout
 
-This guide reproduces Experiment 1, the local inference-only baseline. Its report
-and poster are baseline drafts. The separate Colab Qwen3 pilot is exploratory;
-use [its run guide](experiments/02-evidence-pilot/COLAB_FINETUNING.md) and
-[current project status](PROJECT_STATUS.md) for its pending execution/audit work.
+This guide reproduces the local baseline. For the completed Qwen3 experiment, see the [5k training guide](experiments/03-main-5000/COLAB_MAIN_5K.md) and [verified results](experiments/03-main-5000/COLAB_MAIN_RESULTS.md). The [Kev guide](experiments/04-kev-development/README.md) covers the separate development runs and their offline checks.
+
+To rebuild the [integrated report](report/project-report.pdf) from the repository root with a LaTeX installation and BibTeX, run:
+
+```bash
+cd docs/report
+latexmk -pdf -interaction=nonstopmode -halt-on-error project-report.tex
+```
+
+The baseline report and poster have their original build instructions below.
 
 Clone the course repository, enter its root, and create the environment:
 

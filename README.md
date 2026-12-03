@@ -4,7 +4,9 @@ An ATNLP project by Edoardo Besteghi and Luka Sagolj: BM25 retrieval over
 TriviaQA evidence documents, local generator baselines, and Qwen3 QLoRA
 fine-tuning on Colab and Kaggle. Each experiment preserves its data, settings and results.
 
-## Current status — 9 November 2026
+## Current status — 3 December 2026
+
+[Read the project report (PDF)](docs/report/project-report.pdf) · [LaTeX source](docs/report/project-report.tex) · [Kev experiments and reproduction](docs/experiments/04-kev-development/README.md)
 
 **Main experiment completed and independently audited:** Qwen3-4B QLoRA on
 5,000 training examples, 625 successful updates and zero skipped updates.
@@ -28,6 +30,7 @@ one-seed course-project results, not untouched confirmation or a SOTA claim.
 | Experiment 1: local inference baseline | Completed | Two models, three conditions, all 318 course-test questions |
 | Experiment 2: Colab Qwen3 fine-tuning | Completed development run | Base versus adapted model on 100 development questions |
 | Main 5k Qwen3 run | Completed and audited | Base / 1k / 5k, three conditions, all 318 course-test questions |
+| Kev-0.8B controller and passage ranking | Exploratory local evaluation | Three studies on the same 30 development questions with a fixed Qwen2.5 reader |
 
 Start with the [complete main results](docs/experiments/03-main-5000/COLAB_MAIN_RESULTS.md),
 [Kaggle continuation notebook](notebooks/04_kaggle_qlora_resume_590.ipynb),
@@ -38,6 +41,17 @@ Start with the [complete main results](docs/experiments/03-main-5000/COLAB_MAIN_
 [verified pilot results](results/colab-2026-11-08/README.md),
 [audited main artifacts](results/colab-main-2026-11-08/README.md), and
 [project status](docs/PROJECT_STATUS.md).
+
+### Which assignment extensions did we evaluate?
+
+| Extension | What the experiments establish |
+|---|---|
+| Fine-tuning with noisy context | Completed. QLoRA on 5,000 training questions with BM25 distractors increased RAG exact matches from 251 to 270 on the 318-question comparison. The 1k adapter also scored 270. [Results and paired intervals](docs/experiments/03-main-5000/COLAB_MAIN_RESULTS.md) |
+| Adaptive RAG | Development study. Kev could answer, expose more passages from an existing BM25 ranking, or abstain. In three comparisons against fixed top-2, both scored 11/30 each time. [Option-order tests](docs/experiments/04-kev-development/TOP2_THREE_TESTS.md) |
+| Reranking | Small-pool study. Kev selected two of up to five passages and scored 14/30, versus 11/30 for fixed top-2 and 15/30 for fixed top-5. The study measured QA and cost. A larger candidate pool and before/after Recall@k remain open. [Semantic tests and costs](docs/experiments/04-kev-development/SEMANTIC_TESTS.md) |
+| LLM-as-a-judge and RAG versus long context | Neither extension has been evaluated. |
+
+The Kev studies used the same 30 previously inspected validation questions throughout. A retrieval expansion exposed more passages from the original ranking. The number of independent questions stayed at 30 across repeated runs.
 
 ## Experiment 1 — local inference baseline
 
@@ -121,10 +135,7 @@ both comparison versions. The 5k recipe does not outperform the historical 1k
 checkpoint on this evaluation. Their different context construction prevents
 a controlled training-set-size conclusion.
 
-**Next:** integrate the measured comparison into the ACL report, update the
-poster and prepare the presentation. The complete nine-row table, uncertainty,
-retrieval and cost analysis are in the [result note](docs/experiments/03-main-5000/COLAB_MAIN_RESULTS.md).
-Decision-model/Kev work is deferred.
+The [project report](docs/report/project-report.pdf) discusses all three generator versions and the separate Kev development study. The [full results](docs/experiments/03-main-5000/COLAB_MAIN_RESULTS.md) include all nine scores, uncertainty, retrieval coverage and cost.
 The 318 test questions have already been evaluated; any later reuse must be
 disclosed and must not guide method selection. See [project status](docs/PROJECT_STATUS.md).
 
@@ -293,5 +304,5 @@ sweep. Results and drafts are preserved as the starting point for improvement.
 
 The Qwen3 pilot and the main 5k comparison are now complete. Their separate CUDA
 stack and larger model prevent interpreting differences from the MLX baseline
-as an isolated training effect. Final report integration, ACL formatting,
-poster updates and the presentation remain pending as recorded above.
+as an isolated training effect. The integrated report is ready for team review.
+The poster and oral presentation still need updating.
