@@ -1,0 +1,425 @@
+[
+  {
+    "changed_models": [],
+    "historical_candidates": 24,
+    "historical_chunk_ids": [
+      "Jude_the_Apostle.txt#0",
+      "Jude_the_Apostle.txt#1",
+      "Jude_the_Apostle.txt#2",
+      "Jude_the_Apostle.txt#3",
+      "Jude_the_Apostle.txt#4",
+      "Jude_the_Apostle.txt#5",
+      "Jude_the_Apostle.txt#6",
+      "Jude_the_Apostle.txt#7",
+      "Jude_the_Apostle.txt#8",
+      "Jude_the_Apostle.txt#9",
+      "Jude_the_Apostle.txt#10",
+      "Jude_the_Apostle.txt#11",
+      "Jude_the_Apostle.txt#12"
+    ],
+    "historical_included": 13,
+    "question_id": "qz_3358",
+    "strict_candidates": 21,
+    "strict_chunk_ids": [
+      "Jude_the_Apostle.txt#0",
+      "Jude_the_Apostle.txt#1",
+      "Jude_the_Apostle.txt#2",
+      "Jude_the_Apostle.txt#3",
+      "Jude_the_Apostle.txt#4",
+      "Jude_the_Apostle.txt#5",
+      "Jude_the_Apostle.txt#6",
+      "Jude_the_Apostle.txt#7",
+      "Jude_the_Apostle.txt#8",
+      "Jude_the_Apostle.txt#9",
+      "Jude_the_Apostle.txt#10",
+      "Jude_the_Apostle.txt#11",
+      "Jude_the_Apostle.txt#12"
+    ],
+    "strict_included": 13
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 18,
+    "historical_chunk_ids": [
+      "Leaf.txt#0",
+      "Leaf.txt#1",
+      "Leaf.txt#7",
+      "Koala.txt#0",
+      "Koala.txt#1",
+      "Koala.txt#8",
+      "Koala.txt#9",
+      "Koala.txt#18",
+      "Koala.txt#19",
+      "Koala.txt#20",
+      "Koala.txt#24",
+      "Koala.txt#25",
+      "Koala.txt#38",
+      "Koala.txt#44"
+    ],
+    "historical_included": 14,
+    "question_id": "qb_3200",
+    "strict_candidates": 13,
+    "strict_chunk_ids": [
+      "Leaf.txt#0",
+      "Leaf.txt#1",
+      "Leaf.txt#7",
+      "Koala.txt#8",
+      "Koala.txt#9",
+      "Koala.txt#20",
+      "Koala.txt#24",
+      "Koala.txt#25",
+      "Koala.txt#38",
+      "Koala.txt#45",
+      "Koala.txt#46",
+      "Koala.txt#68",
+      "Koala.txt#69"
+    ],
+    "strict_included": 13
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 20,
+    "historical_chunk_ids": [
+      "The_Last_of_the_Mohicans.txt#7",
+      "The_Last_of_the_Mohicans.txt#8",
+      "The_Last_of_the_Mohicans.txt#9",
+      "The_Last_of_the_Mohicans.txt#10",
+      "The_Last_of_the_Mohicans.txt#11",
+      "The_Last_of_the_Mohicans.txt#12",
+      "The_Last_of_the_Mohicans.txt#13",
+      "The_Last_of_the_Mohicans.txt#14",
+      "The_Last_of_the_Mohicans.txt#15",
+      "The_Last_of_the_Mohicans.txt#20",
+      "The_Last_of_the_Mohicans.txt#29",
+      "The_Last_of_the_Mohicans.txt#30"
+    ],
+    "historical_included": 12,
+    "question_id": "qb_8589",
+    "strict_candidates": 11,
+    "strict_chunk_ids": [
+      "The_Last_of_the_Mohicans.txt#20",
+      "The_Last_of_the_Mohicans.txt#29",
+      "The_Last_of_the_Mohicans.txt#30",
+      "Natty_Bumppo.txt#0",
+      "Natty_Bumppo.txt#1",
+      "Natty_Bumppo.txt#3",
+      "Natty_Bumppo.txt#4",
+      "Natty_Bumppo.txt#5",
+      "Natty_Bumppo.txt#6",
+      "Natty_Bumppo.txt#7",
+      "Natty_Bumppo.txt#8"
+    ],
+    "strict_included": 11
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 8,
+    "historical_chunk_ids": [
+      "Age_of_consent.txt#14",
+      "Age_of_consent.txt#15",
+      "Age_of_consent.txt#17",
+      "Age_of_consent.txt#21",
+      "Age_of_consent.txt#23",
+      "Age_of_consent.txt#24",
+      "Age_of_consent.txt#26",
+      "Age_of_consent.txt#27"
+    ],
+    "historical_included": 8,
+    "question_id": "qb_9573",
+    "strict_candidates": 2,
+    "strict_chunk_ids": [
+      "Age_of_consent.txt#26",
+      "Age_of_consent.txt#27"
+    ],
+    "strict_included": 2
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 6,
+    "historical_chunk_ids": [
+      "Margay.txt#0",
+      "Margay.txt#2",
+      "Margay.txt#4",
+      "Margay.txt#8",
+      "Margay.txt#9",
+      "Margay.txt#10"
+    ],
+    "historical_included": 6,
+    "question_id": "wh_4195",
+    "strict_candidates": 2,
+    "strict_chunk_ids": [
+      "Margay.txt#9",
+      "Margay.txt#10"
+    ],
+    "strict_included": 2
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 5,
+    "historical_chunk_ids": [
+      "FIBA_Basketball_World_Cup.txt#5",
+      "FIBA_Basketball_World_Cup.txt#6",
+      "FIBA_Basketball_World_Cup.txt#7",
+      "FIBA_Basketball_World_Cup.txt#27",
+      "FIBA_Basketball_World_Cup.txt#28"
+    ],
+    "historical_included": 5,
+    "question_id": "qw_449",
+    "strict_candidates": 1,
+    "strict_chunk_ids": [
+      "FIBA_Basketball_World_Cup.txt#28"
+    ],
+    "strict_included": 1
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 22,
+    "historical_chunk_ids": [
+      "Christianity_in_the_16th_century.txt#0",
+      "Christianity_in_the_16th_century.txt#4",
+      "Christianity_in_the_16th_century.txt#7",
+      "Christianity_in_the_16th_century.txt#12",
+      "Christianity_in_the_16th_century.txt#13",
+      "Christianity_in_the_16th_century.txt#26",
+      "Christianity_in_the_16th_century.txt#45",
+      "Christianity_in_the_16th_century.txt#46",
+      "Christianity_in_the_16th_century.txt#49",
+      "Christianity_in_the_16th_century.txt#54",
+      "Christianity_in_the_16th_century.txt#55",
+      "Christianity_in_the_16th_century.txt#62",
+      "Belief.txt#30",
+      "Belief.txt#31"
+    ],
+    "historical_included": 14,
+    "question_id": "qw_15678",
+    "strict_candidates": 17,
+    "strict_chunk_ids": [
+      "Christianity_in_the_16th_century.txt#0",
+      "Christianity_in_the_16th_century.txt#4",
+      "Christianity_in_the_16th_century.txt#12",
+      "Christianity_in_the_16th_century.txt#13",
+      "Christianity_in_the_16th_century.txt#26",
+      "Christianity_in_the_16th_century.txt#54",
+      "Christianity_in_the_16th_century.txt#55",
+      "Belief.txt#30",
+      "Belief.txt#31",
+      "Belief.txt#32",
+      "Faith.txt#8",
+      "Faith.txt#9",
+      "Faith.txt#10",
+      "Faith.txt#17",
+      "Faith.txt#21"
+    ],
+    "strict_included": 15
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 44,
+    "historical_chunk_ids": [
+      "Mauritania.txt#0",
+      "Mauritania.txt#1",
+      "Mauritania.txt#2",
+      "Mauritania.txt#3",
+      "Mauritania.txt#4",
+      "Mauritania.txt#5",
+      "Mauritania.txt#6",
+      "Mauritania.txt#7",
+      "Mauritania.txt#8",
+      "Mauritania.txt#9",
+      "Mauritania.txt#10",
+      "Mauritania.txt#11",
+      "Mauritania.txt#12"
+    ],
+    "historical_included": 13,
+    "question_id": "odql_3663",
+    "strict_candidates": 1,
+    "strict_chunk_ids": [
+      "Mauritania.txt#0"
+    ],
+    "strict_included": 1
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 15,
+    "historical_chunk_ids": [
+      "Libya.txt#2",
+      "Libya.txt#3",
+      "Libya.txt#23",
+      "Libya.txt#24",
+      "Libya.txt#25",
+      "Libya.txt#26",
+      "Muammar_Gaddafi.txt#0",
+      "Muammar_Gaddafi.txt#1",
+      "Muammar_Gaddafi.txt#7",
+      "Muammar_Gaddafi.txt#12",
+      "Muammar_Gaddafi.txt#15",
+      "Muammar_Gaddafi.txt#16",
+      "Muammar_Gaddafi.txt#17"
+    ],
+    "historical_included": 13,
+    "question_id": "odql_9121",
+    "strict_candidates": 3,
+    "strict_chunk_ids": [
+      "Libya.txt#2",
+      "Libya.txt#3",
+      "Libya.txt#23"
+    ],
+    "strict_included": 3
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 7,
+    "historical_chunk_ids": [
+      "Acids_in_wine.txt#1",
+      "Acids_in_wine.txt#2",
+      "Acids_in_wine.txt#3",
+      "Acids_in_wine.txt#4",
+      "Acids_in_wine.txt#5",
+      "Acids_in_wine.txt#12",
+      "Acids_in_wine.txt#20"
+    ],
+    "historical_included": 7,
+    "question_id": "odql_10620",
+    "strict_candidates": 6,
+    "strict_chunk_ids": [
+      "Acids_in_wine.txt#2",
+      "Acids_in_wine.txt#3",
+      "Acids_in_wine.txt#4",
+      "Acids_in_wine.txt#5",
+      "Acids_in_wine.txt#12",
+      "Acids_in_wine.txt#20"
+    ],
+    "strict_included": 6
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 2,
+    "historical_chunk_ids": [
+      "Charcot–Marie–Tooth_disease.txt#0",
+      "Charcot–Marie–Tooth_disease.txt#1"
+    ],
+    "historical_included": 2,
+    "question_id": "odql_12631",
+    "strict_candidates": 1,
+    "strict_chunk_ids": [
+      "Charcot–Marie–Tooth_disease.txt#1"
+    ],
+    "strict_included": 1
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 8,
+    "historical_chunk_ids": [
+      "Bob_Dylan.txt#21",
+      "Bob_Dylan.txt#56",
+      "Bob_Dylan.txt#57",
+      "Bob_Dylan.txt#83",
+      "Bob_Dylan.txt#84",
+      "It_Ain't_Me_Babe.txt#0",
+      "It_Ain't_Me_Babe.txt#1",
+      "It_Ain't_Me_Babe.txt#3"
+    ],
+    "historical_included": 8,
+    "question_id": "bt_189",
+    "strict_candidates": 6,
+    "strict_chunk_ids": [
+      "Bob_Dylan.txt#21",
+      "Bob_Dylan.txt#56",
+      "Bob_Dylan.txt#57",
+      "Bob_Dylan.txt#83",
+      "Bob_Dylan.txt#84",
+      "It_Ain't_Me_Babe.txt#3"
+    ],
+    "strict_included": 6
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 2,
+    "historical_chunk_ids": [
+      "The_Sting.txt#8",
+      "The_Sting.txt#9"
+    ],
+    "historical_included": 2,
+    "question_id": "bt_1839",
+    "strict_candidates": 0,
+    "strict_chunk_ids": [],
+    "strict_included": 0
+  },
+  {
+    "changed_models": [
+      "qwen2.5_1.5b_instruct_4bit",
+      "smollm2_1.7b_instruct_mlx_4bit"
+    ],
+    "historical_candidates": 53,
+    "historical_chunk_ids": [
+      "Karate.txt#0",
+      "Karate.txt#1",
+      "Karate.txt#2",
+      "Karate.txt#3",
+      "Karate.txt#4",
+      "Karate.txt#5",
+      "Karate.txt#6",
+      "Karate.txt#7",
+      "Karate.txt#9",
+      "Karate.txt#10",
+      "Karate.txt#11",
+      "Karate.txt#12",
+      "Karate.txt#13"
+    ],
+    "historical_included": 13,
+    "question_id": "qg_2013",
+    "strict_candidates": 23,
+    "strict_chunk_ids": [
+      "Karate.txt#0",
+      "Karate.txt#1",
+      "Karate.txt#2",
+      "Karate.txt#4",
+      "Karate.txt#5",
+      "Karate.txt#6",
+      "Karate.txt#7",
+      "Karate.txt#13",
+      "Karate.txt#24",
+      "Karate.txt#32",
+      "Karate.txt#33",
+      "Karate.txt#34",
+      "Karate.txt#37"
+    ],
+    "strict_included": 13
+  }
+]

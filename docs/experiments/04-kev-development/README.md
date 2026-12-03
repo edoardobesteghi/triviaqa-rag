@@ -162,7 +162,7 @@ keep the Kev server in one terminal:
 .venv/bin/python scripts/setup_kev_local.py --serve
 ```
 
-The first run downloads public weights and the pinned upstream serving source.
+The first run downloads the public adapter at commit `bf75a6a8848ea6960ff2ed108d9ed44c2941174f` and verifies that it declares the original Qwen3.5 base at commit `dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68`. Existing caches are checked against the same revisions and stored file hashes.
 The environment, package cache and model cache stay under ignored
 `output/kev-runtime/`; the main project environment is not upgraded. No Modal,
 hosted inference, training or paid services are used. The upstream dependency

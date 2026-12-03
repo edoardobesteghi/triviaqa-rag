@@ -6,7 +6,9 @@ fine-tuning on Colab and Kaggle. Each experiment preserves its data, settings an
 
 ## Current status — 3 December 2026
 
-[Download the project report (PDF)](https://github.com/edoardobesteghi/triviaqa-rag/raw/refs/heads/main/docs/report/project-report.pdf) · [Preview on GitHub](docs/report/project-report.pdf) · [LaTeX source](docs/report/project-report.tex) · [Kev experiments and reproduction](docs/experiments/04-kev-development/README.md)
+[Download the report](docs/report/project-report.pdf?raw=1) · [Report preview](docs/report/project-report.pdf) · [A1 poster](docs/poster/project-poster.pdf?raw=1) · [Two-speaker presentation and Q&A](docs/presentation/project-talk.md)
+
+The [report source](docs/report/project-report.tex), [poster source](docs/poster/project-poster.tex) and [reproduction guide](docs/reproduction-guide.md) include the data and build instructions for these materials. To check the published scores and PDF page counts, run `python3 scripts/verify_project_materials.py` from the repository root with Poppler's `pdfinfo` on your path.
 
 **Main experiment completed and independently audited:** Qwen3-4B QLoRA on
 5,000 training examples, 625 successful updates and zero skipped updates.
@@ -305,4 +307,4 @@ sweep. Results and drafts are preserved as the starting point for improvement.
 The Qwen3 pilot and the main 5k comparison are now complete. Their separate CUDA
 stack and larger model prevent interpreting differences from the MLX baseline
 as an isolated training effect. The integrated report is ready for team review.
-The poster and oral presentation still need updating.
+The A1 poster and speaker notes are ready for a team rehearsal. The [alias-only oracle replay](docs/analysis/alias-only-oracle.md) documents the course definition and its effect on the two local readers.

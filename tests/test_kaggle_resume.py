@@ -35,6 +35,13 @@ BUNDLE_DIR = ROOT / "output/colab-main-5000/triviaqa_colab_main_5000_bundle"
 BUNDLE_ZIP = ROOT / "output/colab-main-5000/triviaqa_colab_main_5000_bundle.zip"
 
 
+@pytest.fixture(scope="module", autouse=True)
+def extracted_bundle(published_main_bundle: Path):
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setitem(globals(), "BUNDLE_DIR", published_main_bundle)
+        yield
+
+
 def write_json(path: Path, value: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
@@ -233,10 +240,8 @@ def retarget_checkpoint(source: Path, destination: Path, step: int) -> None:
 
 def test_support_archive_contains_launcher_and_matching_manifest() -> None:
     path = ROOT / "output/kaggle-resume-590/triviaqa-kaggle-support-590.zip"
-    summary = json.loads(
-        (path.parent / "preparation_summary.json").read_text(encoding="utf-8")
-    )
-    assert sha256_file(path) == summary["support_zip_sha256"]
+    support_sha256 = sha256_file(path)
+    assert support_sha256 == "fb974fe0f468c7ac6ef79ffb1caae8c26f89ec97f4882dd2c3c9b11a5df0c6c2"
     with zipfile.ZipFile(path) as archive:
         names = set(archive.namelist())
         manifest = json.loads(archive.read("manifest.json"))
@@ -254,7 +259,7 @@ def test_support_archive_contains_launcher_and_matching_manifest() -> None:
     notebook = (ROOT / "notebooks/04_kaggle_qlora_resume_590.ipynb").read_text(
         encoding="utf-8"
     )
-    assert summary["support_zip_sha256"] in notebook
+    assert support_sha256 in notebook
     for source in sources.values():
         assert sha256_file(source) in notebook
 

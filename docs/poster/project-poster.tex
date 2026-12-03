@@ -1,0 +1,217 @@
+\RequirePackage{fix-cm}
+\documentclass[12pt]{article}
+\usepackage[paperwidth=594mm,paperheight=841mm,margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5mm}
+\setlength{\fboxsep}{0pt}
+\definecolor{ink}{HTML}{162B35}
+\definecolor{paper}{HTML}{FAF9F5}
+\definecolor{teal}{HTML}{125C64}
+\definecolor{deep}{HTML}{10404B}
+\definecolor{muted}{HTML}{49616B}
+\definecolor{pale}{HTML}{E5F0EF}
+\definecolor{gold}{HTML}{A75816}
+\definecolor{goldpale}{HTML}{FAECD8}
+\newcommand{\head}[1]{%
+  \par\vspace{6mm}{\color{teal}\rule{\linewidth}{1.3mm}}\par\vspace{2mm}%
+  {\fontsize{32}{36}\selectfont\bfseries\color{deep}#1}\par\vspace{3mm}}
+\newcommand{\body}[1]{{\fontsize{25}{32}\selectfont\raggedright #1\par}\vspace{2mm}}
+\newcommand{\note}[1]{{\fontsize{20}{25}\selectfont\color{muted}\raggedright #1\par}\vspace{2mm}}
+\newcommand{\metric}[3]{\begin{minipage}[t]{0.29\textwidth}
+  {\fontsize{58}{62}\selectfont\bfseries\color{teal}#1\par}\vspace{3mm}
+  {\fontsize{25}{30}\selectfont\bfseries #2\par}\vspace{1.5mm}
+  {\fontsize{21}{26}\selectfont\color{muted}#3}\par
+\end{minipage}}
+\hypersetup{
+  pdftitle={Retrieval-Augmented Trivia Question Answering with Compact Generators},
+  pdfauthor={Edoardo Besteghi and Luka Sagolj},
+  pdfsubject={ATNLP course project poster, December 2026}
+}
+\begin{document}
+\pagecolor{paper}
+\color{ink}
+\noindent\colorbox{deep}{%
+\begin{minipage}[t]{\textwidth}
+  \vspace{7mm}\hspace{8mm}%
+  \begin{minipage}{0.965\textwidth}
+    {\fontsize{23}{26}\selectfont\bfseries\color{white}ATNLP COURSE PROJECT}\par
+    \vspace{3mm}
+    {\fontsize{50}{55}\selectfont\bfseries\color{white}\raggedright
+    Retrieval-Augmented Trivia Question Answering\\[1mm] with Compact Generators\par}
+    \vspace{2mm}
+    {\fontsize{30}{37}\selectfont\color{white}Evidence and noisy-context fine-tuning}\par
+    \vspace{5mm}
+    {\fontsize{28}{34}\selectfont\color{white}Edoardo Besteghi and Luka Sagolj}
+  \end{minipage}
+  \vspace{7mm}
+\end{minipage}}\par
+\vspace{4mm}
+\noindent\colorbox{pale}{%
+\begin{minipage}[t]{\textwidth}
+  \vspace{6mm}\hspace{8mm}%
+  \metric{84.91\%}{Qwen3 RAG EM}{Both adapted models. Base: 78.93\%.}\hfill
+  \metric{+5.97 pp}{5k versus base in RAG}{95\% paired CI [1.57, 10.39] pp.}\hfill
+  \metric{91.19\%}{Alias Recall@5}{Strict normalized aliases on 318 questions.}%
+  \hspace{7mm}\par\vspace{6mm}
+\end{minipage}}\par
+
+\vspace{6mm}
+\noindent\begin{minipage}[t]{0.318\textwidth}
+\vspace{0pt}
+\head{1. Task and pipeline}
+\body{Answer TriviaQA questions using their associated Wikipedia documents. Evaluate the effect of retrieved evidence, model choice and adaptation to distractors.}
+\vspace{4mm}
+{\centering
+\begin{tikzpicture}[
+    >=stealth,
+    cell/.style={draw=teal,rounded corners=1.5mm,fill=white,align=center,
+                 text width=47mm,inner sep=3.2mm,font=\fontsize{21}{26}\selectfont},
+    arr/.style={->,color=teal,line width=1.5pt}
+  ]
+  \node[cell,text width=155mm,fill=pale,font=\fontsize{23}{28}\selectfont\bfseries] (q) at (0,0)
+    {Question + supplied documents};
+  \node[cell] (closed) at (-58mm,-30mm) {Closed book\\Question only};
+  \node[cell] (bm25) at (0,-30mm) {BM25\\Rank chunks};
+  \node[cell,draw=gold,fill=goldpale] (oracle) at (58mm,-30mm) {Oracle\\Filter all chunks for gold matches};
+  \node[cell] (ccontext) at (-58mm,-63mm) {No context};
+  \node[cell,fill=pale] (rcontext) at (0,-63mm) {RAG\\Top 5};
+  \node[cell,draw=gold,fill=goldpale] (ocontext) at (58mm,-63mm) {Gold-matched context};
+  \node[cell,text width=155mm,fill=pale,font=\fontsize{23}{28}\selectfont\bfseries] (gen) at (0,-95mm)
+    {Shared generator + short-answer prompt};
+  \node[cell,text width=155mm] (scorer) at (0,-120mm)
+    {Answer \(\rightarrow\) official EM and F1};
+  \draw[arr] (q.south -| closed.north) -- (closed.north);
+  \draw[arr] (q.south) -- (bm25.north);
+  \draw[arr,color=gold] (q.south -| oracle.north) -- (oracle.north);
+  \draw[arr] (closed) -- (ccontext);
+  \draw[arr] (bm25) -- (rcontext);
+  \draw[arr,color=gold] (oracle) -- (ocontext);
+  \draw[arr] (ccontext.south) -- (gen.north -| ccontext.south);
+  \draw[arr] (rcontext.south) -- (gen.north);
+  \draw[arr,color=gold] (ocontext.south) -- (gen.north -| ocontext.south);
+  \draw[arr] (gen) -- (scorer);
+\end{tikzpicture}\par}
+\vspace{3mm}
+\note{Oracle uses gold strings across the full pool. The local baseline keeps document order. Qwen3 keeps up to five matching chunks in BM25 order. Chunks use 140 words with 40-word overlap.}
+\head{2. Data and retrieval}
+\body{First 7,900 training-file questions form validation. The remaining 53,988 form training. Test uses all 318 verified-Wikipedia-dev questions.}
+\body{Retriever comparison on the first 200 validation questions (lexical alias recall, \%).}
+{\fontsize{23}{28}\selectfont\setlength{\tabcolsep}{10pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lrrr@{}}
+  \toprule
+  Retriever & @1 & @5 & @10\\
+  \midrule
+  BM25 & 49.0 & 78.0 & 88.5\\
+  Title BM25 & 48.5 & 77.0 & 88.0\\
+  TF-IDF cosine & 53.5 & 79.0 & 90.0\\
+  \bottomrule
+\end{tabular}}\par\vspace{2.8mm}
+\body{On a separate 200-question validation holdout, TF-IDF and BM25 both score 42.5 EM. RAG F1 is 51.73 for TF-IDF and 51.92 for BM25. Keep BM25.}
+\body{Qwen3 strict alias Recall@1/5/10 is 67.92/91.19/94.03\%. Accepted-string recall is 68.87/91.51/94.34\%.}
+\note{Qwen3 matching allows normalized aliases and human answers. Semantic usefulness can differ.}
+\end{minipage}\hfill%
+\begin{minipage}[t]{0.318\textwidth}
+\vspace{0pt}
+\head{3. Noisy-context QLoRA}
+\body{Qwen3-4B-Instruct-2507 uses NF4 double quantization, FP16 compute and LoRA rank 16, alpha 32, dropout 0.05.}
+\body{The 5k recipe uses 5,000 distinct original-training questions, one epoch and 625 successful optimizer updates. Each context has one lexical gold-matching passage and 1--4 BM25 distractors without a match.}
+\body{The earlier 1k adapter uses natural top-five BM25 contexts. Colab training resumed from step 590 on Kaggle (Tesla T4).}
+\head{4. Matched Qwen3 evaluation}
+\body{The same 318 questions, retrieval and prompts are used for all three versions. Scores are official EM/F1 (\%).}
+{\fontsize{23}{28}\selectfont\setlength{\tabcolsep}{12pt}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lrr@{}}
+  \toprule
+  Version / condition & EM & F1\\
+  \midrule
+  Base / closed book & 41.51 & 47.86\\
+  Base / RAG & 78.93 & 84.92\\
+  Base / oracle & 83.96 & 89.58\\
+  \midrule
+  1k / closed book & 44.34 & 49.43\\
+  1k / RAG & \bfseries84.91 & \bfseries88.27\\
+  1k / oracle & 88.68 & 91.73\\
+  \midrule
+  5k / closed book & 39.31 & 44.22\\
+  5k / RAG & \bfseries84.91 & 88.00\\
+  5k / oracle & 87.11 & 91.00\\
+  \bottomrule
+\end{tabular}}\par\vspace{2.8mm}
+\vspace{3mm}
+{\fontsize{26}{32}\selectfont\bfseries\color{deep}RAG exact matches}\par
+\begin{tikzpicture}[x=0.37mm,y=1mm]
+  \node[anchor=east,font=\fontsize{22}{27}\selectfont] at (-5,32) {Base};
+  \node[anchor=east,font=\fontsize{22}{27}\selectfont] at (-5,16) {1k};
+  \node[anchor=east,font=\fontsize{22}{27}\selectfont] at (-5,0) {5k};
+  \foreach \y/\v/\col in {32/251/muted,16/270/teal,0/270/teal}{
+    \fill[pale] (0,\y-4) rectangle (318,\y+4);
+    \fill[\col] (0,\y-4) rectangle (\v,\y+4);
+    \node[anchor=west,font=\fontsize{22}{27}\selectfont\bfseries] at (320,\y) {\v};
+  }
+  \draw[muted,line width=.7pt] (318,38) -- (318,-6);
+  \node[anchor=west,font=\fontsize{18}{22}\selectfont\color{muted}] at (318,-13) {318 max};
+\end{tikzpicture}\par
+\body{5k versus base gains 35 exact answers and loses 16. Its EM gain is +5.97 points (paired CI [1.57, 10.39]); F1 gains +3.08 points. Both adapters answer 270 questions exactly.}
+\body{The 5k closed-book score declines. The 1k and 5k recipes differ in context construction and sample size, with no measured 5k RAG improvement.}
+\end{minipage}\hfill%
+\begin{minipage}[t]{0.318\textwidth}
+\vspace{0pt}
+\head{5. Local inference baseline}
+\body{Two 4-bit models evaluated on the same 318 questions. Each condition has the same evidence prefix for both models, with a 3,072-token input budget.}
+{\fontsize{22}{28}\selectfont\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lrr@{}}
+  \toprule
+  Condition & Qwen2.5 1.5B & SmolLM2 1.7B\\
+  \midrule
+  Closed book & 22.96 / 34.82 & 28.30 / 35.20\\
+  RAG & 57.23 / 68.13 & 51.26 / 59.56\\
+  Oracle & 65.72 / 75.74 & 27.67 / 44.55\\
+  \bottomrule
+\end{tabular}}\par\vspace{2.8mm}
+\note{EM / F1 (\%). Table uses the frozen accepted-string oracle. Restricting it to normalized aliases gives Qwen2.5 65.41 / 75.35 and SmolLM2 27.99 / 44.49.}
+\body{With RAG, Qwen gains 133 exact answers and loses 24 versus closed book. SmolLM2 gains 103 and loses 30. For local Qwen, RAG EM is 61.0\% when an alias occurs and 17.9\% when absent.}
+\head{6. Exploring Kev}
+\body{Kev-0.8B makes decisions without changing the Qwen2.5 reader. Start from two passages, expand within the existing ranked pool, abstain or score passage relevance.}
+\body{Three studies reuse the same 30 validation questions. Fixed top-2 and Kev tie at 11/30 exact in every option-order trial.}
+{\fontsize{22}{28}\selectfont\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lrrr@{}}
+  \toprule
+  Semantic variant & Exact & F1 & s/q\\
+  \midrule
+  Fixed top-2 & 11 & 46.67 & 0.335\\
+  Fixed top-5 & 15 & 59.44 & 0.630\\
+  Sufficiency gate & 10 & 41.67 & 0.561\\
+  Candidate verifier & 12 & 50.00 & 0.731\\
+  Kev-ranked top-2 & 14 & 54.44 & 0.797\\
+  \bottomrule
+\end{tabular}}\par\vspace{2.8mm}
+\note{Exact out of 30, F1 in percent. Local seconds per question exclude startup and common ranking.}
+\body{The best Kev variant restores three correct answers over fixed top-2. It remains behind fixed top-5 on exact matches and takes longer. The explored selector ranks at most five BM25 passages.}
+\head{7. Experimental limits}
+\body{One training seed, an inspected and reused course test, question-associated documents and lexical support proxies. Kev uses an exposed development subset.}
+\end{minipage}\par
+\vspace{9mm}
+\noindent\colorbox{deep}{%
+\begin{minipage}[t]{\textwidth}
+  \vspace{6mm}\hspace{8mm}\begin{minipage}{0.965\textwidth}
+    {\fontsize{29}{34}\selectfont\bfseries\color{white}
+    Takeaway}\par
+    {\fontsize{27}{34}\selectfont\color{white}\raggedright
+    Sparse evidence substantially helps both local readers. QLoRA improves Qwen3 under matched retrieval. The 1k and 5k adapters tie in exact matches, and the Kev studies favor keeping fixed top-five BM25 RAG as the standard pipeline.\par}
+  \end{minipage}\par\vspace{6mm}
+\end{minipage}}\par
+\vfill
+{\fontsize{19}{24}\selectfont\color{muted}\raggedright
+Sources: Joshi et al. (2017), TriviaQA; Robertson \& Zaragoza (2009), BM25;
+Lewis et al. (2020), RAG; Dettmers et al. (2023), QLoRA; Zhang et al. (2024), RAFT.
+\hfill \href{https://github.com/edoardobesteghi/triviaqa-rag}{github.com/edoardobesteghi/triviaqa-rag}\par}
+\end{document}

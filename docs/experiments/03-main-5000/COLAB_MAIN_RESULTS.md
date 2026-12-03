@@ -72,10 +72,17 @@ cannot isolate a training-set-size effect.
 
 ## Retrieval and context-conditioned QA
 
-Current frozen lexical-alias Recall@1/5/10 is **68.87% / 91.51% / 94.34%**.
-An answer alias occurs in 291 supplied RAG contexts and is absent in 27.
+Using only the dataset's `NormalizedAliases`, as specified for retrieval in the course brief, Recall@1/5/10 is **67.92% / 91.19% / 94.03%** (216, 290 and 299 of 318). The archived Qwen3 diagnostic also accepts normalized human answers and yields **68.87% / 91.51% / 94.34%** (219, 291 and 300). The reader received the same BM25 texts under both calculations. One supplied RAG context changes subgroup.
 
-| RAG version | Alias present: EM / F1 (%) | Alias absent: EM / F1 (%) |
+| RAG version | Normalized alias present (290), EM / F1 (%) | Normalized alias absent (28), EM / F1 (%) |
+|---|---:|---:|
+| base | 84.14 / 89.66 | 25.00 / 35.84 |
+| pilot_1k | 88.97 / 92.66 | 42.86 / 42.86 |
+| main_5k | 90.00 / 93.04 | 32.14 / 35.79 |
+
+Reproduce the strict grouping and rescore all three sets of RAG answers with `python3 scripts/audit_course_alias_recall.py`. The command reads the published bundle and saved predictions. The table below reproduces the historical diagnostic under its broader definition.
+
+| RAG version | Accepted string present (291), EM / F1 (%) | Accepted string absent (27), EM / F1 (%) |
 |---|---:|---:|
 | base | 83.85 / 89.40 | 25.93 / 36.64 |
 | pilot_1k | 89.00 / 92.68 | 40.74 / 40.74 |
@@ -129,8 +136,6 @@ is kept locally and excluded from GitHub.
 - [Original compact ZIP](../../../results/colab-main-2026-11-08/exports/triviaqa-main-compact-results.zip):
   502,266 bytes, SHA256
   `78ef31fd86a3be4c866da5c3a03a7b642c5f9e83605d0e8cabd4fe7d1a261ee6`.
-- Native recovery SHA256:
-  `5d22c0c73c19a4edd5ea28b7d822c11089864b594bef3c9544131a7d6eaf4e57`.
 - Frozen input SHA256:
   `aa968a7adabe9f60e0d26aa14a92e096eabc23a4001536bdade2351ca6d1716b`.
 - Run fingerprint:

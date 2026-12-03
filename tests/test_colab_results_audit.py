@@ -28,6 +28,13 @@ BUNDLE_DIR = ROOT / "output/colab/triviaqa_colab_bundle"
 BUNDLE_ZIP = ROOT / "output/colab/triviaqa_colab_bundle.zip"
 
 
+@pytest.fixture(scope="module", autouse=True)
+def extracted_bundle(published_pilot_bundle: Path):
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setitem(globals(), "BUNDLE_DIR", published_pilot_bundle)
+        yield
+
+
 def write_json(path: Path, value: dict) -> None:
     atomic_write_json(path, value)
 

@@ -16,6 +16,9 @@ import urllib.request
 
 SOURCE_COMMIT = "6b719c3c3f367295f6ef336f4f751cf5ff970abc"
 MODEL = "jaredpalmer/kev-0.8b"
+MODEL_REVISION = "bf75a6a8848ea6960ff2ed108d9ed44c2941174f"
+BASE_MODEL = "Qwen/Qwen3.5-0.8B-Base"
+BASE_REVISION = "dc7cdfe2ee4154fa7e30f5b51ca41bfa40174e68"
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "output/kev-runtime"
 
@@ -96,26 +99,29 @@ def pin_model(runtime: Path) -> dict:
     program = '''
 import hashlib,json,os,sys
 from pathlib import Path
-from huggingface_hub import HfApi,snapshot_download
+from huggingface_hub import snapshot_download
 import torch
 pin=Path(sys.argv[1])
 prior=json.loads(pin.read_text()) if pin.exists() else None
-if prior and prior.get("model") != "jaredpalmer/kev-0.8b":
- raise RuntimeError("runtime contains another Kev model; use another directory")
-sha=prior["revision"] if prior else HfApi().model_info("jaredpalmer/kev-0.8b",revision="v1.0").sha
-path=Path(snapshot_download("jaredpalmer/kev-0.8b",revision=sha))
+model,sha,base,base_sha=sys.argv[2:]
+if prior and (prior.get("model"), prior.get("revision")) != (model, sha):
+ raise RuntimeError("runtime contains a different Kev release; use another directory")
+path=Path(snapshot_download(model,revision=sha))
 config=json.loads((path/"adapter_config.json").read_text())
 raw=torch.load(path/"head.pt",map_location="cpu",weights_only=True)
 meta={k:raw[k] for k in ["base","base_revision","lora","head_dim","temperature","weights_dtype"] if k in raw}
-if not meta.get("base_revision") or len(meta["base_revision"]) != 40:
- raise RuntimeError("Kev checkpoint must carry a pinned full base revision")
+if (meta.get("base"), meta.get("base_revision")) != (base, base_sha):
+ raise RuntimeError("Kev checkpoint base model differs from the original experiment")
 files={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in path.iterdir() if p.is_file()}
 if prior and (files != prior["files"] or meta != prior["meta"]):
  raise RuntimeError("cached Kev files or metadata differ from the saved pin")
-print(json.dumps({"model":"jaredpalmer/kev-0.8b","revision":sha,"snapshot":str(path),"adapter_config":config,"meta":meta,"files":files}))
+print(json.dumps({"model":model,"revision":sha,"snapshot":str(path),"adapter_config":config,"meta":meta,"files":files}))
 '''
-    done = subprocess.run([str(python), "-c", program, str(runtime / "model.json")], env=env, check=True,
-                          text=True, stdout=subprocess.PIPE)
+    done = subprocess.run(
+        [str(python), "-c", program, str(runtime / "model.json"),
+         MODEL, MODEL_REVISION, BASE_MODEL, BASE_REVISION],
+        env=env, check=True, text=True, stdout=subprocess.PIPE,
+    )
     model = json.loads(done.stdout.strip().splitlines()[-1])
     (runtime / "model.json").write_text(json.dumps(model, indent=2) + "\n")
     freeze = subprocess.run([str(python), "-m", "pip", "freeze"], env=env,
