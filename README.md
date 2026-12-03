@@ -6,7 +6,7 @@ fine-tuning on Colab and Kaggle. Each experiment preserves its data, settings an
 
 ## Current status — 3 December 2026
 
-[Read the project report (PDF)](docs/report/project-report.pdf) · [LaTeX source](docs/report/project-report.tex) · [Kev experiments and reproduction](docs/experiments/04-kev-development/README.md)
+[Download the project report (PDF)](https://github.com/edoardobesteghi/triviaqa-rag/raw/refs/heads/main/docs/report/project-report.pdf) · [Preview on GitHub](docs/report/project-report.pdf) · [LaTeX source](docs/report/project-report.tex) · [Kev experiments and reproduction](docs/experiments/04-kev-development/README.md)
 
 **Main experiment completed and independently audited:** Qwen3-4B QLoRA on
 5,000 training examples, 625 successful updates and zero skipped updates.
