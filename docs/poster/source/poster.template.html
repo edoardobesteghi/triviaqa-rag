@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Closed book, open book, cheat sheet: TriviaQA RAG poster (A2)</title>
+<meta name="author" content="Edoardo Besteghi and Luka Sagolj">
+<!--
+  Poster source. Do not open this file directly: run
+      .venv/bin/python scripts/build_poster.py
+  which fills the dollar-brace placeholders from the archived results and
+  writes docs/poster/poster.html, poster.pdf and poster-print.pdf.
+  Edit the copy here; numbers and charts come from the build script.
+  A literal dollar sign must be written as two dollar signs.
+-->
+<style>
+@font-face { font-family: "Fraunces"; src: url("source/fonts/Fraunces-VF.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Plex Sans"; src: url("source/fonts/IBMPlexSans-VF.ttf") format("truetype"); font-weight: 100 700; font-stretch: 85% 100%; font-style: normal; }
+@font-face { font-family: "Plex Mono"; src: url("source/fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Plex Mono"; src: url("source/fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; }
+
+/* A2 portrait, 420 x 594 mm. At 96 px per inch the sheet is 1587 x 2245 px.
+   Type scale, px and pt at print size: 18/13.5 notes and labels, 20/15 text,
+   24/18 answers and the short version, 32/24 headings, 48/36 figures, 64/48 title. */
+@page { size: 420mm 594mm; margin: 0; }
+
+:root {
+  /* A marked exam script: white paper, graphite, blue ballpoint, highlighter, red pen. */
+  --ink: #1F1E1C;
+  --ink2: #55514B;
+  --ink3: #75706A;
+  --rule: #D6D2CA;
+  --closed-hl: #E4E1DA;
+  --open: #2346C8;    --open-hl: #CFDAFF;
+  --cheat-hl: #FFE45C;
+  --red: #D2321F;
+}
+
+html, body { margin: 0; padding: 0; background: #FFFFFF; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+* { box-sizing: border-box; }
+p, h1, h2, h3, ol, figure { margin: 0; padding: 0; }
+p { text-wrap: pretty; }
+h2, h3 { text-wrap: balance; }
+b { font-weight: 500; color: var(--ink); }
+
+.poster {
+  width: 1587px; height: 2245px; overflow: hidden;
+  padding: 52px 60px 44px;
+  display: flex; flex-direction: column; gap: 20px;
+  color: var(--ink); background: #FFFFFF;
+  font-family: "Plex Sans", sans-serif; font-size: 20px; line-height: 28px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+figure svg { display: block; overflow: visible; }
+
+/* The signature: a highlighter stroke, only on the three condition names. */
+.hl { position: relative; z-index: 0; white-space: nowrap; }
+.hl::before {
+  content: ""; position: absolute; z-index: -1;
+  left: -0.12em; right: -0.12em; top: 0.18em; bottom: 0.04em;
+  background: var(--hl);
+  border-radius: 0.30em 0.08em 0.34em 0.10em / 0.10em 0.42em 0.12em 0.40em;
+  transform: rotate(-0.9deg) skewX(-8deg);
+}
+.hl-closed { --hl: var(--closed-hl); }
+.hl-open   { --hl: var(--open-hl); }
+.hl-cheat  { --hl: var(--cheat-hl); }
+
+/* ---------- header ---------- */
+.head {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr) 420px;
+  grid-template-areas: "t1 d1 by" "t2 d2 by" "t3 d3 by" "fi fi fi";
+  column-gap: 48px;
+}
+.head h1 { display: contents; }
+.tl {
+  font-family: "Fraunces", serif; font-weight: 500; font-size: 60px; line-height: 64px;
+  letter-spacing: -0.02em; font-variation-settings: "SOFT" 60, "WONK" 0, "opsz" 144;
+}
+.tl .hl::before { top: 0.22em; bottom: 0.06em; left: -0.06em; right: -0.08em; }
+.t1 { grid-area: t1; } .t2 { grid-area: t2; } .t3 { grid-area: t3; }
+.t1 .hl::before { transform: rotate(-0.6deg) skewX(-7deg); }
+.t2 .hl::before { transform: rotate(0.5deg) skewX(-9deg); }
+.t3 .hl::before { transform: rotate(-1.1deg) skewX(-6deg); }
+.def { align-self: center; font-size: 20px; line-height: 26px; color: var(--ink2); }
+.d1 { grid-area: d1; } .d2 { grid-area: d2; } .d3 { grid-area: d3; }
+.byline { grid-area: by; align-self: start; padding-left: 24px; border-left: 1.5px solid var(--rule); }
+.authors { font-family: "Fraunces", serif; font-weight: 500; font-size: 32px; line-height: 36px; font-variation-settings: "SOFT" 60, "opsz" 48; }
+.aff { margin-top: 12px; font-size: 20px; line-height: 28px; }
+.meta { margin-top: 4px; font-size: 18px; line-height: 24px; color: var(--ink2); }
+.finding { grid-area: fi; margin-top: 16px; padding-top: 12px; border-top: 2px solid var(--ink); display: grid; grid-template-columns: 180px minmax(0, 1fr); column-gap: 24px; align-items: baseline; }
+.finding .label { font-size: 18px; line-height: 24px; color: var(--ink2); }
+.finding .text { font-family: "Fraunces", serif; font-weight: 400; font-size: 24px; line-height: 32px; font-variation-settings: "SOFT" 40, "opsz" 36; }
+.finding .text b { font-weight: 600; }
+
+/* ---------- sections ---------- */
+.sec { border-top: 2px solid var(--ink); padding-top: 8px; min-width: 0; }
+.kick { font-family: "Plex Mono", monospace; font-size: 18px; line-height: 24px; color: var(--ink2); display: flex; justify-content: space-between; gap: 16px; }
+.kick .qn { color: var(--ink); font-weight: 500; margin-right: 12px; }
+h2 {
+  margin-top: 4px; font-family: "Fraunces", serif; font-weight: 500; font-size: 32px; line-height: 36px;
+  letter-spacing: -0.01em; font-variation-settings: "SOFT" 60, "opsz" 72;
+}
+h3 { margin-top: 12px; font-family: "Fraunces", serif; font-weight: 500; font-size: 22px; line-height: 28px; font-variation-settings: "SOFT" 50, "opsz" 36; }
+.answer { margin-top: 8px; font-size: 24px; line-height: 32px; font-weight: 500; }
+.answer::before { content: "A."; font-family: "Fraunces", serif; font-weight: 500; color: var(--ink3); margin-right: 8px; }
+.note { font-size: 18px; line-height: 26px; color: var(--ink2); }
+.gap8 { margin-top: 8px; } .gap12 { margin-top: 12px; }
+
+/* method beside the main result */
+.row1 { display: grid; grid-template-columns: 380px minmax(0, 1fr); column-gap: 48px; align-items: start; }
+.steps { list-style: none; margin-top: 16px; position: relative; }
+.steps::before { content: ""; position: absolute; left: 7px; top: 12px; bottom: 12px; width: 2px; background: var(--ink); }
+.steps li { position: relative; padding-left: 32px; font-size: 18px; line-height: 24px; color: var(--ink2); }
+.steps li + li { margin-top: 12px; }
+.steps li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #FFFFFF; border: 2px solid var(--ink); }
+.steps .verb { display: block; font-size: 20px; line-height: 24px; font-weight: 500; color: var(--ink); }
+.facts { margin-top: 16px; padding-top: 12px; border-top: 1.5px solid var(--rule); }
+.facts p + p { margin-top: 8px; }
+
+/* two-column body */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-items: start; }
+.stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+/* small answer tables (Q3, Q4) */
+.ba { width: 100%; border-collapse: collapse; margin-top: 12px; table-layout: fixed; }
+.ba th { text-align: left; font-weight: 400; font-size: 18px; line-height: 24px; color: var(--ink3); padding: 0 8px 4px 0; border-bottom: 1.5px solid var(--ink); }
+.ba td { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; font-size: 18px; line-height: 26px; }
+.ba td.qq { color: var(--ink2); }
+.ba td.out { font-family: "Plex Mono", monospace; white-space: nowrap; }
+.ba .mark { display: inline-block; vertical-align: -3px; margin-left: 8px; }
+.ba col.c1 { width: 40%; } .ba col.c2 { width: 26%; } .ba col.c3 { width: 34%; }
+
+/* Q4 */
+.strip { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+.strip .note { flex: 1; }
+.figs { display: grid; grid-template-columns: 1.25fr 1fr 1fr; column-gap: 24px; margin-top: 12px; padding: 8px 0; border-top: 1.5px solid var(--rule); border-bottom: 1.5px solid var(--rule); }
+.figs .v { font-family: "Fraunces", serif; font-weight: 500; font-size: 40px; line-height: 48px; font-variation-settings: "SOFT" 60, "opsz" 48; white-space: nowrap; }
+.figs .v span { font-family: "Plex Sans", sans-serif; font-weight: 300; color: var(--ink3); font-size: 28px; }
+.figs .l { font-size: 18px; line-height: 24px; color: var(--ink2); }
+
+/* conclusions and footer */
+.lessons ol { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; margin-top: 8px; counter-reset: l; }
+.lessons li { counter-increment: l; position: relative; padding-left: 32px; font-size: 18px; line-height: 26px; color: var(--ink2); }
+.lessons li::before { content: counter(l); position: absolute; left: 0; top: -4px; font-family: "Fraunces", serif; font-weight: 500; font-size: 28px; line-height: 32px; color: var(--ink3); }
+.foot { margin-top: auto; display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 24px; align-items: center; padding-top: 12px; border-top: 1.5px solid var(--rule); }
+.foot svg { width: 88px; height: 88px; display: block; }
+.foot .link { font-size: 20px; line-height: 28px; }
+.foot .link span { font-family: "Plex Mono", monospace; font-size: 18px; }
+.foot .refs { margin-top: 4px; font-size: 18px; line-height: 24px; color: var(--ink2); }
+</style>
+</head>
+<body>
+<div class="poster">
+
+<header class="head">
+  <h1>
+    <span class="tl t1"><span class="hl hl-closed">Closed book,</span></span>
+    <span class="tl t2"><span class="hl hl-open">open book,</span></span>
+    <span class="tl t3"><span class="hl hl-cheat">cheat sheet.</span></span>
+  </h1>
+  <p class="def d1"><b>Question only.</b> The model answers from memory.</p>
+  <p class="def d2"><b>Question + the 5 passages BM25 ranks highest.</b> Our retrieval-augmented (RAG) system.</p>
+  <p class="def d3"><b>Question + the passages that contain the answer.</b> The oracle: a diagnostic, not a real system.</p>
+  <div class="byline">
+    <p class="authors">Edoardo Besteghi<br>&amp; Luka Sagolj</p>
+    <p class="aff">University of the Basque Country (UPV/EHU)</p>
+    <p class="meta">ATNLP course project<br>Poster session, 10 December 2026</p>
+  </div>
+  <div class="finding">
+    <p class="label">The short version</p>
+    <p class="text">Five BM25 passages lift every model we tried by <b>${gain_min} to ${gain_max} exact-match points</b>. Fine-tuning Qwen3-4B on passages mixed with distractors adds <b>${ft_delta_em} more</b>, partly by teaching it to answer “40” instead of “40 days”.</p>
+  </div>
+</header>
+
+<div class="row1">
+  <section class="sec method">
+    <p class="kick"><span><span class="qn">0</span>Method</span></p>
+    <h2>How we tested</h2>
+    <ol class="steps">
+      <li><span class="verb">Split</span>each question’s own Wikipedia pages into 140-word passages</li>
+      <li><span class="verb">Rank</span>with BM25, k1 = 1.5, b = 0.75</li>
+      <li><span class="verb">Prompt</span>one short-answer prompt for all</li>
+      <li><span class="verb">Answer</span>greedy, at most 24 new tokens</li>
+      <li><span class="verb">Score</span>official script: exact match (EM), F1</li>
+    </ol>
+    <div class="facts note">
+      <p><b>Data.</b> Validation: the first ${n_validation} questions of wikipedia-train. Training: the other ${n_train}. Test: all ${n_test} of verified-wikipedia-dev, seen in earlier experiments and never tuned on.</p>
+    </div>
+  </section>
+
+  <section class="sec q1">
+    <p class="kick"><span><span class="qn">Q1</span>Main result</span><span>EM and F1, % of ${n_test} test questions</span></p>
+    <h2>How much does reading help?</h2>
+    <p class="answer">A lot: <span class="hl hl-open">open book</span> beats <span class="hl hl-closed">closed book</span> by ${gain_min} to ${gain_max} EM points for every model</p>
+    <figure class="gap12">${chart_conditions}</figure>
+    <p class="note gap8">SmolLM2’s <span class="hl hl-cheat">cheat sheet</span> falls below its closed book. Those prompts are long (${oracle_truncated} of ${n_test} cut to fit 3,072 tokens), but Qwen2.5 copes; we did not isolate the cause. Laptop and GPU runs differ in model, precision and hardware: compare within a group.</p>
+  </section>
+</div>
+
+<div class="cols">
+  <div class="stack">
+    <section class="sec q2">
+      <p class="kick"><span><span class="qn">Q2</span>Retrieval</span><span>Recall@k, test set</span></p>
+      <h2>Does BM25 find it?</h2>
+      <p class="answer">Usually: a gold alias is in the top 5 for ${recall5_count} of ${n_test}</p>
+      <figure class="gap12">${chart_recall}</figure>
+      <p class="note gap8">TF-IDF found a little more but tied on held-out EM (${holdout_em}), so BM25 stayed</p>
+      <figure class="gap12">${chart_present}</figure>
+      <p class="note gap8">Finding is not using: Qwen2.5 misses ${q25_present_wrong} answers it was handed and gets ${q25_absent_right} without them. An alias match is only a lexical proxy for evidence.</p>
+    </section>
+
+    <section class="sec q4">
+      <p class="kick"><span><span class="qn">Q4</span>Extension: noisy-context fine-tuning</span></p>
+      <h2>Does practicing with distractors help?</h2>
+      <p class="answer">Yes: +${ft_delta_em} EM, partly from shorter answers</p>
+      <div class="strip">${passage_strip}<p class="note">QLoRA on Qwen3-4B with ${ft_train_questions} training prompts, each one passage holding the answer among 1 to 4 BM25 distractors.</p></div>
+      <div class="figs">
+        <div><p class="v">${ft_base_right}<span> → </span>${ft_5k_right}</p><p class="l">right of ${n_test}, open book; 95% CI +${ft_ci_low} to +${ft_ci_high} EM</p></div>
+        <div><p class="v">${len_long_base}<span> → </span>${len_long_5k}</p><p class="l">answers of five or more words</p></div>
+        <div><p class="v">${ft_format_gains}<span> of </span>${ft_gained}</p><p class="l">gains were right answers with extra words</p></div>
+      </div>
+      <table class="ba">
+        <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+        <thead><tr><th>Question</th><th>Qwen3-4B</th><th>+ QLoRA</th></tr></thead>
+        <tbody>${before_after}</tbody>
+      </table>
+      <p class="note gap8">One seed. A 1k adapter with a different context recipe also gets ${ft_1k_right}.</p>
+    </section>
+  </div>
+
+  <div class="stack">
+    <section class="sec q3">
+      <p class="kick"><span><span class="qn">Q3</span>Error analysis</span><span>Qwen2.5-1.5B, one square per question</span></p>
+      <h2>Can reading hurt?</h2>
+      <p class="answer">Yes: ${q25_fixed} answers fixed, ${q25_broken} broken (SmolLM2: ${smol_fixed} and ${smol_broken})</p>
+      <figure class="gap12">${chart_waffle}</figure>
+      <table class="ba">
+        <colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
+        <thead><tr><th>Question</th><th><span class="hl hl-closed">closed book</span></th><th><span class="hl hl-open">open book</span></th></tr></thead>
+        <tbody>${example_rows}</tbody>
+      </table>
+      <p class="note gap8">“Switzerland” is in the top passages; “Bruce” is in none of the top 10</p>
+    </section>
+
+    <section class="sec q5">
+      <p class="kick"><span><span class="qn">Q5</span>Extension: adaptive RAG, reranking</span></p>
+      <h2>Pick passages smarter?</h2>
+      <p class="answer">Not yet: fixed top-5 beat every Kev variant</p>
+      <p class="note gap8">Kev-0.8B steers the Qwen2.5 reader: answer, show more of the BM25 ranking, or abstain. Its best variant ranks five passages, keeps two and is slower than top-5. Exploratory: the same ${kev_questions} already-seen validation questions in every run.</p>
+      <figure class="gap12">${chart_kev}</figure>
+    </section>
+  </div>
+</div>
+
+<section class="sec lessons">
+  <p class="kick"><span>Conclusions</span></p>
+  <h2>What we would tell the next team</h2>
+  <ol>
+    <li><b>Start with retrieval.</b> BM25 top-5 was the biggest gain for every model.</li>
+    <li><b>Count what it breaks.</b> For Qwen2.5: ${q25_fixed} answers fixed, ${q25_broken} broken.</li>
+    <li><b>Read the outputs.</b> Part of the fine-tuning gain was just shorter answers.</li>
+    <li><b>Try simple first.</b> Fixed top-5 beat the Kev passage picker.</li>
+  </ol>
+</section>
+
+<footer class="foot">
+  ${qr_svg}
+  <div>
+    <p class="link">Code, predictions and audits: <span>github.com/edoardobesteghi/triviaqa-rag</span></p>
+    <p class="refs">Joshi et al. 2017, TriviaQA · Robertson &amp; Zaragoza 2009, BM25 · Lewis et al. 2020, RAG · Dettmers et al. 2023, QLoRA · Zhang et al. 2024, RAFT</p>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
