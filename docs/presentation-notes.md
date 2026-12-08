@@ -1,4 +1,6 @@
-# Presentation notes
+# Experiment 1 presentation notes
+
+For the December poster session, use the [two-speaker presentation and Q&A](presentation/project-talk.md). The notes below describe the historical local inference baseline.
 
 ## Purpose
 

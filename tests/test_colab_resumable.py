@@ -492,10 +492,11 @@ def test_completed_smoke_rechecks_requested_inputs_before_writing_receipt(
 def test_production_run_stop_retry_never_advances_before_training(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
+    published_pilot_bundle: Path,
 ) -> None:
     import scripts.colab_qlora_resume as resume_module
 
-    bundle_dir = ROOT / "output/colab/triviaqa_colab_bundle"
+    bundle_dir = published_pilot_bundle
     bundle_zip = ROOT / "output/colab/triviaqa_colab_bundle.zip"
     bundle = resume_module.validate_bundle(bundle_dir, bundle_zip)
     run_dir = tmp_path / "run"
@@ -857,25 +858,22 @@ def test_notebook_hash_matches_built_bundle() -> None:
         for cell in notebook["cells"]
         if cell["cell_type"] == "code"
     )
-    summary = json.loads(
-        (ROOT / "output/colab/preparation_summary.json").read_text(
-            encoding="utf-8"
-        )
-    )
-    assert summary["bundle_zip_sha256"] in code
-    assert summary["checkpoint_format"].startswith("Transformers Trainer 5.22.1")
+    bundle_zip = ROOT / "output/colab/triviaqa_colab_bundle.zip"
+    assert sha256_file(bundle_zip) in code
+    with zipfile.ZipFile(bundle_zip) as archive:
+        protocol = json.loads(archive.read("protocol.json"))
+        runner = archive.read("colab_qlora_resume.py").decode("utf-8")
+    assert protocol["package_pins"]["transformers"] == "5.22.1"
+    assert "from transformers import Trainer, TrainingArguments" in runner
+    assert "save_only_model=False" in runner
 
 
-def test_bundle_contains_runner_and_keeps_scientific_bytes() -> None:
-    bundle = ROOT / "output/colab/triviaqa_colab_bundle"
+def test_bundle_contains_runner_and_keeps_scientific_bytes(
+    published_pilot_bundle: Path,
+) -> None:
+    bundle = published_pilot_bundle
     manifest = json.loads((bundle / "manifest.json").read_text(encoding="utf-8"))
-    summary = json.loads(
-        (ROOT / "output/colab/preparation_summary.json").read_text(encoding="utf-8")
-    )
     assert sha256_file(ROOT / "output/colab/triviaqa_colab_bundle.zip") == (
-        summary["bundle_zip_sha256"]
-    )
-    assert summary["bundle_zip_sha256"] == (
         "c0e58388878d3e846d23d554c25ddefadd33a8d54a9cb9171259e49c34b918e9"
     )
     with zipfile.ZipFile(ROOT / "output/colab/triviaqa_colab_bundle.zip") as archive:

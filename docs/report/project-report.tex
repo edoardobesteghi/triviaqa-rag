@@ -91,7 +91,7 @@ SmolLM2 1.7B 4-bit & Oracle & 27.67 & 44.55 & 2,012.4 & 0 \\
 \end{table*}
 
 \paragraph{Retrieval.}
-Independent alias coverage on the test set is 67.92\% at rank 1, 91.19\% at rank 5, and 94.03\% at rank 10. RAG's actually supplied context retains 91.19\% coverage because no RAG prefix was truncated by the token budget. Oracle candidate coverage is 100\%, and oracle supplied-context alias coverage is 99.69\%. For one question, the official ground-truth rule selected a candidate that did not match the narrower normalized-alias replay; that distinction is retained.
+Independent alias coverage on the test set is 67.92\% at rank 1, 91.19\% at rank 5, and 94.03\% at rank 10. RAG's actually supplied context retains 91.19\% coverage because no RAG prefix was truncated by the token budget. Oracle candidate coverage is 100\%, and oracle supplied-context alias coverage is 99.69\%. In a post-hoc replay with only \texttt{NormalizedAliases}, 317/318 questions retained oracle evidence. Across both readers, 610 identical rendered prompts reused their predictions and 26 changed prompts were regenerated. Strict oracle EM/F1 was 65.41/75.35 for Qwen2.5 and 27.99/44.49 for SmolLM2. Table~\ref{tab:scores} preserves the original accepted-string oracle.
 
 \input{generated/qa-alias-conditional.tex}
 
@@ -149,7 +149,7 @@ Base & 41.51/47.86 & 78.93/84.92 & 83.96/89.58 \\
 \end{tabular}
 \end{table}
 
-The frozen retrieval has Recall@1/5/10 of 68.87/91.51/94.34\%. On the 291 alias-present and 27 alias-absent RAG contexts, base achieves respective EM of 83.85 and 25.93, while 5k achieves 90.03 and 29.63. The 1k adapter scores 89.00 and 40.74. The main adapter's closed-book performance decreases, which motivates keeping evaluation across all three conditions. The course test was historically inspected and reused for this extension, so the intervals measure paired question-level uncertainty for these saved versions alone.
+With the course's normalized aliases, Recall@1/5/10 is 67.92/91.19/94.03\%. The archived Qwen3 diagnostic also matched human answers (68.87/91.51/94.34\%). Using the strict rule, 290 supplied RAG contexts contain an alias and 28 lack one. In these two groups, base EM is 84.14 and 25.00, versus 90.00 and 32.14 for 5k. Qwen3's archived oracle selects up to five accepted-string matches in BM25 order from the full question pool. Its scores describe that rule. The 318 questions had been inspected before this extension. The intervals measure paired question-level uncertainty for these saved versions.
 
 Training resumed from checkpoint 590 on Kaggle after interruption on Colab. The final 35 updates required approximately 1,272 seconds on a Tesla T4. Total training cost across sessions is unavailable. Recorded inference totals for the 954 predictions per version were 1,091, 1,268, and 1,272 seconds, respectively. All versions processed the same 748,771 input tokens and had 4.76 GiB maximum recorded evaluation allocation. The times cover generation calls and exclude startup. The audit verifies complete prediction coverage, scores, training-completion metadata, paired deltas and cost fields. The repository records the precise model revision, migration environment, checkpoint verification, and scorer hash.
 

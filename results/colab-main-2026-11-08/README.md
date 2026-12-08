@@ -38,17 +38,26 @@ The [original compact archive](exports/triviaqa-main-compact-results.zip) is
 991 MB native archive, model weights and optimizer/scaler/RNG binaries are
 excluded from GitHub. Their checksum is in the native verification metadata.
 
-Reproduce the compact audit from the repository root with a fresh destination:
+Reproduce the compact audit from the repository root using Python 3.12 and a
+fresh destination. The two archives and audit script are published here, with
+no external model download, GPU, private checkpoint or dataset needed for this
+recomputation:
 
 ```bash
-.venv/bin/python scripts/audit_colab_main_results.py \
+python3 scripts/audit_colab_main_results.py \
   --archive results/colab-main-2026-11-08/exports/triviaqa-main-compact-results.zip \
   --bundle-zip output/colab-main-5000/triviaqa_colab_main_5000_bundle.zip \
-  --output-dir /tmp/triviaqa-main-audit-replay \
+  --output-dir output/triviaqa-main-audit-replay \
   --migration-mode
 ```
 
-Use the [Colab main notebook](../../notebooks/03_colab_qlora_main.ipynb) for the
-original 5k workflow and the [Kaggle continuation notebook](../../notebooks/04_kaggle_qlora_resume_590.ipynb)
-for the frozen 590-to-625 continuation. The result audit does not execute GPU
-training. The report, poster and presentation still require final integration.
+The [Colab main notebook](../../notebooks/03_colab_qlora_main.ipynb) records the
+original 5k workflow. The [Kaggle continuation notebook](../../notebooks/04_kaggle_qlora_resume_590.ipynb)
+records the frozen 590-to-625 continuation. To execute the notebooks, arrange
+access to the required matching historical pilot adapter or native checkpoint
+as described in their [Colab guide](../../docs/experiments/03-main-5000/COLAB_MAIN_5K.md)
+and [Kaggle guide](../../docs/experiments/03-main-5000/KAGGLE_RESUME_590.md).
+The completed comparison is presented in the
+[project report](../../docs/report/project-report.pdf),
+[poster](../../docs/poster/project-poster.pdf) and
+[presentation notes](../../docs/presentation/project-talk.md).

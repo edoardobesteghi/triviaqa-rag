@@ -853,9 +853,11 @@ def test_three_version_analysis_writes_all_pairwise_rows(
     assert {row["version"] for row in metric_rows} == set(EVAL_VERSIONS)
 
 
-def test_actual_5k_bundle_has_required_data_and_hash_links() -> None:
+def test_actual_5k_bundle_has_required_data_and_hash_links(
+    published_main_bundle: Path,
+) -> None:
     output = ROOT / "output/colab-main-5000"
-    bundle_dir = output / "triviaqa_colab_main_5000_bundle"
+    bundle_dir = published_main_bundle
     zip_path = output / "triviaqa_colab_main_5000_bundle.zip"
     summary = json.loads(
         (output / "preparation_summary.json").read_text(encoding="utf-8")
@@ -1113,6 +1115,7 @@ def test_5k_notebook_is_clean_and_wired_to_full_comparison() -> None:
     notebook = json.loads(path.read_text(encoding="utf-8"))
     assert notebook["nbformat"] == 4
     assert notebook["nbformat_minor"] >= 4
+    assert len({c["id"] for c in notebook["cells"]}) == len(notebook["cells"])
     code_cells = [
         "".join(cell["source"])
         for cell in notebook["cells"]
@@ -1132,7 +1135,7 @@ def test_5k_notebook_is_clean_and_wired_to_full_comparison() -> None:
         "drive.mount",
         "is_mount",
         'RUN_NAME = "qwen3-4b-instruct-2507-nf4-fp16-main-5k-balanced-evidence-v1"',
-        'PILOT_RUN_NAME = "qwen3-4b-instruct-2507-nf4-fp16-pilot-v1"',
+        "RUN_DIR = RUN_ROOT / RUN_NAME",
         '"--run-dir", str(RUN_DIR)',
         "verify_main_completion",
         "318 * 3 * 3",

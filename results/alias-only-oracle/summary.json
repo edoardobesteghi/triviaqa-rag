@@ -1,0 +1,33 @@
+{
+  "candidate_lists_changed": 14,
+  "changed_model_prompts": 26,
+  "context_comparison_sha256": "359e7b63602197089f9fd0756b59ff79c52f425d34c97a9836b9dd029922291d",
+  "frozen_protocol_sha256": "ebe320e37ad3df3f67ff420bdda76e2d2d5c3ee7c6bef62e9486959142f507f1",
+  "historical_candidate_questions": 318,
+  "historical_context_plan_sha256": "a5bc16edd21287c00e898e3a8146b1246803606e2c4b7a7de9bfc4cb37a983cb",
+  "historical_supplied_questions": 318,
+  "questions": 318,
+  "scores": {
+    "qwen2.5_1.5b_instruct_4bit": {
+      "exact_match": 65.40880503144655,
+      "f1": 75.34862772624908,
+      "historical_exact_match": 65.72327044025157,
+      "historical_f1": 75.73599193436802,
+      "new_generations": 13,
+      "questions": 318
+    },
+    "smollm2_1.7b_instruct_mlx_4bit": {
+      "exact_match": 27.9874213836478,
+      "f1": 44.488263447390985,
+      "historical_exact_match": 27.67295597484277,
+      "historical_f1": 44.54853598407862,
+      "new_generations": 13,
+      "questions": 318
+    }
+  },
+  "scores_sha256": "fb94cd55e12d1dbb725d0741ff2338a2b9a6109457c409bca1e7cb7e11a37c5c",
+  "status": "complete",
+  "strict_candidate_questions": 317,
+  "strict_supplied_questions": 317,
+  "supplied_contexts_changed": 13
+}

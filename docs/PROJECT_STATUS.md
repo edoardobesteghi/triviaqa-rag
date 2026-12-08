@@ -11,7 +11,7 @@ adapter and **84.91/88.00** for the 5k adapter. The larger recipe provides no
 measured RAG advantage over the 1k checkpoint. The 318 questions were previously
 inspected; this is a reused one-seed evaluation.
 
-The [project report](report/project-report.pdf) covers the local baselines, the matched Qwen3 comparison and the exploratory Kev results. Its [LaTeX source](report/project-report.tex) is available for editing.
+The [project report](report/project-report.pdf) covers the local baselines, the matched Qwen3 comparison and the exploratory Kev results. The [A1 poster](poster/project-poster.pdf) and [speaking notes with Q&A](presentation/project-talk.md) accompany it. Both PDFs have editable LaTeX sources. The [normalized-alias replay](analysis/alias-only-oracle.md) gives the official course criterion alongside the original local oracle. The [Qwen3 result note](experiments/03-main-5000/COLAB_MAIN_RESULTS.md#retrieval-and-context-conditioned-qa) gives retrieval coverage under both definitions.
 
 Read the [full result note](experiments/03-main-5000/COLAB_MAIN_RESULTS.md) and
 [audited artifacts](../results/colab-main-2026-11-08/README.md).
@@ -132,7 +132,7 @@ resume from the final archive or cross-environment bitwise equivalence is claime
 ## Remaining work, in order
 
 1. Review the integrated report and confirm the authors' affiliation.
-2. Update the poster and its oracle diagram, then rehearse the two-person presentation.
+2. Rehearse the two-speaker presentation with the integrated poster before the 10 December poster session.
 3. Check the submission package against the course requirements.
 
 The earlier [Experiment 2 plan](experiments/02-evidence-pilot/PLAN.md) and
@@ -155,5 +155,4 @@ evidence sufficiency. Backend/model/data differences prevent direct comparison
 of the Colab pilot with the local baseline as a training effect.
 
 The assignment lists the poster session on 10 December 2026 and code/report
-submission on 18 December 2026. GitHub result publication is authorized in the
-current task; academic submission still requires its own explicit instruction.
+submission on 18 December 2026.

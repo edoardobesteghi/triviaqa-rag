@@ -43,6 +43,13 @@ BUNDLE_DIR = ROOT / "output/colab-main-5000/triviaqa_colab_main_5000_bundle"
 BUNDLE_ZIP = ROOT / "output/colab-main-5000/triviaqa_colab_main_5000_bundle.zip"
 
 
+@pytest.fixture(scope="module", autouse=True)
+def extracted_bundle(published_main_bundle: Path):
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setitem(globals(), "BUNDLE_DIR", published_main_bundle)
+        yield
+
+
 def write_jsonl(path: Path, rows: list[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
