@@ -12,7 +12,7 @@ A2 portrait (420 × 594 mm) poster for the 10 December 2026 poster session at UP
 | `source/fonts/` | Fraunces and IBM Plex, both under the SIL Open Font License (licences included). |
 | `source/repo-qr.svg` | QR code for `https://github.com/edoardobesteghi/triviaqa-rag`. |
 
-`project-poster.tex` and `project-poster.pdf` are the earlier A1 LaTeX poster. The build leaves them untouched, and `scripts/verify_project_materials.py` still checks them.
+The [archived A2 poster](project-poster.pdf) is the copy the authors supplied. The A1 technical companion has its own [LaTeX source](technical-companion.tex) and [PDF](technical-companion.pdf). `scripts/verify_project_materials.py` checks the archived A2 file and the A1 companion.
 
 ## Printing
 
@@ -38,9 +38,9 @@ What the script needs:
 
 Without Chrome, use `--html-only`. Then open `poster.html` in Chrome and print to PDF with margins set to none and background graphics on. The page size is already set to A2.
 
-## What is new compared with the report
+## What changed in the answers
 
-Most numbers repeat the report and the audited result notes. Two derived counts appear only on the poster:
+The poster and the [report](../report/project-report.pdf) use two counts from the saved RAG predictions to interpret the change in exact match.
 
 - 19 of the 35 RAG questions that the 5k adapter gained over the base model already had a gold alias inside the base model's longer answer.
 - RAG answers of five or more normalized words fell from 35 (base) to 6 (5k adapter).

@@ -2,7 +2,7 @@
 
 ## Read the results
 
-Start with the [six-page report](report/project-report.pdf), the [A2 poster](poster/project-poster.pdf) and the [two-speaker notes](presentation/project-talk.md). The following checks operate on data published in this repository. None requires new model inference.
+Start with the [report](report/project-report.pdf), the [A2 screen poster](poster/poster.pdf) and the [two-speaker notes](presentation/project-talk.md). The checks below use predictions and data published in this repository.
 
 ## Check the scores on CPU
 
@@ -112,7 +112,7 @@ freeze remains available in [the original protocol](protocols/final-evaluation.f
 
 ## Report and poster
 
-The [presentation poster](poster/project-poster.pdf) is the original A2 PDF supplied by the authors. Its title is *Closed book, open book, cheat sheet.* The A1 LaTeX companion is a separate technical layout.
+The A2 poster, *Closed book, open book, cheat sheet.*, has a [selectable-text PDF](poster/poster.pdf) and an [outlined PDF for printing](poster/poster-print.pdf). The [poster build instructions](poster/README.md) cover the HTML template, charts and local fonts. The [archived A2 copy](poster/project-poster.pdf) and the A1 LaTeX companion are also available.
 
 From the repository root, use `latexmk` and BibTeX to build the report and, optionally, the A1 technical companion:
 
@@ -127,7 +127,7 @@ From the repository root, use `latexmk` and BibTeX to build the report and, opti
 )
 ```
 
-Check the current `docs/report/project-report.pdf` (six ACL-format pages) and
+Check `docs/report/project-report.pdf` (the course specifies four to six ACL-format pages) and
 `docs/poster/project-poster.pdf` (one portrait A2 page) using `pdfinfo`. Render every page
 with `pdftoppm` into a fresh preview directory and inspect it for clipping,
 overlap, readability, accurate captions and agreement with the measured results.
