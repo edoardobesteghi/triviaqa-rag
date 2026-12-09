@@ -2,9 +2,22 @@
 
 **Edoardo Besteghi and Luka Sagolj** · ATNLP · University of the Basque Country (UPV/EHU)
 
-Can a small language model learn to pick an answer out of noisy Wikipedia passages? On 318 TriviaQA questions, Qwen3-4B answered 251 exactly with BM25 retrieval. After fine-tuning on 5,000 examples containing a supporting passage and distractors, it answered 270 exactly. A smaller training run reached the same total.
+When a reader gives a wrong answer, did retrieval miss the evidence, or did the reader fail to use it? On 318 TriviaQA questions, BM25 put an accepted answer alias in the top five passages 290 times. Qwen2.5 still missed 113 of those answers. We investigated whether training a reader on noisy passages could help and whether a small model could choose better passages to show it.
 
-[Read the report (PDF)](docs/report/project-report.pdf?raw=1) · [Poster: Closed book, open book, cheat sheet (A2 PDF)](docs/poster/project-poster.pdf?raw=1) · [Reproduce the experiments](docs/reproduction-guide.md)
+[Read the report (PDF)](docs/report/project-report.pdf?raw=1) · [Course brief (PDF)](docs/task.pdf?raw=1) · [Reproduce the experiments](docs/reproduction-guide.md)
+
+**Poster · *Closed book, open book, cheat sheet.*** [View the A2 poster (selectable text)](docs/poster/poster.pdf?raw=1) · [Download the A2 print edition](docs/poster/poster-print.pdf?raw=1) · [Preview](docs/poster/poster-preview.png) · [Source and build instructions](docs/poster/README.md)
+
+## How we chose the pipeline
+
+| Decision | Evidence behind it |
+|---|---|
+| Keep BM25 and the original local prompt | On 200 held-out validation questions, TF-IDF found an alias in the top five more often (80.0% versus 78.5%), but both retrievers produced 42.5% RAG exact match. A stricter prompt improved EM by two points on a separate 100-question holdout while F1 stayed almost flat. [Retriever comparison](docs/analysis/retrieval-study-validation-400.md) · [Prompt comparison](docs/analysis/prompt-study-validation-200.md) |
+| Compare memory, retrieval and an oracle | The same two readers answered the same questions with no passages, up to five BM25 passages, or passages selected using reference answers. Retrieval helped both readers. The alias-only oracle improved on RAG for Qwen2.5 and scored lower for SmolLM2. [Local baselines](docs/experiments/01-local-baseline.md) · [Alias-only oracle](docs/analysis/alias-only-oracle.md) |
+| Train the reader with the retriever fixed | A Qwen3 pilot used 1,000 natural BM25 contexts. For 5,000 examples we deliberately mixed one answer-bearing passage with up to four distractors. Both adapters answered 270 test questions exactly, up from 251 for their common base. [Pilot](docs/experiments/02-evidence-pilot/COLAB_RESULTS_2026-11-08.md) · [5k training recipe](docs/experiments/03-main-5000/COLAB_MAIN_5K.md) |
+| Keep fixed top five as the reference | On the same 30 development questions with a fixed Qwen2.5 reader, Kev's reranker got 14 exact answers at 0.797 s/question. Passing all five passages directly got 15 at 0.630 s/question. [Kev policies, calls and timings](docs/experiments/04-kev-development/README.md) |
+
+We followed the course split. The first 7,900 Wikipedia training questions formed validation, the remaining 53,988 formed the training pool, and all 318 verified Wikipedia development questions served as the course test. BM25 searched only the Wikipedia documents supplied for each question. We used 140-word passages with 40 words of overlap, measured retrieval through rank ten, and passed up to five passages to the generator in standard RAG. [Frozen baseline settings](docs/FINAL_EVALUATION_PROTOCOL.md)
 
 ## What changed after fine-tuning?
 
@@ -18,17 +31,9 @@ The three versions of Qwen3 saw the same questions and retrieved passages. Exact
 | QLoRA · 1,000 training examples | 270 / 318 | 84.91% | 88.27% |
 | QLoRA · 5,000 training examples | 270 / 318 | 84.91% | 88.00% |
 
-For the 5k adapter, the gain over base was **5.97 percentage points** in EM (paired 95% bootstrap interval **+1.57 to +10.39**). The 1k run used the top five BM25 passages as retrieved. The 5k run explicitly paired support with distractors. Training size and passage selection therefore changed together. Each recipe was trained once, and the course test set had been inspected in earlier experiments. [All nine scores, uncertainty and runtime](docs/experiments/03-main-5000/COLAB_MAIN_RESULTS.md) · [Download the result tables](results/README.md)
+For the 5k adapter, the gain over base was **5.97 percentage points** in EM (paired 95% bootstrap interval **+1.57 to +10.39**). On the question about the length of Lent, the base answered *40 days* and the adapter answered *40*. The accepted forms were *40* and *forty*. In 19 of the 35 newly exact answers, the base had already produced a gold alias inside a longer answer. The wording explains part of the change in score. [Paired predictions](results/colab-main-2026-11-08/main-audit/paired_transitions.csv) · [Poster analysis](docs/poster/README.md#what-changed-in-the-answers)
 
-## The experiments
-
-| Study | Question | Read more |
-|---|---|---|
-| Local baselines | How do Qwen2.5 and SmolLM2 answer from memory, with BM25 passages, or with passages selected using the gold aliases? | [Methods and results](docs/experiments/01-local-baseline.md) · [Alias-only oracle](docs/analysis/alias-only-oracle.md) |
-| QLoRA with noisy evidence | Does tuning the generator improve answers under the same retrieval conditions? | [Development pilot](docs/experiments/02-evidence-pilot/COLAB_RESULTS_2026-11-08.md) · [5k training recipe](docs/experiments/03-main-5000/COLAB_MAIN_5K.md) |
-| Kev passage selection | Can a small decision model choose useful evidence for a fixed Qwen2.5 reader? On 30 development questions the reranker answered 14 exactly, compared with 15 for fixed top-five retrieval. | [Study and costs](docs/experiments/04-kev-development/README.md) |
-
-In every RAG comparison, BM25 searches only the Wikipedia documents supplied for that question. A passage contained a normalized answer alias in the top five for **290 of 318 questions**. An alias can appear in a passage that gives too little context to answer. [Retrieval and examples](docs/analysis/final-test-318.md)
+The 1k and 5k recipes changed both the training size and the way passages were chosen. Each used one seed, and the team had already inspected the course test during the local baseline. The tie in EM leaves the effect of training size alone unresolved. [All nine scores, uncertainty and runtime](docs/experiments/03-main-5000/COLAB_MAIN_RESULTS.md) · [Result tables](results/README.md)
 
 ## Reproduce a result
 
