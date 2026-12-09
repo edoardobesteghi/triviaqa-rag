@@ -2,7 +2,7 @@
 
 ## Read the results
 
-Start with the [six-page report](report/project-report.pdf), the [A1 poster](poster/project-poster.pdf) and the [two-speaker notes](presentation/project-talk.md). The following checks operate on data published in this repository. None requires new model inference.
+Start with the [six-page report](report/project-report.pdf), the [A2 poster](poster/project-poster.pdf) and the [two-speaker notes](presentation/project-talk.md). The following checks operate on data published in this repository. None requires new model inference.
 
 ## Check the scores on CPU
 
@@ -12,7 +12,7 @@ From the repository root with Python 3.12:
 python3 scripts/audit_colab_main_results.py \
   --archive results/colab-main-2026-11-08/exports/triviaqa-main-compact-results.zip \
   --bundle-zip output/colab-main-5000/triviaqa_colab_main_5000_bundle.zip \
-  --output-dir output/triviaqa-main-audit-replay \
+  --output-dir outputs/runs/triviaqa-main-audit-replay \
   --migration-mode
 python3 scripts/audit_course_alias_recall.py
 python3 scripts/audit_alias_oracle.py --audit-saved --output results/alias-only-oracle
@@ -54,7 +54,7 @@ draft:
 (
   cd "$ROOT"
   .venv/bin/python -m triviaqa_rag.cli final-evaluation-write-draft \
-    --output docs/protocols/reproduction.protocol.draft.json
+    --output outputs/runs/protocols/reproduction.protocol.draft.json
 )
 ```
 
@@ -65,7 +65,7 @@ Review the generated protocol, then run the first-20 validation smoke:
   cd "$ROOT"
   .venv/bin/python -m triviaqa_rag.cli final-evaluation-run \
     --phase smoke \
-    --draft docs/protocols/reproduction.protocol.draft.json \
+    --draft outputs/runs/protocols/reproduction.protocol.draft.json \
     --run-name final-evaluation-smoke-validation-0-20-reproduction
 )
 ```
@@ -76,8 +76,8 @@ Freeze the exact local assets into a separate artifact:
 (
   cd "$ROOT"
   .venv/bin/python -m triviaqa_rag.cli final-evaluation-freeze \
-    --draft docs/protocols/reproduction.protocol.draft.json \
-    --output docs/protocols/reproduction.protocol.frozen.json
+    --draft outputs/runs/protocols/reproduction.protocol.draft.json \
+    --output outputs/runs/protocols/reproduction.protocol.frozen.json
 )
 ```
 
@@ -88,7 +88,7 @@ Run the full evaluation under a new name:
   cd "$ROOT"
   .venv/bin/python -m triviaqa_rag.cli final-evaluation-run \
     --phase test \
-    --frozen docs/protocols/reproduction.protocol.frozen.json \
+    --frozen outputs/runs/protocols/reproduction.protocol.frozen.json \
     --run-name final-evaluation-test-318-two-models-reproduction
 )
 ```
@@ -100,19 +100,21 @@ Audit the new run:
   cd "$ROOT"
   .venv/bin/python -m triviaqa_rag.cli final-evaluation-audit \
     --phase test \
-    --frozen docs/protocols/reproduction.protocol.frozen.json \
+    --frozen outputs/runs/protocols/reproduction.protocol.frozen.json \
     --run-dir outputs/runs/final-evaluation-test-318-two-models-reproduction
 )
 ```
 
-This is a legitimate new run with new environment hashes. It is separate from
-the original machine's frozen artifact and must not overwrite it.
+The local freeze records the current code, models, data and environment. Use the same
+freeze and run name to resume an interrupted evaluation. The published baseline
+freeze remains available in [the original protocol](protocols/final-evaluation.frozen.json).
 
 
-## Build the current report and poster
+## Report and poster
 
-From the repository root, a LaTeX installation with `latexmk` and BibTeX can
-rebuild the integrated PDF deliverables with the included sources and tables:
+The [presentation poster](poster/project-poster.pdf) is the original A2 PDF supplied by the authors. Its title is *Closed book, open book, cheat sheet.* The A1 LaTeX companion is a separate technical layout.
+
+From the repository root, use `latexmk` and BibTeX to build the report and, optionally, the A1 technical companion:
 
 ```bash
 (
@@ -121,13 +123,27 @@ rebuild the integrated PDF deliverables with the included sources and tables:
 )
 (
   cd docs/poster
-  latexmk -pdf -interaction=nonstopmode -halt-on-error project-poster.tex
+  latexmk -pdf -interaction=nonstopmode -halt-on-error technical-companion.tex
 )
 ```
 
 Check the current `docs/report/project-report.pdf` (six ACL-format pages) and
-`docs/poster/project-poster.pdf` (one A1 page) using `pdfinfo`. Render every page
+`docs/poster/project-poster.pdf` (one portrait A2 page) using `pdfinfo`. Render every page
 with `pdftoppm` into a fresh preview directory and inspect it for clipping,
 overlap, readability, accurate captions and agreement with the measured results.
 
-Run `python3 scripts/verify_project_materials.py` with Poppler's `pdfinfo` to check the source tables against the published metrics and confirm the PDF page counts. The historical baseline report and poster can be built separately using `main.tex` in the corresponding source directories.
+Run `python3 scripts/verify_project_materials.py` with Poppler's `pdfinfo` to check the report, talk and technical companion tables against the published metrics, and verify the identity and page format of the authors’ poster. Install Poppler and put its executable directory on your shell’s `PATH`, or pass `--pdfinfo /path/to/pdfinfo`.
+
+## Verify the archived baseline materials
+
+The full archival verifier uses the original prepared splits, prediction traces and LaTeX build copies. For the public score tables and PDFs, use the CPU checks above. If you have the full archive, set `ARCHIVE_ROOT` to its root. Render the six-page baseline report and one-page poster from the published PDFs, then check them against the original build copies and source hashes.
+
+```bash
+PREVIEWS=outputs/runs/final-deliverables-check/previews
+mkdir -p "$PREVIEWS"
+pdftoppm -r 120 -png output/pdf/triviaqa-two-model-final-report.pdf "$PREVIEWS/report-page"
+pdftoppm -r 120 -png output/pdf/triviaqa-two-model-final-poster-A1.pdf "$PREVIEWS/poster-page"
+python3 scripts/verify_final_deliverables.py --archive-root "${ARCHIVE_ROOT:?Set ARCHIVE_ROOT to the original archive directory}"
+```
+
+The script records the checks in `outputs/runs/final-deliverables-check/verification.json`. Inspect the PNGs for page layout.

@@ -1,5 +1,7 @@
 # Colab Qwen3 results, 8 November 2026
 
+The [evidence review sample](evidence-review.md) records how questions were screened during development.
+
 ## Scope
 
 This note records the audited Tesla T4 integration smoke and completed

@@ -115,9 +115,9 @@ continuing to tune these 30 would not supply that evidence.
 
 ## Run, resume and verify
 
-The archived-run commands below require the original local frozen inputs and
-model cache. The [fresh reproduction commands](README.md#run-or-resume) generate
-new inputs and traces in separate run directories.
+First complete the [initial controller and top-2 studies](README.md#run-or-resume).
+The semantic runner reads both local runs from `output/kev-reproduction/` and
+writes its traces and server log to `output/kev-reproduction/semantic/`.
 
 ```bash
 .venv/bin/python scripts/run_kev_evidence_tests.py
@@ -128,7 +128,9 @@ server on port 8011 and stops it in `finally`. All 12 diagnostic and 150 QA rows
 are saved immediately. The same command resumes only unfinished rows and
 rejects protocol/model/source mismatches. No cross-arm generation cache is used.
 
-Offline verification requires no model load or GPU:
+To audit a completed local run on CPU, use the command below. For an original
+archive, set `--original-dir`, `--top2-dir` and `--run-dir` to its full run
+directories. The same options apply when resuming inference.
 
 ```bash
 .venv/bin/python scripts/run_kev_evidence_tests.py --audit-only

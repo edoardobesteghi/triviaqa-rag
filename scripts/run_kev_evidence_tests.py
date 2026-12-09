@@ -18,15 +18,15 @@ from triviaqa_rag.generator import MLXGenerator
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-dir", type=Path, default=ROOT / "results/kev-evidence-tests-2026-11-11")
-    parser.add_argument("--original-dir", type=Path, default=ROOT / "results/kev-development-2026-11-11")
+    parser.add_argument("--run-dir", type=Path, default=ROOT / "output/kev-reproduction/semantic")
+    parser.add_argument("--original-dir", type=Path, default=ROOT / "output/kev-reproduction/original")
     parser.add_argument("--runtime", type=Path, default=ROOT / "output/kev-runtime")
-    parser.add_argument("--top2-dir", type=Path, default=ROOT / "results/kev-top2-three-tests-2026-11-11")
+    parser.add_argument("--top2-dir", type=Path, default=ROOT / "output/kev-reproduction/top2")
     parser.add_argument("--audit-only", action="store_true")
     parser.add_argument("--port", type=int, default=8011)
     args = parser.parse_args()
-    log = ROOT / "docs/agent-work/kev-evidence-tests-20261111/server.log"
     if not args.audit_only:
+        log = args.run_dir / "server.log"
         with owned_server(args.runtime.resolve(), args.port, log) as url:
             summary = run_study(
                 original_dir=args.original_dir, split_dir=SPLIT_DIR, run_dir=args.run_dir,

@@ -153,7 +153,7 @@ They are retained locally with their original fingerprints. The published
 summaries can be inspected directly.
 
 To reproduce the studies on another Apple Silicon Mac, first follow the
-[repository setup instructions](../../../README.md#set-up-another-copy).
+[repository setup instructions](../../reproduction-guide.md#fresh-checkout).
 Prepare the first 100 validation questions and their evidence, and download the
 pinned Qwen2.5 generator. With Python 3.12 and the project environment ready,
 keep the Kev server in one terminal:
@@ -186,14 +186,14 @@ To change the budgets or extend the development subset, use a **new** directory:
 ```bash
 .venv/bin/python -m triviaqa_rag.cli decision-study \
   --limit 100 --initial-k 2 --max-k 5 --increment 3 --max-decisions 2 \
-  --run-dir results/kev-development-custom
+  --run-dir output/kev-reproduction/custom
 ```
 
 This is an example command, not another completed experiment. The CLI rejects
 limits above 100 and exposes no test-split switch. Do not tune on the previously
 inspected 318-question test.
 
-Then reproduce the two follow-up studies against that new frozen run:
+Run the two follow-up studies against the original 30-question reproduction:
 
 ```bash
 .venv/bin/python scripts/run_kev_top2_tests.py \

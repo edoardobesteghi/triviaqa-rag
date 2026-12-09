@@ -90,13 +90,13 @@ labels and an explicit quality/coverage/cost objective, rather than select which
 permutation looks best on these 30 exposed questions. None of these observations
 establish performance on a new held-out sample or justify training longer by itself.
 
-Full artifacts are in
+The published summary and recorded audit are in
 [`results/kev-top2-three-tests-2026-11-11/`](../../../results/kev-top2-three-tests-2026-11-11/README.md).
 
 ## Reproduce, resume and audit
 
-For an existing local archive with the original frozen inputs and complete
-model cache, run from the repository root:
+After the [initial controller run](README.md#run-or-resume) has created
+`output/kev-reproduction/original`, run the top-2 study from the repository root.
 
 ```bash
 .venv/bin/python scripts/run_kev_top2_tests.py
@@ -111,8 +111,9 @@ causes an explicit failure rather than using an unknown server.
 The same command resumes an interrupted run, retains completed
 test/question/arm rows and retries errors. Configuration and source fingerprints
 must match; a process lock prevents duplicate generation for the same run.
-Every completed row is saved immediately. A different protocol needs a new
-`--run-dir`.
+Each completed row and the server log are saved under `output/kev-reproduction/top2`.
+For a historical archive, pass `--original-dir` and `--run-dir` pointing to its
+complete original and top-2 run directories. These options also apply to the audit.
 
 Audit the completed results without loading models or using a GPU:
 

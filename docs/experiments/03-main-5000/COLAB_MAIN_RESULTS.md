@@ -1,35 +1,35 @@
-# Main 5k QLoRA comparison: completed and audited
+# Qwen3 QLoRA on 5,000 training questions
 
 Completed 9 November 2026. Edoardo Besteghi and Luka Sagolj, ATNLP.
 
 The 5k adapter reaches **84.91 EM / 88.00 F1** under RAG on the 318 course-test
-questions. The base model scores **78.93 / 84.92**; the historical 1k adapter
+questions. The base model scores **78.93 / 84.92** and the historical 1k adapter
 scores **84.91 / 88.27**. The 5k run improves over the base on this comparison,
 but provides no measured RAG advantage over the 1k adapter. Its closed-book
 scores are lower than both comparison versions.
 
-## Protocol and completed execution
+## Training and evaluation
 
 The fixed model is `Qwen/Qwen3-4B-Instruct-2507`, revision
 `cdbee75f17c01a7cc42f958dc650907174af0554`, with NF4 double quantization,
 FP16 compute and LoRA rank 16 / alpha 32 / dropout 0.05 on the attention and MLP
 projection layers. The main run uses 5,000 unique original-training questions,
-seed 42, one epoch, microbatch 1 and accumulation 8. All **625 attempted updates
-succeeded; zero were skipped**.
+seed 42, one epoch, microbatch 1 and accumulation 8. All **625 optimizer updates** succeeded.
 
-Each main training context contains one lexical-alias support passage and one
-to four distinct BM25 alias-negative distractors, with deterministic support
-placement after tokenizer fitting. This is a training-only lexical construction.
+Each main training context contains one passage matching an accepted answer string
+and one to four distinct BM25 distractors without a match. The matching rule
+includes normalized aliases and normalized human answers. Placement of the
+support passage was deterministic after fitting the context to the token budget.
 The historical 1k adapter used natural top-five BM25 contexts. See the
 [main protocol](COLAB_MAIN_5K.md) and [Kaggle continuation](KAGGLE_RESUME_590.md).
 
 The three versions use exactly the same 318 frozen question IDs and prompts in
 closed-book, query-only BM25 RAG and gold-guided oracle conditions. Greedy
 decoding allows at most 24 new tokens. The final matrix contains **2,862 unique
-prediction rows**, with zero recorded evaluation error events. Retrieval is
-over the question-associated supplied documents, rather than a global corpus.
-The oracle uses gold answer aliases to choose evidence and is an analysis
-condition, not a deployable retrieval method.
+prediction rows**, with zero recorded evaluation error events. BM25 searches only the documents supplied with each question. The oracle
+selects passages using the same set of accepted answer strings as the training
+recipe, so it requires knowledge of the reference answers. All Qwen3 oracle
+scores in this table use this original selection rule.
 
 ## Full course-test results
 
@@ -58,11 +58,10 @@ retain the unrounded values and per-question evidence.
 | 5k minus base | +5.97 | [+1.57, +10.39] | +3.08 | [+0.04, +6.43] |
 | 5k minus 1k | +0.00 | [-3.14, +3.14] | -0.27 | [-2.82, +2.17] |
 
-
 Intervals use 2,000 paired question bootstrap resamples, seed 20261108. The
 primary endpoint is RAG EM. For 5k versus base, 35 questions become exact matches
-and 16 lose exact-match correctness; 235 are correct under both and 32 under
-neither. For 5k versus 1k, 13 are gained and 13 lost. These counts explain why the
+and 16 lose exact-match correctness. Both versions answer 235 correctly and both
+miss 32. For 5k versus 1k, 13 are gained and 13 lost. These counts explain why the
 two trained versions tie in aggregate EM while changing individual answers.
 
 The RAG EM interval for 5k versus 1k spans zero, and the F1 point difference is
@@ -88,7 +87,6 @@ Reproduce the strict grouping and rescore all three sets of RAG answers with `py
 | pilot_1k | 89.00 / 92.68 | 40.74 / 40.74 |
 | main_5k | 90.03 / 93.06 | 29.63 / 33.42 |
 
-
 Alias occurrence is a weak lexical screen, not a human judgment of evidence
 sufficiency. An alias-absent answer can still be correct through model knowledge,
 and an alias-present passage can still be unhelpful. These are descriptive
@@ -99,9 +97,8 @@ subgroups, not evidence that a causal reasoning mechanism has been identified.
 Colab produced the native checkpoint 590. Kaggle resumed that same run and
 completed the final 35 updates on one visible Tesla T4. The migration records
 original Colab `torch 2.14.1+cu130` and actual Kaggle `torch 2.11.0+cu130`,
-CUDA 13.0, Python 3.13.16. The remaining 35-step Trainer segment took about
-**1,272 seconds (21.2 minutes)**. This is not the total cost of training on 5,000
-examples across the earlier Colab sessions.
+CUDA 13.0, Python 3.13.16. The recorded **1,272 seconds (21.2 minutes)** covers the final 35 training steps
+on Kaggle. Total training time across both platforms was unavailable.
 
 | Version | Generation seconds (all 954 rows) | Input tokens | Generated tokens | Maximum recorded evaluation GiB |
 |---|---:|---:|---:|---:|
@@ -109,29 +106,15 @@ examples across the earlier Colab sessions.
 | pilot_1k | 1267.73 | 748771 | 3954 | 4.76 |
 | main_5k | 1271.97 | 748771 | 4032 | 4.76 |
 
-
 Times sum the recorded generation calls. They omit model loading, checkpoint
 transfer and other wall-clock overhead. Evaluation peak memory is reported
-above; it is not a measurement of peak training memory. Full per-condition
-cost fields are in the metrics CSV.
+above. The metrics CSV breaks down the evaluation costs by condition.
 
 ## Verification and artifacts
 
-The independent compact audit passed with `--migration-mode`: complete 9 x 318
-coverage, frozen identity, checkpoint/completion metadata, official rescoring,
-paired transitions, bootstrap intervals, retrieval and recorded costs were
-recomputed from raw evidence. Its 23 focused regression tests also passed after
-correcting a mode-specific export-scope label: Colab expects binary state on
-Drive, while Kaggle stores that state separately. The original result ZIP was
-not edited or recompressed.
+Using the compact export, the audit verified all 2,862 model answers against the official scorer and recomputed the paired transitions, bootstrap intervals, retrieval statistics and recorded costs. It also checked the question IDs and checkpoint metadata. The [reproduction guide](../../reproduction-guide.md) gives the command for replaying this audit on CPU.
 
-A separate local verification rehashed all 62 native-archive manifest files,
-checked retained checkpoints 620/625 and matched all 43 shared compact files.
-[Native verification metadata](../../../results/colab-main-2026-11-08/native-recovery-verification.json)
-contains the hashes. This verifies stored bytes and metadata; it does not claim
-local optimizer/scaler tensor deserialization, a fresh-VM resume from the final
-archive or bitwise equivalence across Colab and Kaggle. The 991 MB binary archive
-is kept locally and excluded from GitHub.
+A separate check of the native checkpoint archive verified the hashes of 62 files, including checkpoints 620 and 625, and matched all 43 files shared with the compact export. Only the compact export and the verification record are distributed here. The check covered stored file contents. Resuming the final archive on a fresh VM would be a separate test. [Native archive verification](../../../results/colab-main-2026-11-08/native-recovery-verification.json)
 
 - [Original compact ZIP](../../../results/colab-main-2026-11-08/exports/triviaqa-main-compact-results.zip):
   502,266 bytes, SHA256
@@ -143,13 +126,8 @@ is kept locally and excluded from GitHub.
 - Official scorer SHA256:
   `51785a3bc2e02a8f1ebf9db3aa18834c6a5daa5089ee5d435c99e0babf4be682`.
 
-## Interpretation limits and remaining deliverables
+## Interpretation
 
-The 318-question course test was historically inspected and is reused. The
-intervals describe question-level evaluation uncertainty for one saved model
-per version; they do not measure training-seed variability or provide untouched
-confirmation. The pilot/main context-recipe confound, one training seed,
-question-associated corpus and lexical evidence proxy limit generalization.
-No SOTA claim or test-driven retuning follows from these results.
+The team had inspected the 318 course-test questions in the local baseline before this comparison. Each Qwen3 version contributes one saved model, so the intervals measure uncertainty across questions for these models. Estimating training-seed variability would require independent training runs. The 1k and 5k versions also used different context recipes, which limits what their scores tell us about training-set size alone.
 
 The [project report](../../report/project-report.pdf) presents the matched comparison alongside the historical local baseline. The [Kev study](../04-kev-development/README.md) uses a different reader and 30 development questions and has its own accuracy and cost comparisons.

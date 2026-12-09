@@ -1,9 +1,12 @@
+"""Verify the historical two-model report using the original run archive and page renders."""
+
 from __future__ import annotations
 
 import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -13,11 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ANALYSIS = ROOT / "docs/analysis/final-test-318"
 ANALYSIS_COMPLETION = ROOT / "docs/analysis/report-analysis-completion"
 REPORT_GENERATED = ROOT / "docs/report/generated"
-TASK_RENDERS = ROOT / "docs/agent-work/report-analysis-completion/qa-renders"
-DEFAULT_POPPLER = (
-    Path.home()
-    / ".cache/codex-runtimes/codex-primary-runtime/dependencies/bin/override"
-)
+CHECK_DIR = ROOT / "outputs/runs/final-deliverables-check"
 
 
 def sha256(path: Path) -> str:
@@ -29,7 +28,9 @@ def sha256(path: Path) -> str:
 
 
 def pdf_info(pdfinfo: Path, path: Path) -> dict:
-    output = subprocess.check_output([pdfinfo, path], text=True)
+    output = subprocess.check_output(
+        [pdfinfo, path], text=True, env={**os.environ, "LC_ALL": "C"}
+    )
     pages = re.search(r"^Pages:\s+(\d+)$", output, re.MULTILINE)
     size = re.search(
         r"^Page size:\s+([0-9.]+) x ([0-9.]+) pts",
@@ -68,11 +69,23 @@ def require_text(source: str, required: tuple[str, ...], label: str) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--archive-root",
+        type=Path,
+        default=ROOT,
+        help="checkout with the original prepared splits, run traces and built docs/{report,poster}/main.pdf",
+    )
+    parser.add_argument(
+        "--original-protocol",
+        type=Path,
+        help="also compare an archived freeze with the published, hash-verified protocol",
+    )
     parser.add_argument(
         "--pdfinfo",
         type=Path,
-        default=DEFAULT_POPPLER / "pdfinfo",
+        default=Path("pdfinfo"),
+        help="Poppler pdfinfo executable (default: search PATH)",
     )
     parser.add_argument(
         "--report",
@@ -87,12 +100,17 @@ def main() -> int:
     parser.add_argument(
         "--report-preview-dir",
         type=Path,
-        default=TASK_RENDERS,
+        default=CHECK_DIR / "previews",
+    )
+    parser.add_argument(
+        "--poster-preview-dir",
+        type=Path,
+        default=CHECK_DIR / "previews",
     )
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT / "output/pdf/verification.json",
+        default=CHECK_DIR / "verification.json",
     )
     args = parser.parse_args()
 
@@ -122,12 +140,7 @@ def main() -> int:
     public_protocol = ROOT / "docs/protocols/final-evaluation.frozen.json"
     if sha256(public_protocol) != EXPECTED_PROTOCOL_SHA256:
         raise ValueError("public frozen protocol differs from the accepted file")
-    original_protocol = (
-        ROOT / "docs/agent-work/final-evaluation/protocol.frozen.json"
-    )
-    if original_protocol.exists() and sha256(original_protocol) != sha256(
-        public_protocol
-    ):
+    if args.original_protocol is not None and sha256(args.original_protocol) != EXPECTED_PROTOCOL_SHA256:
         raise ValueError("public protocol is not byte-identical to original freeze")
 
     report_source = (ROOT / "docs/report/main.tex").read_text(encoding="utf-8")
@@ -215,7 +228,11 @@ def main() -> int:
     if completion_summary.get("status") != "passed":
         raise ValueError("completed report analysis did not pass its own replay")
     for source, expected_hash in completion_summary["source_hashes"].items():
-        source_path = ROOT / source
+        # Local inputs contain original TriviaQA passages and are kept in the archive.
+        source_root = args.archive_root if Path(source).parts[0] in {"data", "outputs"} else ROOT
+        source_path = source_root / source
+        if not source_path.is_file() and source_root == args.archive_root:
+            parser.exit(1, f"Missing original analysis input: {source_path}. Supply a complete --archive-root.\n")
         if not source_path.exists() or sha256(source_path) != expected_hash:
             raise ValueError(f"completed report analysis source hash mismatch: {source}")
     retrieval_rows = completion_summary["retrieval"]["metrics"]
@@ -304,8 +321,8 @@ def main() -> int:
     report_pdf = args.report
     poster_pdf = args.poster
     for project_pdf, copied_pdf in (
-        (ROOT / "docs/report/main.pdf", report_pdf),
-        (ROOT / "docs/poster/main.pdf", poster_pdf),
+        (args.archive_root / "docs/report/main.pdf", report_pdf),
+        (args.archive_root / "docs/poster/main.pdf", poster_pdf),
     ):
         if not project_pdf.exists() or sha256(project_pdf) != sha256(copied_pdf):
             raise ValueError(f"stale copied PDF: {copied_pdf}")
@@ -323,9 +340,8 @@ def main() -> int:
     ):
         raise ValueError(f"poster is not A1 portrait: {poster_info}")
 
-    previews = ROOT / "output/pdf/previews"
     report_previews = sorted(args.report_preview_dir.glob("report-page-*.png"))
-    poster_previews = sorted(previews.glob("poster-page-*.png"))
+    poster_previews = sorted(args.poster_preview_dir.glob("poster-page-*.png"))
     if len(report_previews) != report_info["pages"] or len(poster_previews) != 1:
         raise ValueError("preview page count mismatch")
     if any(path.stat().st_size < 10_000 for path in report_previews + poster_previews):
@@ -344,7 +360,7 @@ def main() -> int:
         "report": {
             **report_info,
             "sha256": sha256(report_pdf),
-            "previews": [str(path) for path in report_previews],
+            "previews": [path.name for path in report_previews],
             "completed_analysis_sha256": sha256(
                 ANALYSIS_COMPLETION / "summary.json"
             ),
@@ -352,7 +368,7 @@ def main() -> int:
         "poster": {
             **poster_info,
             "sha256": sha256(poster_pdf),
-            "previews": [str(path) for path in poster_previews],
+            "previews": [path.name for path in poster_previews],
         },
         "sources": {
             "report_sha256": sha256(ROOT / "docs/report/main.tex"),
@@ -364,11 +380,7 @@ def main() -> int:
                 ROOT / "docs/reproduction-guide.md"
             ),
         },
-        "visual_qa": (
-            "All report and poster pages were rendered to PNG and inspected. "
-            "No clipping, overlap, blank page, or missing plot was observed in "
-            "the final renders."
-        ),
+        "preview_check": "Checked page counts and minimum PNG file sizes.",
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

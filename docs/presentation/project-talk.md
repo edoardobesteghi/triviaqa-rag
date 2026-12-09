@@ -1,57 +1,24 @@
-# TriviaQA RAG — poster presentation
+# Closed book, open book, cheat sheet — poster presentation
 
-Edoardo Besteghi and Luka Sagolj · ATNLP · 10 December 2026
+Edoardo Besteghi and Luka Sagolj · University of the Basque Country (UPV/EHU) · ATNLP · 10 December 2026
 
-This is a proposed speaking plan for the two presenters. Adapt the duration to
-the lecturer's instructions. A rehearsal of about six minutes gives each speaker
-roughly three minutes, followed by questions.
+The two speakers share about six minutes. The tables give the full figures for questions after the talk. [Official poster](../poster/project-poster.pdf)
 
-## Speaker 1 — Problem, evidence retrieval, and local baselines
+## Speaker 1 — Retrieval and the local readers
 
-### Opening (30 seconds)
+### How we tested (45 seconds)
 
-Our question is how compact language models use retrieved evidence to answer
-factoid questions, and whether fine-tuning makes them more effective when that
-evidence includes distractors.
+*Start at the three colored labels at the top, then point to the method column on the left.*
 
-We use the Wikipedia subset of TriviaQA. The first 7,900 questions from the
-original training file make up validation, the remaining 53,988 form training,
-and all 318 verified Wikipedia development questions form the course test.
-For each question we retrieve passages from its supplied documents.
+What happens when you let the same model look up an answer? In **closed book**, it sees only the question. In **open book**, BM25 ranks passages from the question’s own Wikipedia documents and the reader sees up to five. In **cheat sheet**, we use accepted reference answers to choose passages. This last condition is an oracle that lets us study what the reader does with a lexical clue.
 
-### Pipeline (60 seconds)
+We split documents into 140-word passages with 40 words of overlap. The course test contains 318 questions. For each reader we use a short-answer prompt, greedy decoding and at most 24 new tokens. We score each answer with official TriviaQA exact match and token F1.
 
-Point to the three branches in the poster.
+### Q1 · How much does reading help? (45 seconds)
 
-We split the evidence documents into 140-word chunks with 40-word overlap.
-BM25 ranks chunks by lexical relevance to the question. We retrieve ten and
-supply the top five to the generator.
+*Trace a row from the hollow closed-book marker to the blue open-book marker. The yellow diamond shows the oracle.*
 
-Closed book supplies the question without evidence. Our RAG method supplies
-BM25 evidence. The lexical oracle selects gold-matching chunks directly from
-the original evidence pool. In the local baseline, oracle context follows
-document order. For Qwen3, all BM25-ranked chunks are filtered by gold
-matches before retaining up to five, then fitting the prompt. Gold answers are used for
-this diagnostic oracle and the evaluation, and excluded from the query-only
-RAG inference path.
-
-We compare different evidence conditions with the same generator and short-answer
-prompt format. The baseline models share a fitted evidence prefix under their
-native chat templates. We use greedy decoding with a maximum of 24 new tokens.
-
-The official TriviaQA scorer measures Exact Match (EM) and token-level F1.
-Recall@k measures the proportion of questions whose top-k passages contain
-an accepted normalized answer alias.
-
-### Retrieval and baseline results (90 seconds)
-
-Mention that we explored BM25, title-augmented BM25 and TF-IDF cosine.
-TF-IDF improved validation Recall@5 slightly. On a separate 200-question
-validation holdout, TF-IDF and BM25 produced the same 42.5 EM, with F1 of
-51.73 and 51.92 respectively. We retained BM25.
-
-The first experiment uses two local quantized readers, Qwen2.5-1.5B-Instruct
-and SmolLM2-1.7B-Instruct, without training them.
+All five model versions improved on exact match when given BM25 evidence, with gains from 23.0 to 45.6 percentage points. Qwen2.5 rose from 23.0% to 57.2%. SmolLM2 rose from 28.3% to 51.3%, yet its oracle EM fell to 27.7%. The oracle changed which evidence was shown as well as its length. We cannot tell which change explains that drop. Compare conditions within each row. The laptop and GPU groups use different models and hardware.
 
 | Condition | Qwen2.5 EM (%) | Qwen2.5 F1 (%) | SmolLM2 EM (%) | SmolLM2 F1 (%) |
 |---|---:|---:|---:|---:|
@@ -59,49 +26,31 @@ and SmolLM2-1.7B-Instruct, without training them.
 | RAG | 57.23 | 68.13 | 51.26 | 59.56 |
 | Oracle | 65.72 | 75.74 | 27.67 | 44.55 |
 
-Both improve strongly with RAG. Retrieval helps and can also hurt individual
-answers. Qwen gains 133 exact matches versus closed book, loses 24, and has
-161 unchanged exact-match outcomes. SmolLM2 gains 103, loses 30, and has
-185 unchanged exact-match outcomes.
+### Q2 · Does BM25 find it? (45 seconds)
 
-An illustrative gain is the Habsburg-name question. With retrieval Qwen switches
-from Austria to the accepted answer Switzerland. An example of harm is the
-mechanical-shark question, where Qwen switches from Bruce to Baxter.
+*Point to the blue top-five bar, then the two rows immediately below it.*
 
-The oracle has better Qwen scores but worse SmolLM2 scores. The oracle contexts
-are longer and 128 are truncated within our shared input budget. This suggests
-a question about how models handle longer evidence. We did not isolate the
-cause experimentally.
+For 290 of the 318 questions, the top five contained a normalized reference alias. That is 91.2% retrieval coverage. Qwen2.5 answered 177 of those 290 exactly, leaving 113 misses even with an alias present. It still answered 5 of the other 28 correctly. The 5k Qwen3 adapter answered 261 of 290 and 9 of 28. Finding the string is measurable. Establishing that the passage explains the answer requires a different test.
 
-Transition to speaker 2: Both model selection and evidence selection matter,
-so the next experiment focuses on improving the generator under noisy retrieval.
+### Q3 · Can reading hurt? (45 seconds)
 
-## Speaker 2 — Fine-tuning, Kev, and conclusions
+*Point to the blue gains and red losses in the grid, then the two questions below it.*
 
-### Fine-tuning design (60 seconds)
+For Qwen2.5, 133 answers became exact matches after retrieval and 24 stopped matching. The Habsburg castle question went from “Austria” to “Switzerland”, which appears among the retrieved passages. The mechanical shark in *Jaws* went from “Bruce” to “Baxter”. None of the ten top-ranked passages contained the alias “Bruce”. The pairs show how providing context changed the model’s output. They cannot tell us why it chose a particular word.
 
-The main extension uses Qwen3-4B-Instruct-2507 with QLoRA, updating low-rank
-adapter weights while the quantized base weights remain frozen. We use NF4
-double quantization, FP16 compute, rank 16, alpha 32, dropout 0.05, and LoRA
-on attention and MLP projections.
+*Hand over at the lower-left panel.* We then asked what changes when the reader itself is trained to answer with noisy evidence.
 
-The 5k run uses 5,000 distinct original-training questions, one epoch, batch
-size one with eight accumulated microbatches, and 625 successful optimizer
-updates. Each context includes one lexical gold-matching passage and one to
-four other BM25 passages without a matching accepted string. This creates controlled
-lexical distractors.
+## Speaker 2 — Fine-tuning and passage selection
 
-We checkpointed the run on Colab. When GPU access became unavailable,
-we resumed from checkpoint 590 on Kaggle and finished the final 35 updates
-on a Tesla T4.
+### Q4 · Does practicing with distractors help? (90 seconds)
 
-We compare the base Qwen3, the completed historical 1k adapter (natural
-top-five BM25 training contexts), and the 5k adapter under identical evaluation
-prompts, question IDs and evidence per condition.
+*Point to the passage icons, then the three large counts in the lower-left panel.*
 
-### Matched results (60 seconds)
+We trained a QLoRA adapter for Qwen3-4B on 5,000 questions. Each training context had one passage containing an accepted answer string and one to four other BM25 passages without a match. Those labels describe the words we found. We did not have human judgments of whether each passage answered the question. The run completed 625 optimizer updates. At evaluation the base and both adapted versions received identical inputs for each question and condition.
 
-All scores are official TriviaQA scores, 318 questions per condition.
+Under open book, the base model answered 251 of 318 questions exactly and the 5k adapter answered 270. There were 35 gains and 16 losses. The increase was 5.97 percentage points with a paired 95% bootstrap interval of +1.57 to +10.39. The 1k adapter, trained on natural BM25 contexts, also got 270. We changed both the training-set size and the context recipe, so this experiment does not isolate a benefit from distractors alone.
+
+*Use the Lent, Cluedo and atoll examples under the counts.* Responses of five or more words fell from 35 to 6 when counted after official answer normalization. On 19 of the 35 gains, the base output already contained a normalized reference alias within a longer answer. “40 days” became the accepted “40”. Other answers changed substance, like “Dr Orchid” to “Colonel Mustard”. Shortening could also lose a point, as “Bikini Atoll” became “Bikini”. These examples explain how exact match treats wording. The experiment did not separate the effect of answer length from changes in factual content.
 
 | Qwen3 version | Closed book EM | Closed book F1 | RAG EM | RAG F1 | Oracle EM | Oracle F1 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -109,36 +58,11 @@ All scores are official TriviaQA scores, 318 questions per condition.
 | 1k | 44.34 | 49.43 | 84.91 | 88.27 | 88.68 | 91.73 |
 | 5k | 39.31 | 44.22 | 84.91 | 88.00 | 87.11 | 91.00 |
 
-Point to the main result: RAG exact-match accuracy increases from 251/318
-to 270/318.
+### Q5 · Pick passages smarter? (60 seconds)
 
-For the 5k model, this is 35 gains and 16 losses, for a net gain of 19.
-The paired EM difference is +5.97 percentage points, with a 95% question-bootstrap
-interval of +1.57 to +10.39. The 5k F1 improvement is +3.08 percentage points.
+*Move to the scatterplot on the lower right. Left is faster and up means more exact answers.*
 
-Both trained adapters give 270 exact matches. Their RAG EM difference is
-0.00 points, and their F1 difference (5k minus 1k) is -0.27. The recipes differ
-in training context construction as well as the number of examples, so we
-cannot attribute that tie to dataset size alone. The 5k closed-book performance
-also declines, which underlines the value of reporting all three conditions.
-
-Frozen Qwen3 strict normalized-alias Recall@1/5/10 is 67.92/91.19/94.03%.
-The broader accepted-string recall is 68.87/91.51/94.34%. Qwen3 accepts both normalized aliases and human answers.
-Of 291 RAG contexts with an accepted-string match, the 5k model answers
-90.03% exactly. Of 27 without a matching accepted string, it answers 29.63%
-exactly. Lexical occurrence is an imperfect proxy for
-genuine support.
-
-### Kev and practical conclusion (60 seconds)
-
-We explored a small decision model called Kev-0.8B with the original local
-Qwen2.5 reader, on the same 30 exposed validation questions. In three tests
-that rotate the action option order, fixed top-two and Kev have the same 11
-exact answers. Kev sometimes abstains and never chooses expansion in these
-three tests.
-
-Additional variants make binary decisions about passage sufficiency, candidate
-support, or individual passage relevance. The results of the semantic tests:
+Kev-0.8B steers the local Qwen2.5 reader on the same 30 previously inspected validation questions throughout. The blue fixed top-five point reached 15 correct at 0.630 seconds per question. Kev’s best variant selected two passages from the available top five and reached 14 at 0.797 seconds. It improved on fixed top-two, which got 11. On this slice the simple top-five policy gave the best accuracy and took less time than the Kev reranker. The test set for the reader comparison is separate from these 30 questions.
 
 | Method | Correct / 30 | EM (%) | F1 (%) | Seconds / question |
 |---|---:|---:|---:|---:|
@@ -148,14 +72,9 @@ support, or individual passage relevance. The results of the semantic tests:
 | Candidate verification | 12 | 40.00 | 50.00 | 0.731 |
 | Kev-ranked top-2 | 14 | 46.67 | 54.44 | 0.797 |
 
-Kev's reranker improves on the fixed two-passage baseline, but fixed top-five
-answers more questions correctly and is faster in this local comparison.
+### Closing (30 seconds)
 
-Our practical recommendation is fixed BM25 top-five RAG with an adapted Qwen3
-reader. The experiments are limited by a question-associated corpus, lexical
-evidence matching, one training seed, historic test reuse for the extension
-and 30 exposed development questions for Kev. The project repository includes
-protocols, prediction or score artifacts and audits.
+*Finish at the four conclusions across the bottom.* Retrieving evidence improved every reader here, but the paired answers show how often it also hurt. The 5k adapter gained 19 exact answers overall. Some reflect changes in wording, and the 1k adapter reached the same score. We evaluated one saved model per version on a previously inspected test set. Fixed top-five BM25 is the baseline a more elaborate passage selector needs to beat on fresh questions.
 
 ## Likely questions
 
@@ -237,11 +156,7 @@ inputs for the Qwen3 adapter comparisons.
 
 **Why use noisy contexts during training?**
 
-A useful retriever is imperfect. We teach the generator to pick relevant
-information from a context that includes irrelevant candidates. A support
-chunk matches an accepted answer string, while 1–4 BM25 distractors have no
-matching accepted string. The lexical construction scales automatically. Human inspection
-would be needed to establish that every distractor is genuinely irrelevant.
+Our goal was to train a reader that could answer when useful evidence appeared alongside other passages. The 5k recipe places one accepted-string-matching passage among one to four BM25 passages without a matching string. A passage without a matching string can still help a person answer the question. Isolating the effect of this recipe would require a comparison with the same 5,000 training questions and a different context construction.
 
 **Does the 5k result show that more training data is useless?**
 
@@ -296,15 +211,8 @@ frozen protocols, official scorer, result artifacts and offline audit
 commands. It retains separate results for local baseline, QLoRA and Kev.
 The large binary training state is stored separately from the GitHub source.
 
-## Rehearsal checklist
+## Results and materials
 
-- Both presenters should be able to draw the three evidence paths independently.
-- Explain the difference between 30 unique development questions for Kev and the
-  318 course-test questions for reader evaluation.
-- Memorize the matched Qwen3 RAG comparison and distinguish it from the different
-  local baseline models.
-- Be prepared to explain why the oracle is diagnostic and why 5k and 1k tie.
-- Show the strongest empirical finding together with the corresponding limitation.
-- Use the [project report](../report/project-report.pdf), [poster](../poster/project-poster.pdf),
-  [main QLoRA results](../experiments/03-main-5000/COLAB_MAIN_RESULTS.md),
-  and [Kev results](../experiments/04-kev-development/README.md) as references.
+- [Project report](../report/project-report.pdf) and [official poster](../poster/project-poster.pdf)
+- [Per-question local results](../analysis/final-test-318/paired-results.csv) and [strict alias-only oracle replay](../analysis/alias-only-oracle.md)
+- [Qwen3 training and evaluation results](../experiments/03-main-5000/COLAB_MAIN_RESULTS.md) and [Kev development results](../experiments/04-kev-development/README.md)

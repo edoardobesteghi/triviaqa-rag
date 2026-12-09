@@ -17,9 +17,18 @@ outputs/runs/
 *.pem
 *.key
 
-# Local agent planning and execution records
+# Local working notes
 docs/agent-work/
 
 # Local model cache for the optional Kev experiments
 output/kev-runtime/
 output/kev-reproduction/
+
+# Local audit outputs, build files and terminal logs
+output/triviaqa-main-audit-replay/
+*.log
+*.aux
+*.out
+*.fdb_latexmk
+*.fls
+*.blg

@@ -1,10 +1,14 @@
+from types import SimpleNamespace
+
 import pytest
 
 from scripts.verify_project_materials import (
     CONDITIONS,
     MAIN_METRICS,
+    OFFICIAL_POSTER_SHA256,
     ROOT,
     check_main_table,
+    check_poster_pdf,
     read_metrics,
 )
 
@@ -43,7 +47,7 @@ def test_talk_rejects_copying_pilot_f1_to_main(tmp_path, metrics):
         check_main_table(talk, metrics, ("rag",))
 
 
-def test_poster_condition_rows_and_bold_scores(tmp_path, metrics):
+def test_companion_condition_rows_and_bold_scores(tmp_path, metrics):
     poster = tmp_path / "poster.tex"
     versions = {"base": "Base", "pilot_1k": "1k", "main_5k": "5k"}
     rows = [
@@ -56,3 +60,26 @@ def test_poster_condition_rows_and_bold_scores(tmp_path, metrics):
     poster.write_text("\n".join(row for row in rows if not row.startswith("Base / oracle")))
     with pytest.raises(ValueError, match="base oracle"):
         check_main_table(poster, metrics, CONDITIONS)
+
+
+@pytest.mark.parametrize(
+    ("page_count", "size", "expected_error"),
+    [(1, "1683.78 x 2383.94", "expected A2"), (2, "1190.55 x 1683.78", "expected one page")],
+)
+def test_submitted_poster_checks_page_count_and_dimensions(monkeypatch, page_count, size, expected_error):
+    poster = ROOT / "docs/poster/project-poster.pdf"
+    monkeypatch.setattr("subprocess.run", lambda *a, **kw: SimpleNamespace(
+        stdout=f"Pages: {page_count}\nPage size: {size} pts\n"
+    ))
+    with pytest.raises(ValueError, match=expected_error):
+        check_poster_pdf(poster, "pdfinfo", "A2", OFFICIAL_POSTER_SHA256)
+
+
+def test_single_a2_page_with_wrong_digest_is_rejected(monkeypatch, tmp_path):
+    poster = tmp_path / "project-poster.pdf"
+    poster.write_bytes(b"substituted file")
+    monkeypatch.setattr("subprocess.run", lambda *a, **kw: SimpleNamespace(
+        stdout="Pages: 1\nPage size: 1190.55 x 1683.78 pts (A2)\n"
+    ))
+    with pytest.raises(ValueError, match="SHA-256"):
+        check_poster_pdf(poster, "pdfinfo", "A2", OFFICIAL_POSTER_SHA256)

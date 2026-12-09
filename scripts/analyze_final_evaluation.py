@@ -637,8 +637,11 @@ def _markdown_report(
     lines = [
         "# Frozen TriviaQA two-model final test",
         "",
-        "Status: frozen test complete; analysis ready for root review. This is the",
-        "held-out test evaluation, not a validation exploration or a report draft.",
+        "We evaluated two local instruction models on the 318 questions in the course test.",
+        "The prompt and retrieval settings were fixed before this run. Later experiments reused",
+        "these questions. The oracle scores below use the original selection rule, which",
+        "matches normalized aliases and normalized human answers. For results using only",
+        "the dataset’s normalized aliases, see the [oracle replay](alias-only-oracle.md).",
         "",
         "## Protocol and provenance",
         "",

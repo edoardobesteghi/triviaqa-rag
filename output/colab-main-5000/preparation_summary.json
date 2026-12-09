@@ -1,6 +1,6 @@
 {
-  "bundle_directory": "/Users/edoardobesteghi/Desktop/NLP/triviaqa-rag/output/colab-main-5000/triviaqa_colab_main_5000_bundle",
-  "bundle_zip": "/Users/edoardobesteghi/Desktop/NLP/triviaqa-rag/output/colab-main-5000/triviaqa_colab_main_5000_bundle.zip",
+  "bundle_directory": "output/colab-main-5000/triviaqa_colab_main_5000_bundle",
+  "bundle_zip": "output/colab-main-5000/triviaqa_colab_main_5000_bundle.zip",
   "bundle_zip_bytes": 17623782,
   "bundle_zip_sha256": "aa968a7adabe9f60e0d26aa14a92e096eabc23a4001536bdade2351ca6d1716b",
   "candidate_counts": {

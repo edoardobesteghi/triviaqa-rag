@@ -1,9 +1,7 @@
-# Two-model final evaluation readiness
+# Frozen two-model evaluation
 
-Status: frozen final test executed and audited. The 318-question comparison
-produced 1,908 logical outputs with zero errors. The derived analysis and
-English report, poster, presentation notes, and reproduction guide are ready
-for root review; this is not a submission.
+The evaluation produced 1,908 outputs across 318 questions, with zero
+generation errors. The six model–condition groups passed the score audit.
 
 The frozen protocol is
 [`docs/protocols/final-evaluation.frozen.json`](protocols/final-evaluation.frozen.json)
@@ -39,13 +37,12 @@ for results, paired transitions, retrieval replay, and limitations.
 - The audit requires exactly six unique model-condition summary groups,
   recomputes every row's official score, and then recomputes every group
   aggregate.
-- Oracle: document-order lexical candidates containing an official normalized
-  alias. It is supporting evidence and not a strict model upper bound.
-
-The canonical machine-readable draft is
-[`docs/agent-work/final-evaluation/protocol.draft.json`](agent-work/final-evaluation/protocol.draft.json).
-Its SHA-256 is
-`7adc0588e3e3a6782d088ae1614f0fed59038f9a25a28b24d02a7d0852e9f8c7`.
+- The frozen oracle selected chunks in document order when they contained
+  a normalized alias or a normalized human answer accepted by the official scorer.
+  Retrieval Recall@5 used normalized aliases only. A later alias-only oracle
+  replay changed the supplied context for 13 questions. Qwen scored 65.41% EM
+  and 75.35% F1 under that rule, and SmolLM2 scored 27.99% EM and 44.49% F1.
+  [Oracle replay and per-model comparison](analysis/alias-only-oracle.md)
 
 ## Prepared models
 
@@ -116,9 +113,8 @@ change a prompt, retriever, model, or decoding setting:
 | SmolLM2 4-bit | rag | 45.00 | 57.38 | 1110.80 |
 | SmolLM2 4-bit | oracle | 40.00 | 55.20 | 1431.35 |
 
-The current corrected artifact is
-`outputs/runs/final-evaluation-smoke-validation-0-20-v3/`. The earlier v1 and
-v2 smoke directories remain preserved as superseded evidence.
+These diagnostics come from the archived
+`outputs/runs/final-evaluation-smoke-validation-0-20-v3/` run.
 
 The package implementation hash changed from the prior readiness smoke's
 `b85d611d90b781f8d44c40b6e321173f2c1c37954130a6259fa50c81bfb21c63`
@@ -129,7 +125,11 @@ hashes did not change.
 
 ## Reproduction commands
 
-The test result is immutable. The audit and analysis commands are:
+For a fresh checkout, follow the [reproduction guide](reproduction-guide.md).
+It includes the CPU checks on published results and the commands for generating a
+local draft, freeze and run on Apple Silicon. The commands below apply to the
+original source revision and environment with the full archived splits, evidence,
+models and run traces.
 
 ```bash
 .venv/bin/python -m triviaqa_rag.cli final-evaluation-audit \
