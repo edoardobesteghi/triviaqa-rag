@@ -1,0 +1,26 @@
+{
+  "none": {
+    "status": "ok",
+    "source": "chat_completions",
+    "expected": "0",
+    "found": [
+      "0"
+    ]
+  },
+  "low": {
+    "status": "ok",
+    "source": "chat_completions",
+    "expected": "0.2",
+    "found": [
+      "0.2"
+    ]
+  },
+  "high": {
+    "status": "ok",
+    "source": "chat_completions",
+    "expected": "0.9",
+    "found": [
+      "0.9"
+    ]
+  }
+}

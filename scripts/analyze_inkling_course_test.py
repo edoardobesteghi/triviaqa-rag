@@ -285,6 +285,10 @@ def metric_rows(systems: dict, scores: dict, answers: dict, decision: dict) -> l
             per_question = score["per_question"]
             empty = sum(not row["prediction"] for row in selected.values())
             caps = sum(row.get("finish_reason") == "length" for row in selected.values())
+            caps_without_answer = sum(
+                row.get("finish_reason") == "length" and not row["prediction"]
+                for row in selected.values()
+            )
             verbose = sum(
                 1 for (qid, _), row in selected.items()
                 if not per_question[qid]["exact_match"]
@@ -306,6 +310,7 @@ def metric_rows(systems: dict, scores: dict, answers: dict, decision: dict) -> l
                 "f1": score["f1"],
                 "empty_answers": empty,
                 "token_limit_hits": caps,
+                "limit_without_answer": caps_without_answer,
                 "verbose_misses": verbose,
                 "mean_prompt_tokens": mean(prompt_tokens),
                 "mean_generated_tokens": mean(generated),
@@ -491,11 +496,25 @@ def plain_findings(metrics: list[dict], latency: list[dict], paired: list[dict],
             if accuracy and timing:
                 parts.append(
                     f"{system.split('-', 1)[1]}: {fmt(accuracy['exact_match'])}% EM, "
-                    f"{fmt(accuracy['mean_generated_tokens'], 0)} generated tokens, "
-                    f"{fmt(timing['median_seconds'], 2)} s per question"
+                    f"median {fmt(accuracy['median_generated_tokens'], 0)} generated tokens "
+                    f"(mean {fmt(accuracy['mean_generated_tokens'], 0)}), "
+                    f"median {fmt(timing['median_seconds'], 2)} s per question"
                 )
         if parts:
-            lines.append("Reasoning effort on RAG (accuracy over all 318, time on the 50 timed questions): " + "; ".join(parts) + ".")
+            lines.append(
+                "Reasoning effort on RAG (accuracy over all 318, time on the 50 timed questions; "
+                "means are pulled up by the few answers that ran to the token limit): "
+                + "; ".join(parts) + "."
+            )
+        speeds = [
+            row["generated_tokens_per_second"] for row in latency
+            if row["system"] in inkling and row["condition"] == "all" and row["generated_tokens_per_second"]
+        ]
+        if speeds:
+            lines.append(
+                f"Inkling generated {min(speeds):.0f}–{max(speeds):.0f} tokens per second at every effort level, "
+                "so its time per question follows how many tokens it writes."
+            )
     control = find(latency, system="qwen3", condition="rag")
     fastest = find(latency, system="inkling-none", condition="rag")
     if control and fastest and control["median_seconds"]:
@@ -516,12 +535,28 @@ def plain_findings(metrics: list[dict], latency: list[dict], paired: list[dict],
                 else "That gap is larger than a precision change explains; check the setup before using these results."
             )
         )
-    for row in metrics:
-        if row["source"] == "new" and row["token_limit_hits"]:
-            lines.append(
-                f"{row['name']}, {CONDITION_NAMES[row['condition']]}: {row['token_limit_hits']} answers stopped at the "
-                "token limit before finishing; they count as wrong."
-            )
+    unfinished, cut_short = [], []
+    for system in new_systems:
+        by_condition = {row["condition"]: row for row in metrics if row["system"] == system}
+        if not by_condition:
+            continue
+        empty = [by_condition[c]["limit_without_answer"] for c in CONDITIONS if c in by_condition]
+        cut = [by_condition[c]["token_limit_hits"] - by_condition[c]["limit_without_answer"] for c in CONDITIONS if c in by_condition]
+        if any(empty):
+            unfinished.append(f"{display_name(system)} {' / '.join(map(str, empty))}")
+        if any(cut):
+            cut_short.append(f"{display_name(system)} {' / '.join(map(str, cut))}")
+    if unfinished:
+        lines.append(
+            "Answers that ran out of tokens while still reasoning, so there was no answer to score "
+            "(counted as wrong; closed book / RAG / oracle): " + "; ".join(unfinished) + "."
+        )
+    if cut_short:
+        lines.append(
+            "Answers cut off at the token limit but scored on the text produced "
+            "(closed book / RAG / oracle; Qwen3's limit is 24 tokens, as in the archived runs): "
+            + "; ".join(cut_short) + "."
+        )
     return lines
 
 
@@ -557,13 +592,13 @@ def write_summary(
         ],
     )
     cost_table = markdown_table(
-        ["Model", "Condition", "Mean generated tokens", "Token-limit stops", "Median s/question", "p90 s/question"],
+        ["Model", "Condition", "Median / mean generated tokens", "Token-limit stops (no answer)", "Median s/question", "p90 s/question"],
         [
             [
                 row["name"],
                 CONDITION_NAMES[row["condition"]],
-                fmt(row["mean_generated_tokens"], 0),
-                str(row["token_limit_hits"]),
+                f"{fmt(row['median_generated_tokens'], 0)} / {fmt(row['mean_generated_tokens'], 0)}",
+                f"{row['token_limit_hits']} ({row['limit_without_answer']})",
                 fmt((find(latency, system=row["system"], condition=row["condition"]) or {}).get("median_seconds"), 2),
                 fmt((find(latency, system=row["system"], condition=row["condition"]) or {}).get("p90_seconds"), 2),
             ]
@@ -726,6 +761,11 @@ def analyze(args: argparse.Namespace) -> dict:
     targets = [label for label in new if label.startswith("inkling-")] + ["qwen3"]
     paired = paired_rows(scores, references, targets, bootstrap["seed"], bootstrap["resamples"])
     paired = [row for row in paired if not (row["system"] == "qwen3" and row["reference"] != "qwen3-base-archived")]
+    if "inkling-none" in new:
+        paired += paired_rows(
+            scores, ["inkling-none"], [label for label in new if label in ("inkling-low", "inkling-high")],
+            bootstrap["seed"], bootstrap["resamples"],
+        )
     aliases = alias_rows(scores, bundle)
     findings = plain_findings(metrics, latency, paired, list(new))
     provenance = {

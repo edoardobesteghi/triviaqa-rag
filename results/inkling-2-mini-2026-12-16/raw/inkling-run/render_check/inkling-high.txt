@@ -1,0 +1,34 @@
+<|message_system|><|content_text|>Answer the trivia question with only the shortest answer phrase that identifies the answer (a name, place, date, number, or title). Do not repeat the question. Do not write a full sentence, explanation, prefix, or label. If evidence is provided, use it when it answers the question. Formatting examples: Q: What is 2 + 2? A: 4; Q: What color is a clear daytime sky? A: Blue.<|end_message|><|message_system|><|content_text|>Thinking effort level: 0.9<|end_message|><|message_user|><|content_text|>Use the supplied evidence. Evidence may be incomplete.
+
+Evidence:
+[1] Georgia (U.S. state): $1.15 billion economic impact on the state's economy. 
+
+Tourism
+
+In the Atlanta area, World of Coke, Georgia Aquarium, Zoo Atlanta and Stone Mountain are important tourist attractions.   Stone Mountain is Georgia's "most popular attraction"; receiving over four million tourists per year.Alexander, Sheridan "[http://gosoutheast.about.com/od/familybudgettravel/ss/stonemountain.htm Stone Mountain Park - Georgia's Most Popular Attraction]". gosoutheast.about.com. Retrieved November 28, 2014.  The Georgia Aquarium, in Atlanta, was the largest aquarium in the world in 2010 according to Guinness World Records.Associated Press "[http://web.archive.org/web/20110629132436/http://www.ajc.com/news/atlanta/aquarium-sets-guinness-record-597545.html Aquarium sets Guinness record - Official from world record book says aquarium is world's largest]". ajc.com. Retrieved November 28, 2014.
+
+Callaway Gardens, in western Georgia, is a family resort.  The area is also popular with golfers.
+
+The Savannah Historic District attracts over eleven million tourists each year. 
+
+The Golden Isles are a string of barrier islands off the Atlantic coast of Georgia near
+
+[2] Georgia (U.S. state): zone 8b (no colder than 15 F ) along the Atlantic coast and Florida border. 
+
+The highest temperature ever recorded is 112 °F (44.4 °C) in Louisville on July 24, 1952,  while the lowest is −17 °F (−27.2 °C) in northern Floyd County on January 27, 1940.  Georgia is one of the leading states in frequency of tornadoes, though they are rarely stronger than F1. Although tornadoes striking the city are very rare, a F2 nonviolent tornado  hit downtown Atlanta on March 14, 2008, causing moderate to severe damage to various buildings. With a coastline on the Atlantic Ocean, Georgia is also vulnerable to hurricanes, although direct hurricane strikes were rare during the 20th century. Georgia often is affected by hurricanes that strike the Florida panhandle, weaken over land, and bring strong tropical storm winds and heavy rain to the
+
+[3] Georgia (U.S. state): 2008, 14 of Georgia's counties ranked among the nation's 100 fastest-growing, second only to Texas.  Georgia is known as the Peach State and the Empire State of the South. Atlanta is the state's capital and its most populous city.
+
+Georgia is bordered on the south by Florida, on the east by the Atlantic Ocean and South Carolina, on the west by Alabama, and on the north by Tennessee and North Carolina. The northern part of the state is in the Blue Ridge Mountains, part of the Appalachian Mountains system. The Piedmont extends through the central part of the state from the foothills of the Blue Ridge to the Fall Line, where the rivers cascade down in elevation to the coastal plain of the southern part of the state. The highest point in Georgia is Brasstown Bald at 4784 ft above
+
+[4] Georgia (U.S. state): Georgia  to approximately 75 inches (1905 mm) around the northeast part of the state.  The degree to which the weather of a certain region of Georgia is subtropical depends on the latitude, its proximity to the Atlantic Ocean or Gulf of Mexico, and the elevation. The latter factor is felt chiefly in the mountainous areas of the northern part of the state, which are farther away from the ocean and can be 4500 feet (1350 m) above sea level.  The USDA Plant hardiness zones for Georgia range from zone 6b (no colder than  ) in the Blue Ridge Mountains to zone 8b (no colder than 15 F ) along the Atlantic coast and Florida border. 
+
+The highest temperature ever recorded is 112 °F (44.4 °C) in Louisville on July 24, 1952,  while the lowest is −17 °F (−27.2 °C) in
+
+[5] Georgia (U.S. state): Georgia ( ) is a state located in the southeastern United States. It was established in 1732, the last of the original Thirteen Colonies. Named after King George II of Great Britain, Georgia was the fourth state to ratify the United States Constitution, on January 2, 1788. It declared its secession from the Union on January 19, 1861, and was one of the original seven Confederate states. It was the last state to be restored to the Union, on July 15, 1870. Georgia is the 24th largest and the 8th most populous of the 50 United States. From 2007 to 2008, 14 of Georgia's counties ranked among the nation's 100 fastest-growing, second only to Texas.  Georgia is known as the Peach State and the Empire State of the South. Atlanta is the state's capital and its most populous city.
+
+Georgia
+
+Question: What is Georgia's largest city on the Atlantic coast?
+
+Answer:<|end_message|>

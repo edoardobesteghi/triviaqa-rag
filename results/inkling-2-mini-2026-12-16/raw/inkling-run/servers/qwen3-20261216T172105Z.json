@@ -1,0 +1,43 @@
+{
+  "model_key": "qwen3",
+  "command": [
+    "vllm",
+    "serve",
+    "Qwen/Qwen3-4B-Instruct-2507",
+    "--revision",
+    "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "--dtype",
+    "bfloat16",
+    "--max-model-len",
+    "8192",
+    "--generation-config",
+    "vllm",
+    "--served-model-name",
+    "qwen3",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000"
+  ],
+  "reused_running_server": false,
+  "ready_at": "2026-12-16T17:21:05+00:00",
+  "load_seconds": 369.08651780197397,
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "qwen3",
+        "object": "model",
+        "created": 1797441665,
+        "owned_by": "vllm-frontend-rs",
+        "root": "Qwen/Qwen3-4B-Instruct-2507",
+        "parent": null,
+        "max_model_len": 8192
+      }
+    ]
+  },
+  "version": {
+    "version": "0.36.0rc1.dev97+g5a6706eb7",
+    "rust_frontend_version": "0.36.0rc1.dev97+g5a6706eb7"
+  }
+}

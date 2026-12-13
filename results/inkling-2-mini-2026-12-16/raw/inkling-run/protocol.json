@@ -1,0 +1,246 @@
+{
+  "schema_version": 1,
+  "protocol_version": "inkling-2-mini-course-test-v1",
+  "frozen_on": "2026-12-16",
+  "authors": "Edoardo Besteghi and Luka Sagolj",
+  "question": "How do Inkling 2 Mini, a looped mixture-of-experts model with adjustable reasoning effort, and Qwen3-4B compare on the 318 course-test questions, in accuracy and in compute per question?",
+  "test_set_status": "historically inspected and reused, not untouched confirmation. No setting in this file may change after any course-test output has been seen.",
+  "input_bundle": {
+    "path": "output/colab-main-5000/triviaqa_colab_main_5000_bundle.zip",
+    "sha256": "aa968a7adabe9f60e0d26aa14a92e096eabc23a4001536bdade2351ca6d1716b",
+    "members": {
+      "course_test_prompts.jsonl": "19cdd66197759dfca434f05ec4c0ba59425f7386116a21d6ba104d16b46c359b",
+      "course_test_answers.jsonl": "ef2764e41ac344b1c847060d16c2d8345d04c4b3258fc43b3df19e6ef736e727",
+      "course_test_retrieval.jsonl": "b102fb08ce14c0bd3c70c3c5c4f234edefb078315c2540ea4cdb53dd0ebec2c6",
+      "train_examples.jsonl": "479af7aeb7b68dd39a4e5bb773d2f77502c10667583d4e759e6a3f60cbce4efb"
+    }
+  },
+  "prompts": "The 954 frozen chat prompts (318 questions x 3 conditions) that the archived Qwen3 runs used. They are sent unchanged as system and user messages, and each server renders them with its model's own chat template, so the instruction and evidence text are identical across models.",
+  "conditions": [
+    "closed_book",
+    "rag",
+    "oracle"
+  ],
+  "hardware": "One NVIDIA H100 80GB rented on vast.ai. The exact GPU, driver and software versions are recorded in environment.json.",
+  "engine": "vLLM OpenAI-compatible server. Inkling 2 Mini needs vLLM >= 0.35, a nightly build at freeze time. One vLLM build serves both models.",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8000,
+    "health_timeout_seconds": 3600
+  },
+  "models": {
+    "inkling": {
+      "repo_id": "thinkingmachines/Inkling-2-Mini",
+      "revision": "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+      "served_model_name": "inkling",
+      "serve_args": [
+        "--revision",
+        "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+        "--tensor-parallel-size",
+        "1",
+        "--reasoning-parser",
+        "inkling",
+        "--max-model-len",
+        "32768",
+        "--generation-config",
+        "vllm"
+      ],
+      "precision": "as published: NVFP4 experts, MXFP8 last four layers, BF16 elsewhere",
+      "speculative_decoding": "off: no --speculative-config, so both models decode one token per step",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "high"
+      ],
+      "reasoning_effort_transport": "chat_template_kwargs.reasoning_effort. The chat template turns none, low and high into a system line 'Thinking effort level: 0', '0.2' or '0.9'.",
+      "max_tokens": 8192
+    },
+    "qwen3": {
+      "repo_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "served_model_name": "qwen3",
+      "serve_args": [
+        "--revision",
+        "cdbee75f17c01a7cc42f958dc650907174af0554",
+        "--dtype",
+        "bfloat16",
+        "--max-model-len",
+        "8192",
+        "--generation-config",
+        "vllm"
+      ],
+      "role": "Same-GPU timing and harness control. It runs in BF16 rather than the archived NF4 4-bit, so it is a new row, not a reproduction of the archived Qwen3 numbers.",
+      "max_tokens": 24
+    }
+  },
+  "run_order": [
+    "inkling",
+    "qwen3"
+  ],
+  "decoding": {
+    "default": {
+      "temperature": 0.0
+    },
+    "default_note": "Greedy, as in the archived Qwen3 runs.",
+    "sampling_fallback": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "seed": 20261216
+    },
+    "sampling_fallback_note": "Inkling's published default sampling.",
+    "fallback_threshold": 0.1,
+    "fallback_rule": "Decided for each Inkling reasoning effort from the smoke prompts alone, before any course-test prompt is sent. If at least 10% of the smoke prompts at an effort level stop at max_tokens under greedy decoding, the course-test runs at that effort use sampling_fallback. The decision and its inputs go to decoding_decision.json.",
+    "applies_to": [
+      "inkling"
+    ]
+  },
+  "smoke": {
+    "member": "train_examples.jsonl",
+    "selection": "first 30 rows in file order (original training split, never used for testing)",
+    "question_ids": [
+      "jp_4528",
+      "sfq_1516",
+      "odql_14211",
+      "sfq_9000",
+      "wh_827",
+      "sfq_3102",
+      "sfq_4043",
+      "sfq_7524",
+      "sfq_25006",
+      "sfq_20250",
+      "odql_941",
+      "odql_3",
+      "sfq_10553",
+      "qb_8399",
+      "bb_2942",
+      "bt_3171",
+      "qg_3904",
+      "sfq_10320",
+      "dpql_2457",
+      "bb_4400",
+      "bb_5636",
+      "jp_149",
+      "sfq_12681",
+      "sfq_4969",
+      "bb_3223",
+      "odql_5252",
+      "qb_9358",
+      "sfq_19159",
+      "dpql_2514",
+      "jp_3313"
+    ],
+    "concurrency": 30,
+    "abort_if": [
+      "any request fails",
+      "more than half of the answers at any effort level are empty",
+      "the rendered prompt shows a different reasoning effort than the one requested"
+    ]
+  },
+  "accuracy_runs": {
+    "questions": "all 318",
+    "conditions": "all three",
+    "concurrency": 32,
+    "timing_note": "Seconds are recorded but not used for latency claims, because concurrent requests share the GPU."
+  },
+  "latency_runs": {
+    "selection": "random.Random(20261216).sample(sorted(question_ids), 50), run in source_index order",
+    "question_ids": [
+      "qz_603",
+      "qz_4706",
+      "qb_2880",
+      "qb_7921",
+      "dpql_3492",
+      "wh_1933",
+      "wh_2730",
+      "wh_3819",
+      "wh_4195",
+      "bb_7966",
+      "bb_9353",
+      "bb_9471",
+      "qw_449",
+      "qw_1329",
+      "qw_3246",
+      "qw_8638",
+      "qw_10253",
+      "qw_12472",
+      "jp_1039",
+      "jp_1058",
+      "jp_3026",
+      "sfq_346",
+      "sfq_2723",
+      "sfq_5599",
+      "sfq_6452",
+      "sfq_8549",
+      "sfq_8949",
+      "sfq_11603",
+      "sfq_12634",
+      "sfq_12682",
+      "sfq_16509",
+      "sfq_16982",
+      "sfq_17840",
+      "sfq_19994",
+      "sfq_22941",
+      "sfq_23306",
+      "tb_1315",
+      "tb_1826",
+      "odql_1976",
+      "odql_2833",
+      "odql_5225",
+      "odql_7470",
+      "odql_9743",
+      "odql_10620",
+      "odql_11533",
+      "odql_12997",
+      "bt_2065",
+      "bt_2207",
+      "bt_3010",
+      "bt_4413"
+    ],
+    "conditions": "all three, so 150 requests per model and effort",
+    "concurrency": 1,
+    "warmup": {
+      "member": "train_examples.jsonl",
+      "rows": "rows 31-35 in file order",
+      "question_ids": [
+        "odql_5046",
+        "qw_9656",
+        "qw_1404",
+        "bb_9041",
+        "qw_267"
+      ]
+    },
+    "prefix_cache": "Every latency request sends a unique cache_salt, so no request reuses prompt blocks cached by an earlier request."
+  },
+  "scoring": {
+    "cleaner": "triviaqa_rag.colab_finetuning.clean_prediction, applied to the final answer text only (reasoning text excluded)",
+    "scorer": "official TriviaQA evaluation script",
+    "scorer_sha256": "51785a3bc2e02a8f1ebf9db3aa18834c6a5daa5089ee5d435c99e0babf4be682",
+    "missing_answer": "A request that stops at max_tokens before giving a final answer scores 0."
+  },
+  "analysis": {
+    "primary": "RAG exact match: Inkling at reasoning effort none against archived Qwen3-4B base.",
+    "secondary": [
+      "Every Inkling effort level and condition against archived Qwen3 base, the archived 5k adapter and the same-GPU Qwen3 control.",
+      "Mean generated tokens and median seconds per question, by model, effort and condition."
+    ],
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 20261216
+    },
+    "test": "Exact two-sided McNemar test on exact-match transitions.",
+    "reporting": "Every effort level is reported. None is chosen after seeing test scores."
+  },
+  "caveats": [
+    "The 318 course-test questions were inspected and reused in earlier experiments.",
+    "One run per setting; greedy decoding under concurrent batching is not bit-for-bit reproducible.",
+    "Inkling's training data may include TriviaQA (published 2017); contamination is unknown for every model here.",
+    "Inkling always loops its middle layers three times, so this design cannot separate the effect of looping from its larger size.",
+    "Latency holds only for this GPU, vLLM build and batch size one.",
+    "Alias occurrence in passages is a lexical proxy for evidence sufficiency."
+  ],
+  "not_in_scope": [
+    "Varying the number of loop passes, which needs thinkingmachines/TML-d24-varloop-research.",
+    "Fine-tuning Inkling.",
+    "The 7,675 TriviaQA dev questions the project has never used."
+  ]
+}

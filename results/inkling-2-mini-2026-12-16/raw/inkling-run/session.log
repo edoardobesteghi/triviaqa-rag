@@ -1,0 +1,170 @@
+[16:14:01] Input bundle verified: aa968a7adabe9f60e0d26aa14a92e096eabc23a4001536bdade2351ca6d1716b
+[16:14:01] Course-test prompts: 954 (318 questions x 3 conditions)
+[16:14:11] GPU: NVIDIA H100 80GB HBM3, 81559 MiB, 610.57.04
+[16:14:11] Driver CUDA version: None
+[16:14:11] vLLM: 0.36.0rc1.dev97+g5a6706eb7
+[16:14:11] Free disk: 161.0 GB
+[16:14:11] Code commit: 01d417cc73ee1e93b40de8f80dab857abb5b1468
+[16:14:11] Work directory: /workspace/inkling-run
+[16:15:51] Session started in /workspace/inkling-run
+[16:16:01] GPU: NVIDIA H100 80GB HBM3, 81559 MiB, 610.57.04
+[16:16:01] Driver CUDA version: None
+[16:16:01] vLLM: 0.36.0rc1.dev97+g5a6706eb7
+[16:16:01] Free disk: 161.0 GB
+[16:16:01] Code commit: 01d417cc73ee1e93b40de8f80dab857abb5b1468
+[16:16:01] Starting the inkling server:
+[16:16:01]   vllm serve thinkingmachines/Inkling-2-Mini --revision 5703cc202c340ac1bfcaa761345d5fd4cfc1d21c --tensor-parallel-size 1 --reasoning-parser inkling --max-model-len 32768 --generation-config vllm --served-model-name inkling --host 127.0.0.1 --port 8000
+[16:16:01]   Its log is /workspace/inkling-run/servers/inkling.log
+[16:16:31]   still loading (30s): (APIServer pid=1469) INFO 12-16 16:16:29 [base.py:351] Multi-modal warmup completed in 0.046s
+[16:17:01]   still loading (1m00s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:17:31]   still loading (1m30s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:18:01]   still loading (2m00s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:18:31]   still loading (2m30s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:19:01]   still loading (3m00s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:19:31]   still loading (3m30s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:20:01]   still loading (4m00s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:20:31]   still loading (4m30s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:21:01]   still loading (5m00s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:21:31]   still loading (5m30s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:22:01]   still loading (6m00s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:22:31]   still loading (6m30s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:23:01]   still loading (7m00s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:23:31]   still loading (7m30s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:24:01]   still loading (8m00s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:24:31]   still loading (8m30s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:25:01]   still loading (9m00s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:25:31]   still loading (9m30s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:26:01]   still loading (10m00s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:26:31]   still loading (10m30s): (EngineCore pid=1932) INFO 12-16 16:16:38 [base_loader.py:150] Initializing model took 0.168119 seconds
+[16:27:01]   still loading (11m00s): (EngineCore pid=1932) INFO 12-16 16:26:58 [default_loader.py:581] Loading weights took 3.68 seconds
+[16:27:31]   still loading (11m30s): JIT kernel warmup (2 compile keys):   0%|          | 0/2 [00:00<?, ?kernel/s]
+[16:28:01]   still loading (12m00s): Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:04<00:06,  4.38it/s]
+[16:28:19] The inkling server is ready after 12m18s
+[16:28:21] Render check, effort none: ok ['0'] (via chat_completions)
+[16:28:21] Render check, effort low: ok ['0.2'] (via chat_completions)
+[16:28:21] Render check, effort high: ok ['0.9'] (via chat_completions)
+[16:28:21] inkling-none smoke: 0 rows done earlier, 30 to send, 30 at a time
+[16:28:56] inkling-none smoke: 29/30 sent, 0 errors, elapsed 36s, about 1s left
+[16:29:15] inkling-none smoke: 30/30 sent, 0 errors, elapsed 55s
+[16:29:15] inkling-low smoke: 0 rows done earlier, 30 to send, 30 at a time
+[16:29:27] inkling-low smoke: 30/30 sent, 0 errors, elapsed 12s
+[16:29:27] inkling-high smoke: 0 rows done earlier, 30 to send, 30 at a time
+[16:30:06] inkling-high smoke: 29/30 sent, 0 errors, elapsed 39s, about 1s left
+[16:30:22] inkling-high smoke: 30/30 sent, 0 errors, elapsed 55s
+[16:30:22] Smoke inkling-none: 30 prompts, 0 failed, 1 hit the token limit, 0 empty answers, exact match 87% (training questions, a sanity check only)
+[16:30:22]   generated tokens per answer: mean 403, max 8192
+[16:30:22] Smoke inkling-low: 30 prompts, 0 failed, 0 hit the token limit, 0 empty answers, exact match 87% (training questions, a sanity check only)
+[16:30:22]   generated tokens per answer: mean 171, max 1484
+[16:30:22] Smoke inkling-high: 30 prompts, 0 failed, 1 hit the token limit, 0 empty answers, exact match 83% (training questions, a sanity check only)
+[16:30:22]   generated tokens per answer: mean 462, max 8192
+[16:30:22] Decoding for effort none: greedy (1/30 smoke prompts hit the limit)
+[16:30:22] Decoding for effort low: greedy (0/30 smoke prompts hit the limit)
+[16:30:22] Decoding for effort high: greedy (1/30 smoke prompts hit the limit)
+[16:30:22] inkling-none accuracy: 0 rows done earlier, 954 to send, 32 at a time
+[16:30:52] inkling-none accuracy: 200/954 sent, 0 errors, elapsed 30s, about 1m54s left
+[16:31:22] inkling-none accuracy: 378/954 sent, 0 errors, elapsed 1m00s, about 1m32s left
+[16:31:53] inkling-none accuracy: 494/954 sent, 0 errors, elapsed 1m31s, about 1m24s left
+[16:32:23] inkling-none accuracy: 544/954 sent, 0 errors, elapsed 2m01s, about 1m31s left
+[16:32:53] inkling-none accuracy: 559/954 sent, 0 errors, elapsed 2m31s, about 1m46s left
+[16:33:24] inkling-none accuracy: 687/954 sent, 0 errors, elapsed 3m02s, about 1m11s left
+[16:33:54] inkling-none accuracy: 793/954 sent, 0 errors, elapsed 3m32s, about 43s left
+[16:34:24] inkling-none accuracy: 920/954 sent, 0 errors, elapsed 4m02s, about 9s left
+[16:35:07] inkling-none accuracy: 939/954 sent, 0 errors, elapsed 4m45s, about 5s left
+[16:35:39] inkling-none accuracy: 949/954 sent, 0 errors, elapsed 5m17s, about 2s left
+[16:35:53] inkling-none accuracy: 954/954 sent, 0 errors, elapsed 5m31s
+[16:35:53] inkling-low accuracy: 0 rows done earlier, 954 to send, 32 at a time
+[16:36:23] inkling-low accuracy: 253/954 sent, 0 errors, elapsed 30s, about 1m23s left
+[16:36:54] inkling-low accuracy: 434/954 sent, 0 errors, elapsed 1m00s, about 1m12s left
+[16:37:24] inkling-low accuracy: 569/954 sent, 0 errors, elapsed 1m31s, about 1m01s left
+[16:37:54] inkling-low accuracy: 724/954 sent, 0 errors, elapsed 2m01s, about 38s left
+[16:38:24] inkling-low accuracy: 823/954 sent, 0 errors, elapsed 2m31s, about 24s left
+[16:38:54] inkling-low accuracy: 940/954 sent, 0 errors, elapsed 3m01s, about 3s left
+[16:39:41] inkling-low accuracy: 949/954 sent, 0 errors, elapsed 3m48s, about 1s left
+[16:39:57] inkling-low accuracy: 954/954 sent, 0 errors, elapsed 4m03s
+[16:39:57] inkling-high accuracy: 0 rows done earlier, 954 to send, 32 at a time
+[16:40:27] inkling-high accuracy: 140/954 sent, 0 errors, elapsed 30s, about 2m56s left
+[16:40:57] inkling-high accuracy: 202/954 sent, 0 errors, elapsed 1m01s, about 3m46s left
+[16:41:28] inkling-high accuracy: 236/954 sent, 0 errors, elapsed 1m32s, about 4m39s left
+[16:41:58] inkling-high accuracy: 276/954 sent, 0 errors, elapsed 2m02s, about 4m59s left
+[16:42:29] inkling-high accuracy: 349/954 sent, 0 errors, elapsed 2m33s, about 4m25s left
+[16:43:01] inkling-high accuracy: 418/954 sent, 0 errors, elapsed 3m04s, about 3m56s left
+[16:43:31] inkling-high accuracy: 494/954 sent, 0 errors, elapsed 3m34s, about 3m20s left
+[16:44:01] inkling-high accuracy: 535/954 sent, 0 errors, elapsed 4m04s, about 3m11s left
+[16:44:35] inkling-high accuracy: 559/954 sent, 0 errors, elapsed 4m39s, about 3m17s left
+[16:45:05] inkling-high accuracy: 636/954 sent, 0 errors, elapsed 5m09s, about 2m34s left
+[16:45:37] inkling-high accuracy: 695/954 sent, 0 errors, elapsed 5m40s, about 2m07s left
+[16:46:08] inkling-high accuracy: 749/954 sent, 0 errors, elapsed 6m12s, about 1m42s left
+[16:46:38] inkling-high accuracy: 790/954 sent, 0 errors, elapsed 6m42s, about 1m23s left
+[16:47:08] inkling-high accuracy: 841/954 sent, 0 errors, elapsed 7m12s, about 58s left
+[16:47:39] inkling-high accuracy: 899/954 sent, 0 errors, elapsed 7m42s, about 28s left
+[16:48:09] inkling-high accuracy: 931/954 sent, 0 errors, elapsed 8m12s, about 12s left
+[16:48:45] inkling-high accuracy: 939/954 sent, 0 errors, elapsed 8m49s, about 8s left
+[16:49:17] inkling-high accuracy: 948/954 sent, 0 errors, elapsed 9m20s, about 4s left
+[16:49:29] inkling-high accuracy: 954/954 sent, 0 errors, elapsed 9m32s
+[16:49:29] inkling-none: 5 warm-up requests before timing
+[16:49:33] inkling-none latency: 0 rows done earlier, 150 to send, 1 at a time
+[16:50:46] inkling-none latency: 28/150 sent, 0 errors, elapsed 1m13s, about 5m19s left
+[16:51:17] inkling-none latency: 54/150 sent, 0 errors, elapsed 1m45s, about 3m06s left
+[16:52:13] inkling-none latency: 73/150 sent, 0 errors, elapsed 2m40s, about 2m49s left
+[16:53:04] inkling-none latency: 79/150 sent, 0 errors, elapsed 3m32s, about 3m10s left
+[16:53:37] inkling-none latency: 83/150 sent, 0 errors, elapsed 4m04s, about 3m17s left
+[16:54:26] inkling-none latency: 85/150 sent, 0 errors, elapsed 4m53s, about 3m44s left
+[16:54:56] inkling-none latency: 126/150 sent, 0 errors, elapsed 5m23s, about 1m02s left
+[16:55:44] inkling-none latency: 127/150 sent, 0 errors, elapsed 6m11s, about 1m07s left
+[16:57:01] inkling-none latency: 143/150 sent, 0 errors, elapsed 7m28s, about 22s left
+[16:57:49] inkling-none latency: 144/150 sent, 0 errors, elapsed 8m16s, about 21s left
+[16:57:52] inkling-none latency: 150/150 sent, 0 errors, elapsed 8m19s
+[16:57:52] inkling-low: 5 warm-up requests before timing
+[16:57:56] inkling-low latency: 0 rows done earlier, 150 to send, 1 at a time
+[16:58:27] inkling-low latency: 30/150 sent, 0 errors, elapsed 31s, about 2m03s left
+[16:59:29] inkling-low latency: 49/150 sent, 0 errors, elapsed 1m33s, about 3m11s left
+[17:00:05] inkling-low latency: 79/150 sent, 0 errors, elapsed 2m09s, about 1m56s left
+[17:00:35] inkling-low latency: 107/150 sent, 0 errors, elapsed 2m39s, about 1m04s left
+[17:01:08] inkling-low latency: 142/150 sent, 0 errors, elapsed 3m12s, about 11s left
+[17:01:56] inkling-low latency: 143/150 sent, 0 errors, elapsed 4m00s, about 12s left
+[17:02:44] inkling-low latency: 144/150 sent, 0 errors, elapsed 4m48s, about 12s left
+[17:02:47] inkling-low latency: 150/150 sent, 0 errors, elapsed 4m51s
+[17:02:47] inkling-high: 5 warm-up requests before timing
+[17:02:50] inkling-high latency: 0 rows done earlier, 150 to send, 1 at a time
+[17:04:04] inkling-high latency: 13/150 sent, 0 errors, elapsed 1m14s, about 13m04s left
+[17:05:03] inkling-high latency: 28/150 sent, 0 errors, elapsed 2m13s, about 9m40s left
+[17:05:35] inkling-high latency: 41/150 sent, 0 errors, elapsed 2m45s, about 7m18s left
+[17:06:32] inkling-high latency: 49/150 sent, 0 errors, elapsed 3m42s, about 7m38s left
+[17:07:47] inkling-high latency: 73/150 sent, 0 errors, elapsed 4m57s, about 5m13s left
+[17:08:40] inkling-high latency: 79/150 sent, 0 errors, elapsed 5m50s, about 5m14s left
+[17:09:39] inkling-high latency: 85/150 sent, 0 errors, elapsed 6m49s, about 5m13s left
+[17:10:36] inkling-high latency: 100/150 sent, 0 errors, elapsed 7m46s, about 3m53s left
+[17:11:50] inkling-high latency: 127/150 sent, 0 errors, elapsed 9m00s, about 1m38s left
+[17:12:21] inkling-high latency: 133/150 sent, 0 errors, elapsed 9m31s, about 1m13s left
+[17:13:15] inkling-high latency: 142/150 sent, 0 errors, elapsed 10m25s, about 35s left
+[17:14:03] inkling-high latency: 143/150 sent, 0 errors, elapsed 11m13s, about 33s left
+[17:14:51] inkling-high latency: 144/150 sent, 0 errors, elapsed 12m01s, about 30s left
+[17:14:54] inkling-high latency: 150/150 sent, 0 errors, elapsed 12m04s
+[17:14:54] Stopping the inkling server
+[17:14:56] Starting the qwen3 server:
+[17:14:56]   vllm serve Qwen/Qwen3-4B-Instruct-2507 --revision cdbee75f17c01a7cc42f958dc650907174af0554 --dtype bfloat16 --max-model-len 8192 --generation-config vllm --served-model-name qwen3 --host 127.0.0.1 --port 8000
+[17:14:56]   Its log is /workspace/inkling-run/servers/qwen3.log
+[17:15:26]   still loading (30s): Parse safetensors files:  33%|███▎      | 1/3 [00:00<00:01,  1.43it/s]
+[17:15:56]   still loading (1m00s): (EngineCore pid=3600) INFO 12-16 17:15:37 [base_loader.py:150] Initializing model took 0.927649 seconds
+[17:16:26]   still loading (1m30s): (EngineCore pid=3600) INFO 12-16 17:15:37 [base_loader.py:150] Initializing model took 0.927649 seconds
+[17:16:56]   still loading (2m00s): (EngineCore pid=3600) INFO 12-16 17:15:37 [base_loader.py:150] Initializing model took 0.927649 seconds
+[17:17:26]   still loading (2m30s): (EngineCore pid=3600) INFO 12-16 17:15:37 [base_loader.py:150] Initializing model took 0.927649 seconds
+[17:17:56]   still loading (3m00s): (EngineCore pid=3600) INFO 12-16 17:15:37 [base_loader.py:150] Initializing model took 0.927649 seconds
+[17:18:26]   still loading (3m30s): (EngineCore pid=3600) INFO 12-16 17:15:37 [base_loader.py:150] Initializing model took 0.927649 seconds
+[17:18:56]   still loading (4m00s): (EngineCore pid=3600) INFO 12-16 17:15:37 [base_loader.py:150] Initializing model took 0.927649 seconds
+[17:19:26]   still loading (4m30s): (EngineCore pid=3600) INFO 12-16 17:15:37 [base_loader.py:150] Initializing model took 0.927649 seconds
+[17:19:56]   still loading (5m00s): (EngineCore pid=3600) INFO 12-16 17:15:37 [base_loader.py:150] Initializing model took 0.927649 seconds
+[17:20:26]   still loading (5m30s): (EngineCore pid=3600) INFO 12-16 17:15:37 [base_loader.py:150] Initializing model took 0.927649 seconds
+[17:20:56]   still loading (6m00s): JIT kernel warmup (2 compile keys):   0%|          | 0/2 [00:00<?, ?kernel/s]
+[17:21:05] The qwen3 server is ready after 6m09s
+[17:21:05] qwen3 smoke: 0 rows done earlier, 30 to send, 30 at a time
+[17:21:07] qwen3 smoke: 30/30 sent, 0 errors, elapsed 2s
+[17:21:07] Smoke qwen3: 30 prompts, 0 failed, 1 hit the token limit, 0 empty answers, exact match 77% (training questions, a sanity check only)
+[17:21:07]   generated tokens per answer: mean 5, max 24
+[17:21:07] qwen3 accuracy: 0 rows done earlier, 954 to send, 32 at a time
+[17:21:15] qwen3 accuracy: 954/954 sent, 0 errors, elapsed 9s
+[17:21:15] qwen3: 5 warm-up requests before timing
+[17:21:15] qwen3 latency: 0 rows done earlier, 150 to send, 1 at a time
+[17:21:21] qwen3 latency: 150/150 sent, 0 errors, elapsed 5s
+[17:21:21] Stopping the qwen3 server
+[17:21:23] All runs are complete (1h05m in this session).

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-16T16:14:02+00:00",
+  "python": "3.14.11",
+  "platform": "Linux-5.15.0-122-generic-x86_64-with-glibc2.39",
+  "git_commit": "01d417cc73ee1e93b40de8f80dab857abb5b1468",
+  "git_clean": true,
+  "runner_sha256": "4a8e251820e5ae21077f774eff364d3d5dda6d0f9da54dabbc2ad1d9e0dc68bc",
+  "protocol_path": "/workspace/triviaqa-rag/docs/protocols/inkling-2-mini-course-test.json",
+  "protocol_sha256": "293579a3733ea6e5eba0b02834c6a44ca690efd2fc2ed6b0a4deff010444ce1c",
+  "bundle_sha256": "aa968a7adabe9f60e0d26aa14a92e096eabc23a4001536bdade2351ca6d1716b",
+  "vllm_bin": "vllm",
+  "vllm_version": "0.36.0rc1.dev97+g5a6706eb7",
+  "packages": {
+    "vllm": "0.36.0rc1.dev97+g5a6706eb7",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.27.1",
+    "flashinfer-python": "0.7.7",
+    "triton": "3.8.0",
+    "huggingface-hub": "2.7.0"
+  },
+  "gpus": [
+    "NVIDIA H100 80GB HBM3, 81559 MiB, 610.57.04"
+  ],
+  "driver_cuda_version": null,
+  "nvidia_smi": "Wed Dec 16 16:14:01 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 610.57.04              KMD Version: 610.57.04     CUDA UMD Version: 13.3     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA H100 80GB HBM3          On  |   00000000:CF:00.0 Off |                    0 |\n| N/A   30C    P0            101W /  700W |       0MiB /  81559MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+",
+  "disk_free_gb": 161.0,
+  "hf_home": null
+}
