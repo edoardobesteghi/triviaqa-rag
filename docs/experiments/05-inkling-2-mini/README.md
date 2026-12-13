@@ -1,7 +1,5 @@
 # Inkling 2 Mini on the 318 course-test questions
 
-**Status:** protocol frozen on 16 December 2026; GPU run pending. To run it, follow the [runbook](RUNBOOK.md).
-
 ## The question
 
 How does a much larger model with a built-in "thinking" mechanism compare with Qwen3-4B on our task, in accuracy and in compute per question? Is it more accurate but slower?
@@ -53,23 +51,6 @@ These are predictions, not results.
 - **Compute.** *Generated tokens* (reasoning included) are the hardware-independent cost: they show how much more work each effort level does. *Seconds* hold only for this H100 and vLLM build. Compare seconds only between the new rows, never with the archived T4 rows.
 - **Harness check.** The same-GPU Qwen3 should land within a few points of the archived 78.9% RAG EM. A bigger gap means something in the setup differs, and the summary says so.
 - **Token-limit stops and verbose misses.** `metrics.csv` counts answers that stopped at the token limit, which score 0. It also counts wrong answers that still contain an accepted answer, i.e. the right answer in too many words. Many of those point to formatting, not knowledge.
-
-## What to write in the report
-
-One table (`analysis/report_table.tex`) and one paragraph usually suffice. The paragraph should state:
-- the model and what looping and reasoning effort mean;
-- the primary difference with its interval;
-- the closed-book difference;
-- the accuracy and token or second cost of each effort level;
-- the caveats below.
-
-Keep these caveats:
-
-- The 318 course-test questions were inspected and reused in earlier experiments; this is not fresh confirmation.
-- One run per setting.
-- Inkling may have seen TriviaQA during training. Contamination is unknown for every model here.
-- Inkling always loops its middle layers three times, so this design can't separate the effect of looping from the effect of size. Isolating looping would need the research model `thinkingmachines/TML-d24-varloop-research`, which allows 1–5 passes.
-- The archived Qwen3 rows and the new rows ran on different hardware and software. Accuracy is comparable because the prompts and scorer are identical; speed is comparable only within the new rows.
 
 ## Files
 
