@@ -20,19 +20,41 @@ ATNLP, University of the Basque Country (UPV/EHU)}
 \maketitle
 
 \begin{abstract}
-On 318 TriviaQA questions, a BM25 search over each question's Wikipedia documents put an accepted answer alias among the first five passages 290 times. Yet two compact readers missed 113 and 134 of those 290 answers. We used this gap to investigate how to train a reader on noisy passages and how many passages to show it. With retrieval held fixed, Qwen3-4B rose from 251 to 270 exact matches after QLoRA training. A 1,000-example run and a 5,000-example run reached the same total using different training contexts. Some gains came from answer wording. On a separate 30-question development comparison, letting Kev select two passages from five cost more time and returned one fewer exact answer than passing all five to the reader.
+Our test set holds the 318 verified Wikipedia questions of the TriviaQA development set. For 290 of them, a BM25 search over the question's Wikipedia documents put an accepted answer alias among the first five passages. Yet two compact readers missed 113 and 134 of those 290 answers. We used this gap to investigate how to train a reader on noisy passages, whether a much larger reader closes it, and how many passages to show the reader. With retrieval held fixed, Qwen3-4B rose from 251 to 270 exact matches after QLoRA training. A 1,000-example run and a 5,000-example run reached the same total using different training contexts. Some gains came from answer wording. Inkling 2 Mini, a 26.4B-parameter reasoning model, answered 272 questions exactly with the same passages. That was 21 more than the Qwen3 base but no measurable gain over our adapter, and it took about 20 times longer per question than Qwen3-4B on the same GPU. On a separate 30-question development comparison, letting a 0.8B decision model select two passages from five cost more time and returned one fewer exact answer than passing all five to the reader.
 \end{abstract}
 
 \section{Introduction}
 
 Asked which country contains the castle that gave the Habsburg dynasty its name, Qwen2.5 answered \emph{Austria} from memory. Five Wikipedia passages changed its answer to \emph{Switzerland}, the reference answer. On the question about the mechanical shark in \emph{Jaws}, the same procedure changed a correct \emph{Bruce} into \emph{Baxter}. How often does the reader get useful evidence, and what does it do with it?
 
-Retrieval-augmented generation (RAG) lets a language model consult text at inference time \citep{lewis2020rag}. TriviaQA supplies both documents and answer aliases for studying this interaction \citep{joshi2017triviaqa}. We first fixed a retrieval pipeline on validation and compared two readers on the course test. Their errors suggested two experiments. We could teach a reader to produce the answer when other passages competed for its attention. We could also leave the reader alone and let a small decision model select its evidence. Each experiment has its own matched baseline.
+Retrieval-augmented generation (RAG) lets a language model consult text at inference time \citep{lewis2020rag}. TriviaQA supplies both documents and answer aliases for studying this interaction \citep{joshi2017triviaqa}. We first fixed a retrieval pipeline on validation and compared two readers on the course test. Their errors suggested three experiments. We could teach a reader to produce the answer when other passages competed for its attention. We could replace it with a much larger model that reasons before answering. We could also leave the reader alone and let a small decision model select its evidence. Each experiment has its own matched baseline.
 
 \section{Building the comparison}
 
 \paragraph{Data and evidence.}
-We followed the course split in file order. The first 7,900 questions of Wikipedia-train formed validation and the remaining 53,988 formed the training pool. All 318 questions of verified-Wikipedia-dev served as the course test. For each question we searched only its supplied Wikipedia files. We cut them into 140-word passages with 40 words of overlap so that an answer near a boundary could retain surrounding text. These were fixed design settings. We ranked ten passages to measure retrieval at several depths and passed up to five to the reader to bound the input.
+We followed the course split in file order. The first 7,900 questions of Wikipedia-train formed validation and the remaining 53,988 formed the training pool. All 318 questions of verified-Wikipedia-dev served as the course test. Development choices used fixed validation slices, and every test result in this paper comes from the same 318 questions (Table~\ref{tab:questions}). For each question we searched only its supplied Wikipedia files. We cut them into 140-word passages with 40 words of overlap so that an answer near a boundary could retain surrounding text. These were fixed design settings. We ranked ten passages to measure retrieval at several depths and passed up to five to the reader to bound the input.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Evaluation questions behind each comparison. Val.\ ranges index our 7,900-question validation split; the course test is all of verified-Wikipedia-dev. Training used only the training pool.}
+\label{tab:questions}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Comparison & Questions & $N$ \\
+\midrule
+Retriever selection & val.\ [0:200] & 200 \\
+Retriever holdout & val.\ [200:400] & 200 \\
+Prompt selection & val.\ [0:100] & 100 \\
+Prompt holdout & val.\ [100:200] & 100 \\
+Qwen3 1k pilot & val.\ [0:100] & 100 \\
+Passage controller (Kev) & val.\ [0:30] & 30 \\
+Qwen2.5, SmolLM2 & course test & 318 \\
+Qwen3 base, 1k, 5k & course test & 318 \\
+Inkling vs.\ Qwen3 & course test & 318 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Which retriever and prompt?}
 BM25 \citep{robertson2009bm25} gave us a question-only ranking we could inspect. We set $k_1=1.5$ and $b=0.75$. On the first 200 validation questions we also tested adding the title to the BM25 scoring text and ranking by TF--IDF cosine similarity. TF--IDF had the highest Recall@5, so we compared it with BM25 on the next 200 under the same Qwen2.5 prompt. Its coverage rose from 78.5\% for BM25 to 80.0\%, while both gave 42.5 EM and BM25 had slightly higher F1 (Table~\ref{tab:retrieval-complete}). We kept BM25 because the extra hits yielded no net gain in exact answers.
@@ -98,6 +120,7 @@ We resampled the same 318 questions with replacement 5,000 times and compared Qw
 The course specifies normalized aliases alone. Switching to that rule changed the fitted evidence for 13 questions per reader. We regenerated those 26 predictions and reused 610 identical prompts. The strict oracle gave Qwen 65.41 EM / 75.35 F1 and SmolLM2 27.99 / 44.49. The direction relative to RAG held for both. In the original oracle, 128 questions lost passages to the token limit. SmolLM2 received 2,012 input tokens on average versus 1,151 in RAG. Length and passage choice changed together, so we cannot assign its decline to either one. With BM25 already supplying an alias in most questions, we next tested what changing the reader could buy.
 
 \section{Training the reader on noisy evidence}
+\label{sec:qlora}
 
 \paragraph{Why two training runs?}
 We moved to Qwen3-4B-Instruct-2507 for a separate, within-model comparison on a single Tesla T4. Quantized low-rank adaptation (QLoRA) \citep{dettmers2023qlora} let us freeze its base weights and train small adapters. Comparing each adapter with the same 4B base gave us a control for model size. First we trained on 1,000 questions with their natural BM25 top five. On 100 previously explored validation questions this pilot moved RAG EM from 57 to 63 (nine gains, three losses). For the larger run we wanted every example to contain both an answer-bearing passage and plausible distractions, following the noisy-context idea in RAFT \citep{zhang2024raft}. We used the short gold answer as the target.
@@ -108,7 +131,7 @@ We ordered training question IDs by a seed-42 hash, checked for duplicate questi
 For example, training question \texttt{sfq\_9000} asks where the 2002 Champions League final was held. The first two passages in the prompt describe the route to the final and the scoring. The third names \emph{Hampden Park} as the venue. All five passages came from the same match article, but only the third contained an accepted answer string. The training target was \emph{HAMPDEN PARK}.
 
 \paragraph{What we optimized.}
-Both runs used 4-bit NF4 with double quantization and FP16 computation. We trained LoRA adapters on the attention and MLP projections with rank 16, scaling parameter $\alpha=32$ and dropout 0.05. AdamW used a constant learning rate of $2\times10^{-4}$. With a 1,536-token sequence cap, the loss covered the reference answer and end-of-sequence token only. Accumulating eight single-example microbatches kept the per-device batch small and gave eight examples per update. We budgeted one pass with seed 42, or 125 updates for 1,000 questions and 625 for 5,000. These were fixed run sizes. We saved training state every five updates so interruptions on Colab were recoverable. Kaggle resumed the main run at 590 and completed the last 35 updates in 1,272 seconds. Total time across sessions was unavailable.
+Both runs used 4-bit NF4 with double quantization and FP16 computation. We trained LoRA adapters on the attention and MLP projections with rank 16, scaling parameter $\alpha=32$ and dropout 0.05. AdamW used a constant learning rate of $2\times10^{-4}$. With a 1,536-token sequence cap, the loss covered the reference answer and end-of-sequence token only. Accumulating eight single-example microbatches kept the per-device batch small and gave eight examples per update. We budgeted one pass with seed 42, or 125 updates for 1,000 questions and 625 for 5,000. These were fixed run sizes. We saved training state every five updates so interruptions on Colab were recoverable. The 5k run moved to Kaggle after update 590 and resumed from that saved state.
 
 \paragraph{Matched evaluation.}
 We scored the base, 1k and 5k versions on identical prompts within each condition. All used the short-answer instruction, up to 1,512 input tokens and 24 greedy output tokens. RAG used the question-only BM25 top five. The Qwen3 oracle took up to five accepted-string matches in BM25 order from the full question pool. Its selection rule differs from the original local oracle. There were 2,862 predictions ($318\times3$ conditions $\times3$ versions), with zero evaluation errors. We used RAG EM as the primary endpoint and paired by question so individual gains and losses remained visible.
@@ -136,9 +159,42 @@ For the length of Lent the base answered \emph{40 days} and 5k answered \emph{40
 
 On the same RAG questions the two adapters tied at 270, exchanging 13 gains for 13 losses. The 5k-minus-1k interval was $[-3.14,3.14]$ points for EM and $[-2.82,2.17]$ for F1. The 5k reader also scored below base in closed book. We therefore report an improvement for adaptation under retrieval. Training size and passage construction changed together, and the comparison gives no basis to prefer 5k for RAG accuracy. Across 954 generations per version, base, 1k and 5k used 1,091, 1,268 and 1,272 seconds respectively, with 4.76 GiB peak evaluation allocation each.
 
+\section{Could a larger reasoning model replace the training?}
+
+\paragraph{Model and protocol.}
+Inkling 2 Mini \citep{thinkingmachines2026inkling} is a 26.4B-parameter mixture-of-experts model that routes each token to 8 of 128 experts. It runs the middle 12 of its 24 layers three times per token and writes a hidden chain of thought whose length follows a reasoning-effort setting. We tested efforts none, low and high. Before sending any test prompt we committed a protocol that fixed the models, prompts, decoding, statistics and the primary endpoint: RAG EM against the archived Qwen3 base. Inkling received the same 954 frozen prompts as Qwen3 (318 questions $\times$ 3 conditions), so its passages were those fitted to 1,512 Qwen tokens. It ran with vLLM \citep{kwon2023vllm} on one H100 GPU, with greedy decoding and up to 8,192 generated tokens including reasoning. We scored only the final answer, with the same cleaner and official scorer, and compared paired questions with 2,000 bootstrap resamples and an exact McNemar test \citep{mcnemar1947note}. Rescoring the archived Qwen3 answers reproduced their published metrics exactly. As a same-hardware control we served Qwen3-4B base in BF16 with its 24-token limit. Its RAG EM differed from the archived 4-bit run by $+1.26$ points ($[-0.63,3.14]$).
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Inkling 2 Mini and Qwen3-4B on the same 318 course-test questions. EM (\%) per condition. Tokens: median generated per RAG answer, reasoning included. ms: median milliseconds per RAG question over 50 timed questions on one H100. T4 rows are the archived runs of Section~\ref{sec:qlora} and were not timed comparably.}
+\label{tab:inkling}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Reader & Closed & RAG & Oracle & Tokens & ms \\
+\midrule
+Qwen3 base, T4 & 41.51 & 78.93 & 83.96 & 4 & -- \\
+Qwen3 5k, T4 & 39.31 & 84.91 & 87.11 & 4 & -- \\
+Qwen3 base, H100 & 45.28 & 80.19 & 84.28 & 4 & 35 \\
+Inkling, none & 65.72 & 85.53 & 88.99 & 101 & 707 \\
+Inkling, low & 69.50 & 85.85 & 88.99 & 98 & 705 \\
+Inkling, high & 64.15 & 84.91 & 88.05 & 129 & 772 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What did the larger model add?}
+At effort none, Inkling answered 272 RAG questions exactly against 251 for the Qwen3 base, a gain of 6.60 EM points ($[2.83,10.38]$; McNemar $p=0.002$; 32 gains, 11 losses). Without passages the gap grew to 24.21 points ($[17.92,30.19]$), so most of its advantage was memory. When the five passages lacked any accepted answer string (27 questions under the broader diagnostic rule), Inkling answered 11 and the Qwen3 base seven. Against the 5k adapter under RAG it gained 27 answers and lost 25, a difference of 0.63 points ($[-3.77,5.03]$, $p=0.89$). Wording mattered again. Of Inkling's 46 RAG misses, 21 contained a normalized accepted answer inside a longer reply, against 26 of 67 for the Qwen3 base and five of 48 for the 5k adapter.
+
+\paragraph{Did more reasoning help?}
+No effort level beat none under RAG: low added 0.31 points ($[-1.26,1.89]$) and high lost 0.63 ($[-2.52,1.26]$). Low effort gained 3.77 closed-book points ($p=0.017$, one of six effort comparisons). At high effort, 67 closed-book answers reached the token limit before giving any answer, against 29 at none.
+
+\paragraph{What did it cost?}
+We timed 50 fixed questions per condition, one request at a time, on the same H100. Inkling needed a median of 707 ms per RAG question, about 20 times the 35 ms of Qwen3-4B (Table~\ref{tab:inkling}). It generated about 165 tokens per second, so the time went into its reasoning: a median of 101 tokens per RAG answer even at effort none, against four for Qwen3.
+
 \section{Could a controller choose better passages?}
 
-We also tried leaving the reader fixed and changing what it saw. On the same first 30 validation questions in every arm, we paired zero-shot Kev-0.8B (MLX, BF16) with the local 4-bit Qwen2.5 reader. Every policy used the same short-answer prompt, 3,072-token input cap, greedy 24-token limit and BM25 candidate pool. The initial controller saw two passages and could answer, abstain or reveal up to three more from that ranking. Abstentions counted as empty predictions. It answered 27 questions, abstained on three and never expanded. Across three action-order tests it and fixed top two got the same 11 questions right. Holding the passage count fixed exposed the cost of invoking the controller.
+We also tried leaving the reader fixed and changing what it saw. On the same first 30 validation questions in every arm, we paired the zero-shot decision model Kev-0.8B (MLX, BF16) with the local 4-bit Qwen2.5 reader. Every policy used the same short-answer prompt, 3,072-token input cap, greedy 24-token limit and BM25 candidate pool. The initial controller saw two passages and could answer, abstain or reveal up to three more from that ranking. Abstentions counted as empty predictions. It answered 27 questions, abstained on three and never expanded. Across three action-order tests it and fixed top two got the same 11 questions right. Holding the passage count fixed exposed the cost of invoking the controller.
 
 We then tested binary evidence sufficiency, verification of a proposed answer, and scoring each available top-five passage with Kev before passing the best two to Qwen (Table~\ref{tab:kev}). The sufficiency and verification policies expanded the precomputed ranking on 13 and eight questions, respectively. Reranking cost 4.83 Kev calls and one generation per question on average. Fixed top five needed one generation and answered one more question exactly. We retained fixed top five for the standard pipeline. This comparison measures passage selection on previously explored validation questions with a different reader from the QLoRA study.
 
@@ -162,9 +218,9 @@ Kev-ranked top-2 & 14 & 54.44 & 0.797 \\
 
 \section{Conclusion and limits}
 
-For these question-associated documents, BM25 often found an answer string that the small readers still failed to return. Training Qwen3 on noisy passages improved answer accuracy with the retriever fixed. Inspecting the actual outputs showed both factual corrections and better alignment with the scorer's expected brevity. Fixed top-five retrieval remains our reference setting. Isolating how much training size matters would require the same passage recipe at both sizes, independent training seeds and fresh evaluation questions.
+For these question-associated documents, BM25 often found an answer string that the small readers still failed to return. Training Qwen3 on noisy passages improved answer accuracy with the retriever fixed. Inspecting the actual outputs showed both factual corrections and better alignment with the scorer's expected brevity. A 26.4B reasoning model mainly added memory. Under retrieval it matched our adapter while taking about 20 times longer per question than the 4B base on the same GPU, and more reasoning did not raise RAG accuracy. Fixed top-five retrieval remains our reference setting. Isolating how much training size matters would require the same passage recipe at both sizes, independent training seeds and fresh evaluation questions.
 
-The course test was frozen for the local baseline and had already been inspected before the Qwen3 comparison. Its intervals describe variation across questions for these saved models. Possible pretraining exposure and the restricted document pool also limit generalization. The \href{https://github.com/edoardobesteghi/triviaqa-rag/blob/main/docs/reproduction-guide.md}{reproduction guide} links the frozen settings, per-question records and CPU score checks.
+Every test comparison shares the same 318 questions. Paired 95\% intervals for EM differences between models spanned 6 to 13 points, so gaps of two or three points remain unresolved. The course test was frozen for the local baseline and had already been inspected before the Qwen3 and Inkling comparisons. Its intervals describe variation across questions for these saved models, each trained or run once. Inkling always loops its middle layers three times, so we cannot separate looping from model size, and its latency is comparable only with the H100 control. Possible pretraining exposure, unknown for every model, and the restricted document pool also limit generalization. The \href{https://github.com/edoardobesteghi/triviaqa-rag/blob/main/docs/reproduction-guide.md}{reproduction guide} links the frozen settings, per-question records and CPU score checks.
 
 \begingroup
 \footnotesize
