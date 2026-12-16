@@ -1,0 +1,15 @@
+system,name,answer_string_in_passages,questions,exact_match,f1
+qwen3-base-archived,"Qwen3-4B base, archived (T4, 4-bit)",True,291,83.8487972508591,89.40175517495105
+qwen3-base-archived,"Qwen3-4B base, archived (T4, 4-bit)",False,27,25.925925925925927,36.64201468879831
+qwen3-1k-archived,"Qwen3-4B + 1k QLoRA, archived",True,291,89.00343642611683,92.68041237113403
+qwen3-1k-archived,"Qwen3-4B + 1k QLoRA, archived",False,27,40.74074074074074,40.74074074074074
+qwen3-5k-archived,"Qwen3-4B + 5k QLoRA, archived",True,291,90.03436426116839,93.06414662084765
+qwen3-5k-archived,"Qwen3-4B + 5k QLoRA, archived",False,27,29.62962962962963,33.415637860082306
+inkling-none,Inkling 2 Mini (effort none),True,291,89.69072164948453,94.27044128075056
+inkling-none,Inkling 2 Mini (effort none),False,27,40.74074074074074,51.41975308641975
+inkling-low,Inkling 2 Mini (effort low),True,291,90.03436426116839,94.38751778957963
+inkling-low,Inkling 2 Mini (effort low),False,27,40.74074074074074,51.41975308641975
+inkling-high,Inkling 2 Mini (effort high),True,291,89.34707903780068,93.5700649102711
+inkling-high,Inkling 2 Mini (effort high),False,27,37.03703703703704,45.24691358024692
+qwen3,"Qwen3-4B base, same H100 (BF16)",True,291,85.2233676975945,89.922921675499
+qwen3,"Qwen3-4B base, same H100 (BF16)",False,27,25.925925925925927,34.085927068383214

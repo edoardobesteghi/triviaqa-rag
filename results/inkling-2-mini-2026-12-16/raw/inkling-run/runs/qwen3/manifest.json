@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "label": "qwen3",
+  "model_key": "qwen3",
+  "repo_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "served_model_name": "qwen3",
+  "settings": {
+    "max_tokens": 24,
+    "reasoning_effort": null,
+    "temperature": 0.0
+  },
+  "protocol_sha256": "293579a3733ea6e5eba0b02834c6a44ca690efd2fc2ed6b0a4deff010444ce1c",
+  "bundle_sha256": "aa968a7adabe9f60e0d26aa14a92e096eabc23a4001536bdade2351ca6d1716b",
+  "runner_sha256": "4a8e251820e5ae21077f774eff364d3d5dda6d0f9da54dabbc2ad1d9e0dc68bc",
+  "git_commit": "01d417cc73ee1e93b40de8f80dab857abb5b1468",
+  "debug_max_questions": null,
+  "extra_serve_args": [],
+  "created_at": "2026-12-16T17:21:07+00:00",
+  "completed_at": "2026-12-16T17:21:21+00:00"
+}

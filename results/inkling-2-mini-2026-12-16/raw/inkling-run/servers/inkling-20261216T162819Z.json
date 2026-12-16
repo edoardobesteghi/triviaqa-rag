@@ -1,0 +1,60 @@
+{
+  "model_key": "inkling",
+  "command": [
+    "vllm",
+    "serve",
+    "thinkingmachines/Inkling-2-Mini",
+    "--revision",
+    "5703cc202c340ac1bfcaa761345d5fd4cfc1d21c",
+    "--tensor-parallel-size",
+    "1",
+    "--reasoning-parser",
+    "inkling",
+    "--max-model-len",
+    "32768",
+    "--generation-config",
+    "vllm",
+    "--served-model-name",
+    "inkling",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000"
+  ],
+  "reused_running_server": false,
+  "ready_at": "2026-12-16T16:28:19+00:00",
+  "load_seconds": 738.1812090929598,
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "inkling",
+        "object": "model",
+        "created": 1797438499,
+        "owned_by": "vllm",
+        "root": "thinkingmachines/Inkling-2-Mini",
+        "parent": null,
+        "max_model_len": 32768,
+        "permission": [
+          {
+            "id": "modelperm-83bb441d618178ed",
+            "object": "model_permission",
+            "created": 1797438499,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "version": {
+    "version": "0.36.0rc1.dev97+g5a6706eb7"
+  }
+}
